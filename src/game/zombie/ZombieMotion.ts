@@ -7,6 +7,7 @@
  *   torso     lean, hunch with the neck extended to keep the eyes forward, lean over a hurt leg, turn lean
  *   shoulders one shoulder higher
  *   arms      reaching forward, hanging limp with a pendulum lag, a broken arm hanging dead and twisted
+ *   look      head, neck and chest turn to track the player (eased, so the head trails a fast-moving target)
  *   twitches  short jerks of the head, shoulders and arms on a schedule drawn from the zombie's seed
  *   feet      foot locking (no sliding), near and medium distance only
  *
@@ -22,6 +23,7 @@ import { hash, NEUTRAL, rng, type Style, type ZombieProfile } from './variation'
 const D = (deg: number) => (deg * Math.PI) / 180;
 const clamp = THREE.MathUtils.clamp;
 /** Joint limits for the procedural offsets (rad). */
+const LOOK = { yaw: D(75), up: D(30), down: D(35) };
 const LIMIT = { spine: D(22), neck: D(35), headRoll: D(22), clavicle: D(12), pelvisRoll: D(12), thigh: D(30), foot: D(40), turnLean: D(12) };
 
 type B = THREE.Object3D;
@@ -65,6 +67,12 @@ export class ZombieMotion {
   private lift = [new THREE.Vector3(), new THREE.Vector3()];
   /** A crawler's lunge (0..1 envelope), set by the zombie when it attacks from the ground. */
   lunge = 0;
+  /** Where to look (world) and how much (0..1), set by the zombie each frame; eased here. */
+  readonly lookAt = new THREE.Vector3();
+  lookWant = 0;
+  private lookW = 0;
+  private lookYaw = 0;
+  private lookPitch = 0;
   /** Bind-pose world rotations relative to the zombie's root, for building the prone pose. */
   private restQ = new Map<B, THREE.Quaternion>();
   /** How much the current stumble slows the zombie (0..1), for the movement code. */
@@ -92,6 +100,7 @@ export class ZombieMotion {
     this.nextStumble = 1 + r() * 3;
     this.stumbleT = -1;
     this.crawl = this.crawlTarget = 0;
+    this.lookW = this.lookWant = this.lookYaw = this.lookPitch = 0;
     this.feet.reset();
   }
 
@@ -193,6 +202,7 @@ export class ZombieMotion {
       const neck = clamp(-(S.hunch * 0.7 + lean * 0.5) + P.headPitch, -LIMIT.neck, LIMIT.neck);
       rotateWorld(this.b.neck_01, _q.setFromAxisAngle(L, neck));
       rotateWorld(this.b.Head, _q.setFromAxisAngle(F, clamp(P.headTilt, -LIMIT.headRoll, LIMIT.headRoll)));
+      this.look(dt, F, L);
 
       // ---------------------------------------------------------- shoulders and arms
       const sh = clamp(P.shoulder, -LIMIT.clavicle, LIMIT.clavicle) - S.heavy * D(5);
@@ -208,13 +218,36 @@ export class ZombieMotion {
     else if (i.lod < 2) this.feet.update(dt, i.grounded, this.root.position.y, F, this.root.scale.x, i.speed);
   }
 
+  /**
+   * Track the look target: yaw shared chest 25% / neck 35% / head 40%, pitch neck 40% / head 60%, both measured from
+   * the body's heading and the horizontal. The angles ease toward the target (the head trails a strafing player) and
+   * stop at 75 deg to either side and 35 deg down / 30 deg up: past that the zombie turns its body instead.
+   */
+  private look(dt: number, F: THREE.Vector3, L: THREE.Vector3) {
+    this.lookW += (this.lookWant - this.lookW) * (1 - Math.exp(-3 * dt));
+    const d = _look.copy(this.lookAt).sub(this.b.Head.getWorldPosition(_p));
+    const yaw = clamp(Math.atan2(d.dot(L), d.dot(F)), -LOOK.yaw, LOOK.yaw);
+    const pitch = clamp(-Math.atan2(d.y, Math.hypot(d.x, d.z)), -LOOK.up, LOOK.down);
+    const k = 1 - Math.exp(-7 * dt);
+    this.lookYaw += (yaw - this.lookYaw) * k;
+    this.lookPitch += (pitch - this.lookPitch) * k;
+    const w = this.lookW * (1 - this.crawl);
+    if (w < 0.01) return;
+    const up = _v5.set(0, 1, 0);
+    const chain: [B, number, number][] = [[this.b.spine_03, 0.25, 0], [this.b.neck_01, 0.35, 0.4], [this.b.Head, 0.4, 0.6]];
+    for (const [bone, ys, ps] of chain) {
+      rotateWorld(bone, _q.setFromAxisAngle(up, this.lookYaw * ys * w));
+      if (ps > 0) rotateWorld(bone, _q.setFromAxisAngle(_v4.copy(L).applyAxisAngle(up, this.lookYaw * w), this.lookPitch * ps * w));
+    }
+  }
+
   private arms(S: Style, P: ZombieProfile, F: THREE.Vector3, L: THREE.Vector3, U: THREE.Vector3, p: number) {
     const tau = Math.PI * 2;
     for (const s of [1, -1]) {
       const up = s > 0 ? this.b.upperarm_l : this.b.upperarm_r, lo = s > 0 ? this.b.lowerarm_l : this.b.lowerarm_r;
       const hand = s > 0 ? this.b.hand_l : this.b.hand_r, mid = s > 0 ? this.b.middle_01_l : this.b.middle_01_r;
       const broken = s === S.brokenSide ? S.broken : 0;
-      const hangW = clamp(Math.max(S.hang, (1 - P.armSwing) * 0.7) * (1 - S.reach), 0, 1);
+      const hangW = clamp(Math.max(S.hang, (1 - P.armSwing) * 0.7 * (1 - S.keepArms)) * (1 - S.reach), 0, 1);
       const reachW = S.reach * (1 - broken);
       // hanging: down, a little forward and out, swinging like a pendulum behind the stride
       const lag = broken ? 0.42 : 0.25;
@@ -376,6 +409,6 @@ const fract = (x: number) => x - Math.floor(x);
 
 const _U = new THREE.Vector3(), _F = new THREE.Vector3(), _L = new THREE.Vector3();
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3(), _v5 = new THREE.Vector3();
-const _p = new THREE.Vector3();
+const _p = new THREE.Vector3(), _look = new THREE.Vector3();
 const _q = new THREE.Quaternion(), _id = new THREE.Quaternion(), _t = new THREE.Quaternion(), _target = new THREE.Quaternion();
 const _cur = new THREE.Quaternion(), _yaw = new THREE.Quaternion(), _prone = new THREE.Quaternion();

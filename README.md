@@ -116,6 +116,8 @@ FIRE (drag on it to aim while shooting), AIM toggle, R, ⇄ switch, ⤒ jump, RU
 | `src/game/Intro.ts` | Title-screen clip (looped, muted until the first key/tap), press-any-key gate, power-on title |
 | `src/game/TouchControls.ts` | On-screen joystick, look drag and buttons for touch devices |
 | `scripts/encode-intro.mjs` | Encodes the title clip into a seamless loop (1080p/720p MP4 + poster); `--src` to swap the clip |
+| `scripts/mocap/bake.mjs` | Retargets the 100STYLE loops and bakes the keyed clips onto all 15 zombies (raw mocap in `mocap-src/`, not committed); starts from the committed GLBs |
+| `scripts/mocap/keyed.mjs` | Hand-keyed zombie clips as pose keys: `Attack_Lunge` (and mirrored), `Alert_Scream` |
 | `scripts/optimize-models.mjs` | gltf-transform pass over public/assets/models (skips files already compressed) |
 | `scripts/rebake_hits.py` | Blender: re-bakes the three hit clips of a rigged zombie (fixes the original rig bug) |
 | `src/game/credits.ts` | In-game credits; CC BY entries are required, keep in sync with the import script |
@@ -151,6 +153,10 @@ the Quaternius Universal Animation Library skeleton. Third-party assets keep the
   - First Person arms by DJMaesen
   - Low Poly Dumpster by Colin.Greenall
   - Red Brick Pile by 3DWALKABOUT
+- **CC BY 4.0, motion capture:** the zombie walks, run and idle are cut from the
+  [100STYLE dataset](https://zenodo.org/records/8127870) by Ian Mason, Sebastian Starke and Taku Komura, retargeted onto
+  the game skeleton (`scripts/mocap/bake.mjs`). The lunge-grab-bite and the alert scream are hand-keyed for this game
+  (`scripts/mocap/keyed.mjs`).
 - **SIL Open Font License 1.1:** Creepster, Bebas Neue and Oswald. The licence texts are in `public/assets/fonts/`.
 - **CC0:** Quaternius, Poly Haven, ambientCG, Kenney, OpenGameArt and Freesound contributors, and the music by tad,
   centurionofwar, yd, Cleyton Kauffman and XeonFolf.

@@ -1,8 +1,10 @@
 /**
  * Zombie locomotion variation: a catalogue of movement styles and a deterministic per-zombie profile.
  *
- * Every style is one of the zombie's three authored loops (Walk, Run, Sprint) plus a procedural layer described by a
- * Style (see ZombieMotion), or the procedural crawl. A zombie's profile is drawn once, at spawn, from a seeded random
+ * Every style is one motion-capture loop (zombie walk and run from 100STYLE, plus its limp, drag, stiff, drunk,
+ * bent, depressed and wild-arms walks; baked onto each model by scripts/mocap/bake.mjs) plus a procedural layer
+ * described by a Style (see ZombieMotion), or the procedural crawl. A zombie's ground speed comes from its loop's own
+ * pace (see `cadence`), so the feet never play sped up. A zombie's profile is drawn once, at spawn, from a seeded random
  * generator: the same seed always gives the same zombie, and nothing is re-randomised per frame. Injuries change the
  * style a zombie moves with (blended over time), never its profile.
  */
@@ -12,7 +14,11 @@ export type VariantId =
   | 'walk' | 'limp_l' | 'limp_r' | 'drag_l' | 'drag_r' | 'hunched' | 'stagger' | 'arms_forward' | 'arms_down'
   | 'broken_arm_l' | 'broken_arm_r' | 'twitch' | 'aggressive' | 'heavy' | 'run' | 'unstable_run' | 'feral_sprint' | 'crawl';
 
-export type BaseClip = 'Walk' | 'Run' | 'Sprint';
+export type BaseClip = 'Walk' | 'Run' | 'Sprint' | 'Walk_LimpL' | 'Walk_LimpR' | 'Walk_DragL' | 'Walk_DragR' | 'Walk_Drunk'
+  | 'Walk_Stiff' | 'Walk_WildArms' | 'Walk_Bent' | 'Walk_Depressed';
+
+/** Loops that move the zombie (gait is measured for these). */
+export const isLocoClip = (name: string) => /^(Walk|Run|Sprint)(_|$)/.test(name);
 
 /** Procedural layer parameters. 0 everywhere = the authored clip as it is. Angles in radians. */
 export interface Style {
@@ -40,36 +46,45 @@ export interface Style {
   heavy: number;
   /** Heading wobble (rad) of the path itself: staggering zombies weave. */
   weave: number;
+  /** 0..1: the clip's own arm pose is kept (zombie reach, flailing), so the profile's limp-arm pull is skipped. */
+  keepArms: number;
 }
 
 export const NEUTRAL: Style = {
   pace: 1, lean: 0, hunch: 0, reach: 0, hang: 0, limp: 0, limpSide: 1, drag: 0, dragSide: 1, broken: 0, brokenSide: 1,
-  sway: 0, stumble: 0, twitch: 0, heavy: 0, weave: 0,
+  sway: 0, stumble: 0, twitch: 0, heavy: 0, weave: 0, keepArms: 0,
 };
 
-export interface VariantDef { base: BaseClip | null; style: Partial<Style>; label: string }
+export interface VariantDef {
+  base: BaseClip | null; style: Partial<Style>; label: string;
+  /** Playback rate range of the loop: ground speed = the loop's own pace x this (default 1.1..1.35). */
+  cadence?: [number, number];
+}
 
 const D = (deg: number) => (deg * Math.PI) / 180;
 
 /** The catalogue. `base: null` is the procedural crawl. */
 export const VARIANTS: Record<VariantId, VariantDef> = {
-  walk: { base: 'Walk', label: 'standard walk', style: {} },
-  limp_l: { base: 'Walk', label: 'left-leg limp', style: { pace: 0.8, limp: 1, limpSide: 1 } },
-  limp_r: { base: 'Walk', label: 'right-leg limp', style: { pace: 0.8, limp: 1, limpSide: -1 } },
-  drag_l: { base: 'Walk', label: 'dragging left foot', style: { pace: 0.65, drag: 1, dragSide: 1, lean: D(6) } },
-  drag_r: { base: 'Walk', label: 'dragging right foot', style: { pace: 0.65, drag: 1, dragSide: -1, lean: D(6) } },
-  hunched: { base: 'Walk', label: 'hunched walk', style: { pace: 0.9, hunch: D(20), hang: 0.5 } },
-  stagger: { base: 'Walk', label: 'staggering walk', style: { pace: 0.85, sway: D(9), stumble: 0.35, weave: D(14) } },
-  arms_forward: { base: 'Walk', label: 'arms-forward walk', style: { reach: 0.85, lean: D(5) } },
-  arms_down: { base: 'Walk', label: 'arms-down walk', style: { hang: 0.9, hunch: D(4) } },
-  broken_arm_l: { base: 'Walk', label: 'broken left arm', style: { broken: 1, brokenSide: 1, lean: D(4) } },
-  broken_arm_r: { base: 'Walk', label: 'broken right arm', style: { broken: 1, brokenSide: -1, lean: D(4) } },
-  twitch: { base: 'Walk', label: 'twitching walk', style: { twitch: 1 } },
-  aggressive: { base: 'Walk', label: 'aggressive walk', style: { pace: 1.25, lean: D(9), reach: 0.55, hunch: D(4) } },
-  heavy: { base: 'Walk', label: 'heavy walk', style: { pace: 0.9, heavy: 1, hunch: D(6), hang: 0.35 } },
-  run: { base: 'Run', label: 'standard run', style: {} },
-  unstable_run: { base: 'Run', label: 'unstable run', style: { sway: D(8), stumble: 0.5, weave: D(10), lean: D(6) } },
-  feral_sprint: { base: 'Sprint', label: 'feral sprint', style: { lean: D(14), hunch: D(8), pace: 1.1 } },
+  // shamblers (about 0.55-0.85 m/s)
+  walk: { base: 'Walk', label: 'zombie shamble', style: { keepArms: 1 } },
+  limp_l: { base: 'Walk_LimpL', label: 'left-leg limp', style: { keepArms: 0.5 } },
+  limp_r: { base: 'Walk_LimpR', label: 'right-leg limp', style: { keepArms: 0.5 } },
+  drag_l: { base: 'Walk_DragL', label: 'dragging left leg', style: { lean: D(4), keepArms: 0.5 } },
+  drag_r: { base: 'Walk_DragR', label: 'dragging right leg', style: { lean: D(4), keepArms: 0.5 } },
+  arms_forward: { base: 'Walk', label: 'arms-forward shamble', style: { reach: 0.4, lean: D(3), keepArms: 1 } },
+  arms_down: { base: 'Walk_Depressed', label: 'arms-down shuffle', style: { hang: 0.6, keepArms: 1 } },
+  broken_arm_l: { base: 'Walk_Stiff', label: 'stiff, broken left arm', style: { broken: 1, brokenSide: 1, keepArms: 1 } },
+  broken_arm_r: { base: 'Walk_Stiff', label: 'stiff, broken right arm', style: { broken: 1, brokenSide: -1, keepArms: 1 } },
+  twitch: { base: 'Walk_Stiff', label: 'stiff, twitching', style: { twitch: 1, keepArms: 1 } },
+  // lurchers (about 0.95-1.3 m/s)
+  hunched: { base: 'Walk_Bent', label: 'hunched lurch', style: { hunch: D(6), hang: 0.3, keepArms: 1 } },
+  stagger: { base: 'Walk_Drunk', label: 'staggering lurch', style: { sway: D(3), stumble: 0.25, weave: D(10), keepArms: 1 } },
+  aggressive: { base: 'Walk_WildArms', label: 'flailing lurch', style: { lean: D(5), keepArms: 1 } },
+  heavy: { base: 'Walk_Bent', label: 'heavy lurch', style: { heavy: 1, hang: 0.35, keepArms: 1 } },
+  // runners (about 2.1-2.7 m/s)
+  run: { base: 'Run', label: 'zombie run', style: { keepArms: 1 }, cadence: [1.5, 1.65] },
+  unstable_run: { base: 'Run', label: 'unstable run', style: { sway: D(6), stumble: 0.4, weave: D(8), lean: D(4), keepArms: 1 }, cadence: [1.45, 1.6] },
+  feral_sprint: { base: 'Run', label: 'feral charge', style: { lean: D(10), hunch: D(6), keepArms: 1 }, cadence: [1.6, 1.75] },
   crawl: { base: null, label: 'crawl', style: { pace: 1 } },
 };
 
@@ -135,7 +150,7 @@ export function makeProfile(seed: number, kind: ZombieKind, force?: VariantId): 
     seed, variant,
     phase: r(),
     speedMul: span(0.88, 1.12),
-    // the authored zombie loops already stoop: the profile only nudges it either way
+    // the mocap loops carry their own posture: the profile only nudges it either way
     lean: D(span(-6, 6)),
     headTilt: D(span(-14, 14)),
     headPitch: D(span(-8, 12)),

@@ -11,3 +11,7 @@ qa/survivors/
 qa/before/
 __pycache__/
 *.pyc
+
+# Raw mocap and figure sources (~530 MB); only retargeted clips in public/assets are committed. mocap-src/CREDITS.md is committed.
+mocap-src/*
+!mocap-src/CREDITS.md

@@ -159,8 +159,9 @@ export interface WavePlan {
 
 export function wavePlan(n: number): WavePlan {
   return {
-    total: Math.round(6 + n * 4 + Math.max(0, n - 5) * 2),
-    maxAlive: Math.min(8 + n * 2, 26),
+    // about 20% more than before the mocap walks: most walkers now shamble at 0.5-0.8 m/s instead of 1.1-1.7
+    total: Math.round((6 + n * 4 + Math.max(0, n - 5) * 2) * 1.2),
+    maxAlive: Math.min(Math.round((8 + n * 2) * 1.2), 26),
     spawnInterval: Math.max(0.45, 1.6 - n * 0.1),
     runnerShare: n < 2 ? 0 : Math.min(0.12 + n * 0.03, 0.4),
     brutes: n < 4 ? 0 : Math.floor((n - 2) / 2),

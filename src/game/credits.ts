@@ -20,6 +20,13 @@ ${by('Red Brick Pile Rubble Debris', 'https://sketchfab.com/3d-models/red-brick-
 </ul>
 <p>In-game weapon names are generic and imply no endorsement. The first-person arms are posed procedurally.</p>
 
+<h3>Motion capture (CC BY 4.0, required)</h3>
+<p>Zombie walks, run and idle: <a href="https://zenodo.org/records/8127870" target="_blank" rel="noopener">100STYLE dataset</a> by
+Ian Mason, Sebastian Starke and Taku Komura,
+<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Loops cut, retargeted onto
+the game skeleton and layered with procedural motion. The lunge, grab and bite and the alert scream are
+hand-keyed for this game.</p>
+
 <h3>Fonts (SIL Open Font License 1.1)</h3>
 <p>Creepster, Bebas Neue, Oswald (Google Fonts).</p>
 

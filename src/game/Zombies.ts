@@ -7,14 +7,14 @@ import { ZOMBIE_KINDS, type ZombieKind, type ZombieKindDef } from './config';
 import type { Gait } from './Gait';
 import { measureGait } from './Gait';
 import { Level } from './Level';
-import { hash, makeProfile, rng, styleFor, type BaseClip, type Injury, type VariantId, type Wounds, type ZombieProfile } from './zombie/variation';
+import { hash, isLocoClip, makeProfile, rng, styleFor, VARIANTS, type BaseClip, type Injury, type VariantId, type Wounds, type ZombieProfile } from './zombie/variation';
 import { ZombieMotion } from './zombie/ZombieMotion';
 
 /** Offset between the rigged models' forward axis and our yaw convention (both +Z, checked in game). */
 const MODEL_YAW = 0;
 const RADIUS = 0.32;
 
-type State = 'rise' | 'chase' | 'attack' | 'stagger' | 'dead';
+type State = 'rise' | 'chase' | 'alert' | 'attack' | 'stagger' | 'dead';
 
 export interface HitResult {
   zombie: Zombie;
@@ -31,6 +31,23 @@ export const ZOMBIE_LOD = { near: 14, medium: 32 } as const;
 const LOD_STEP = [0, 1 / 30, 1 / 12] as const;
 /** Turn rate limits (rad/s): heavier zombies swing round slower and slow down to do it. */
 const TURN_RATE = { walker: 2.6, runner: 4.2, brute: 1.7, crawl: 1.3 } as const;
+/** How quickly a zombie's velocity follows where it wants to go (1/s): runners carry momentum and overshoot. */
+const ACCEL = { walker: 6, runner: 2.6, brute: 4 } as const;
+/**
+ * Spotting the player: the first clear sight within this range may set off a scream (Alert_Scream) and then a charge
+ * (a speed boost for a few seconds). Chance by kind; at most one scream starts per SCREAM_GAP seconds across the horde.
+ */
+const ALERT = { range: 14, minDist: 3.2, chance: { walker: 0.3, runner: 0.9, brute: 1 }, boost: { walker: 0.2, runner: 0.3, brute: 0.25 }, charge: { walker: 1.5, runner: 2.5, brute: 2 } } as const;
+const SCREAM_GAP = 1.2;
+let lastScream = -Infinity;
+/** Standing attacks: the clip, how likely, playback rate, and when in the clip the blow lands (fraction). */
+const ATTACKS = [
+  { clip: 'Attack_Lunge', w: 0.32, rate: 1, hit: 0.4 },
+  { clip: 'Attack_Lunge_M', w: 0.32, rate: 1, hit: 0.4 },
+  { clip: 'Attack_Scratch', w: 0.36, rate: 1.25, hit: 0.45 },
+] as const;
+/** Eye height of the player above their feet, for the zombies' look target. */
+const PLAYER_EYE = 1.45;
 
 type BoneKey = 'head' | 'neck' | 'pelvis' | 'spine' | 'calfL' | 'calfR' | 'thighL' | 'thighR' | 'footL' | 'footR'
   | 'upperarmL' | 'upperarmR' | 'lowerarmL' | 'lowerarmR' | 'handL' | 'handR';
@@ -58,6 +75,10 @@ export class Zombie {
   active = false;
   private attackDone = false;
   private attackLen = 1;
+  private attackHit = 0.45;
+  /** Has seen the player (the alert happens once); seconds of charge boost left after a scream. */
+  private alerted = false;
+  private charge = 0;
   private los = false;
   private losT = 0;
   private groanT = 0;
@@ -132,6 +153,8 @@ export class Zombie {
     this.root.visible = true;
     this.active = true;
     this.attackCd = 0.5;
+    this.alerted = false;
+    this.charge = 0;
     this.vel.set(0, 0, 0);
     this.knock.set(0, 0, 0);
     this.groanT = 1 + Math.random() * 5;
@@ -144,6 +167,15 @@ export class Zombie {
     this.animAcc = 0;
     this.motion.setProfile(profile);
     this.restyle(true);
+    // ground speed from the loop's own pace (its measured stride over its length), so the feet never play sped up;
+    // the wave's speed-up only half applies for the same reason
+    const g = this.base ? this.gait.get(this.base) : undefined;
+    const loop = this.base ? this.actions.get(this.base) : undefined;
+    if (g && loop && g.cycle > 0.05) {
+      const [c0, c1] = VARIANTS[profile.variant].cadence ?? [1.1, 1.35];
+      const natural = (g.cycle / loop.getClip().duration) * this.root.scale.x * profile.stride;
+      this.speed = natural * THREE.MathUtils.lerp(c0, c1, rng(hash(profile.seed, 5))()) * (1 + (speedMult - 1) * 0.5);
+    }
     this.mixer.stopAllAction();
     for (const a of this.actions.values()) a.setEffectiveWeight(0);
     this.targets.clear();
@@ -378,7 +410,7 @@ export class Zombie {
       this.applyFlinch(step);
       this.motion.apply(step, {
         phase: this.strideP, speed: ground, turn: this.turnRate, lod: this.lod,
-        grounded: this.state === 'chase' || this.state === 'attack',
+        grounded: this.state === 'chase' || this.state === 'attack' || this.state === 'alert',
       });
     }
   }
@@ -412,7 +444,23 @@ export class Zombie {
         { at: pos.clone().setY(this.crawling ? 0.4 : 1.6), volume: 0.7, pitchVar: 0.1, refDistance: 2.5 });
     }
 
+    // look at the player while it can see them (less during clips that aim the head themselves)
+    this.motion.lookAt.set(target.x, target.y + PLAYER_EYE, target.z);
+    this.motion.lookWant = !this.los || dist > 16 ? 0
+      : this.state === 'chase' ? 1 : this.state === 'attack' ? 0.6 : this.state === 'alert' ? 0.35 : 0;
+
     switch (this.state) {
+      case 'alert': {
+        // stand and scream at the player, turning to face them; then the charge
+        this.vel.multiplyScalar(Math.exp(-8 * dt));
+        this.face(toT, dt, 8, TURN_RATE[this.def.kind] * 1.5);
+        if (this.stateT >= this.attackLen * 0.85) {
+          this.charge = ALERT.charge[this.def.kind];
+          this.setState('chase');
+          this.playMove();
+        }
+        return;
+      }
       case 'rise': {
         const len = this.actions.get('Rise')!.getClip().duration;
         if (this.stateT >= len * 0.95) { this.setState('chase'); this.playMove(); }
@@ -436,7 +484,7 @@ export class Zombie {
       case 'attack': {
         this.face(toT, dt, 10, TURN_RATE.crawl * 3);
         if (this.crawling) this.motion.lunge = Math.sin(Math.min(1, this.stateT / this.attackLen) * Math.PI);
-        if (!this.attackDone && this.stateT > this.attackLen * 0.45) {
+        if (!this.attackDone && this.stateT > this.attackLen * this.attackHit) {
           this.attackDone = true;
           const reach = this.crawling ? 1.0 : this.def.attackRange * this.root.scale.x + 0.6;
           if (dist < reach) onAttack(this);
@@ -451,14 +499,34 @@ export class Zombie {
           this.losT = 0.25 + Math.random() * 0.2;
           this.los = dist < 14 && level.lineOfSight(pos, target);
         }
+        // first sight: some zombies stop and scream before they come for you (not when already close)
+        if (!this.alerted && this.los && dist < ALERT.range) {
+          this.alerted = true;
+          const now = performance.now() / 1000;
+          const screams = !this.crawling && dist > ALERT.minDist && this.actions.has('Alert_Scream')
+            && rng(hash(this.profile.seed, 31))() < ALERT.chance[this.def.kind] && now - lastScream > SCREAM_GAP;
+          if (screams) {
+            lastScream = now;
+            this.setState('alert');
+            const rate = this.def.kind === 'runner' ? 1.15 : this.def.kind === 'brute' ? 0.9 : 1;
+            this.attackLen = this.play('Alert_Scream', { loop: false, fade: 0.18, timeScale: rate });
+            audio.play(['z_yell_1', 'z_yell_2', 'z_yell_3', 'z_yell_4', 'z_yell_5', 'z_yell_6'], { at: pos.clone().setY(1.6), volume: 1, pitchVar: 0.12, refDistance: 4 });
+            return;
+          }
+        }
         if (dist < reach && this.attackCd <= 0 && this.los) {
           this.setState('attack');
           this.attackDone = false;
           this.attackCd = this.def.attackInterval;
-          if (this.crawling) this.attackLen = 0.9; // a lunge and a grab from the ground (procedural)
+          if (this.crawling) { this.attackLen = 0.9; this.attackHit = 0.45; } // a lunge and a grab from the ground (procedural)
           else {
-            const hook = Math.random() < 0.4;
-            this.attackLen = this.play(hook ? 'Attack_Hook' : 'Attack_Scratch', { loop: false, fade: 0.12, timeScale: hook ? 0.85 : 1.25 });
+            // lunge-grab-bite (either side) or a scratch; models without the keyed clips fall back to the scratch
+            let r = Math.random(), a: typeof ATTACKS[number] = ATTACKS[ATTACKS.length - 1];
+            for (const c of ATTACKS) { if ((r -= c.w) < 0) { a = c; break; } }
+            if (!this.actions.has(a.clip)) a = ATTACKS[ATTACKS.length - 1];
+            const rate = a.rate * (this.def.kind === 'runner' ? 1.12 : this.def.kind === 'brute' ? 0.9 : 1);
+            this.attackLen = this.play(a.clip, { loop: false, fade: 0.12, timeScale: rate });
+            this.attackHit = a.hit;
           }
           audio.play(['z_yell_1', 'z_yell_2', 'z_yell_3', 'z_yell_4', 'z_yell_5', 'z_yell_6', 'z_attack'], { at: pos.clone().setY(1.6), volume: 0.8, pitchVar: 0.1 });
           return;
@@ -477,8 +545,11 @@ export class Zombie {
         const heading = Math.atan2(desired.x, desired.z) - this.root.rotation.y;
         const turnSlow = Math.max(0.35, Math.cos(Math.atan2(Math.sin(heading), Math.cos(heading))));
         const pace = this.motion.style.pace * (1 - this.motion.stumbleSlow) * turnSlow;
-        const sp = stop ? 0 : this.crawling ? 0.45 * this.root.scale.x * pace : this.speed * pace;
-        this.vel.lerp(desired.multiplyScalar(sp), 1 - Math.exp(-6 * dt));
+        // after a scream: the charge, a burst of speed that wears off
+        this.charge = Math.max(0, this.charge - dt);
+        const boost = 1 + ALERT.boost[this.def.kind] * Math.min(1, this.charge);
+        const sp = stop ? 0 : this.crawling ? 0.45 * this.root.scale.x * pace : this.speed * pace * boost;
+        this.vel.lerp(desired.multiplyScalar(sp), 1 - Math.exp(-(this.crawling ? 6 : ACCEL[this.def.kind]) * dt));
         pos.addScaledVector(this.vel, dt);
         level.collide(pos, RADIUS);
         const rate = this.crawling ? TURN_RATE.crawl : TURN_RATE[this.def.kind];
@@ -512,7 +583,7 @@ export class ZombieManager {
   readonly root = new THREE.Group();
   readonly zombies: Zombie[] = [];
   private templates = new Map<string, GLTF>();
-  /** Measured locomotion loops per model (Walk, Run, Sprint): stride length and left-foot phase, for speed sync. */
+  /** Measured locomotion loops per model (Walk*, Run, Sprint): stride length and left-foot phase, for speed sync. */
   private gaits = new Map<string, Map<string, Gait>>();
   /** Spawn counter: the seed of each zombie's profile, so a run's zombies are the same every time. */
   private spawnCount = 0;
@@ -531,7 +602,7 @@ export class ZombieManager {
       const gltf = await this.assets.gltf(`models/zombies/${n}.glb`);
       const gait = new Map<string, Gait>();
       for (const clip of gltf.animations) {
-        if (clip.name !== 'Walk' && clip.name !== 'Run' && clip.name !== 'Sprint') continue;
+        if (!isLocoClip(clip.name)) continue;
         const g = measureGait(gltf.scene, clip, ['foot_l', 'foot_r'], 'pelvis', ['ball_l', 'ball_r']);
         if (g) gait.set(clip.name, g);
       }
