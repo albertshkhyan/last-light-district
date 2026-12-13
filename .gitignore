@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+.vercel
+.env*
+
+# QA captures (videos and screenshots, ~240 MB) stay local; qa/REPORT.md and qa/before-models/ are committed
+qa/animation/
+qa/zombies/
+qa/survivors/
+qa/before/
+__pycache__/
+*.pyc

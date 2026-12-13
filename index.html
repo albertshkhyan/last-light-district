@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Last Light District</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body>
+  <div id="app"></div>
+
+  <!-- In-game HUD -->
+  <div id="hud" class="hidden">
+    <div id="damage-overlay"></div>
+    <div id="vignette"></div>
+    <div id="crosshair">
+      <i class="ch-t"></i><i class="ch-b"></i><i class="ch-l"></i><i class="ch-r"></i>
+      <div id="hitmarker"></div>
+    </div>
+    <div id="top-center">
+      <div id="wave-label">WAVE 1</div>
+      <div id="zombies-left">0 INFECTED</div>
+    </div>
+    <div id="score-box"><span id="score">0</span><small>SCORE</small></div>
+    <div id="health-box">
+      <div class="label">HEALTH</div>
+      <div id="health-bar"><div id="health-fill"></div></div>
+      <div id="health-num">100</div>
+      <div id="stamina-bar"><div id="stamina-fill"></div></div>
+    </div>
+    <div id="ammo-box">
+      <div id="weapon-name">PISTOL</div>
+      <div><span id="ammo-mag">12</span><span id="ammo-reserve">/ ∞</span></div>
+      <div id="weapon-slots"></div>
+    </div>
+    <div id="banner"></div>
+    <aside id="tutorial" class="hidden" aria-live="polite">
+      <p id="tut-count"></p>
+      <h3 id="tut-title"></h3>
+      <p id="tut-text"></p>
+      <div class="tut-bar"><i id="tut-fill"></i></div>
+      <ol id="tut-dots" aria-hidden="true"></ol>
+    </aside>
+    <div id="toast"></div>
+    <div id="feed"></div>
+  </div>
+
+  <!-- Screens -->
+  <!-- Title-screen background clip (sources are set in Intro.ts) -->
+  <div id="intro-bg" aria-hidden="true">
+    <video id="intro-video" muted playsinline loop preload="auto" disablepictureinpicture></video>
+    <div class="intro-shade"></div>
+  </div>
+
+  <div id="loading" class="screen title-screen">
+    <h1 class="title">LAST LIGHT<br /><span>DISTRICT</span></h1>
+    <div id="load-bar"><div id="load-fill"></div></div>
+    <p id="load-text">Loading…</p>
+  </div>
+
+  <div id="menu" class="screen title-screen hidden">
+    <h1 class="title">LAST LIGHT<br /><span>DISTRICT</span></h1>
+    <p class="tagline">The power is gone. Your flashlight is all that's left. Hold the district until dawn.</p>
+    <p id="start-prompt" role="status"></p>
+    <div class="buttons">
+      <button id="btn-play">Play</button>
+      <button id="btn-training" class="secondary">Training</button>
+      <button id="btn-controls" class="secondary">Controls</button>
+      <button id="btn-credits" class="secondary">Credits</button>
+    </div>
+    <p id="best-score" class="small"></p>
+  </div>
+
+  <!-- Controls & settings: built in SettingsUI.ts -->
+  <div id="controls" class="screen hidden"></div>
+
+  <div id="credits" class="screen hidden panel-screen">
+    <h2>Credits</h2>
+    <div id="credits-body"></div>
+    <button class="back secondary">Back</button>
+  </div>
+
+  <!-- Survivor select: the 3D yard is drawn on the canvas behind this; built in CharacterSelect.ts -->
+  <div id="select" class="hidden" role="dialog" aria-labelledby="sel-heading">
+    <div class="sel-shade" aria-hidden="true"></div>
+    <section class="sel-panel">
+      <p class="sel-kicker">Last Light District</p>
+      <h2 id="sel-heading" class="sel-heading">Select your survivor</h2>
+      <div class="sel-info" aria-live="polite">
+        <p class="sel-class"></p>
+        <h3 class="sel-name"></h3>
+        <p class="sel-tagline"></p>
+        <p class="sel-bio"></p>
+        <ul class="sel-stats"></ul>
+        <div class="sel-passives"></div>
+      </div>
+      <div class="sel-cards">
+        <button class="sel-arrow prev" type="button" aria-label="Previous survivor">‹</button>
+        <div class="sel-card-row" role="listbox" aria-label="Survivors"></div>
+        <button class="sel-arrow next" type="button" aria-label="Next survivor">›</button>
+      </div>
+    </section>
+    <footer class="sel-bottom">
+      <button class="secondary sel-back" type="button">Back</button>
+      <p class="sel-hints"></p>
+      <button class="sel-confirm" type="button">Confirm survivor</button>
+    </footer>
+    <p class="sel-loading" role="status">Loading survivor…</p>
+    <div class="sel-fade" aria-hidden="true"></div>
+  </div>
+
+  <div id="pause" class="screen hidden">
+    <h2>Paused</h2>
+    <div class="buttons">
+      <button id="btn-resume">Resume</button>
+      <button id="btn-quit" class="secondary">Quit to menu</button>
+    </div>
+    <p id="pause-msg" class="small" role="status"></p>
+    <button id="btn-pause-controls" class="secondary">Controls</button>
+    <label class="slider">Volume <input id="vol" type="range" min="0" max="1" step="0.05" value="0.8" /></label>
+  </div>
+
+  <!-- First Play on a computer: the player picks mouse or trackpad (browsers cannot tell them apart) -->
+  <div id="profile-pick" class="screen hidden pick-screen" role="dialog" aria-labelledby="pick-title">
+    <div class="pick-step" data-step="1">
+      <h2 id="pick-title">How are you playing?</h2>
+      <p class="pick-sub">On a laptop without a mouse? Pick trackpad. You can change this any time in Controls.</p>
+      <div class="pick-cards">
+        <button class="set-card pick-card" data-profile="mouse"></button>
+        <button class="set-card pick-card" data-profile="trackpad"></button>
+      </div>
+    </div>
+    <div class="pick-step hidden" data-step="2">
+      <h2>Trackpad controls are on</h2>
+      <p class="pick-sub">Glide one finger to look · <kbd>Q</kbd> aims · click or <kbd>F</kbd> shoots · <kbd>R</kbd> reloads.<br />Want a one-minute training run first?</p>
+      <div class="buttons pick-buttons">
+        <button id="pick-training">Start training</button>
+        <button id="pick-skip" class="secondary">Skip and play</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="tutorial-done" class="screen hidden" role="dialog" aria-labelledby="td-title">
+    <h2 id="td-title">Training complete</h2>
+    <p class="tagline">Every control can be changed in Controls, any time, also from the pause menu.</p>
+    <div class="buttons">
+      <button id="td-play">Play now</button>
+      <button id="td-again" class="secondary">Run it again</button>
+      <button id="td-menu" class="secondary">Menu</button>
+    </div>
+  </div>
+
+  <div id="gameover" class="screen hidden">
+    <h1 class="title red">YOU DIED</h1>
+    <p id="go-stats"></p>
+    <div class="buttons">
+      <button id="btn-retry">Try again</button>
+      <button id="btn-menu" class="secondary">Menu</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

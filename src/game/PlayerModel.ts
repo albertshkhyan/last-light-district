@@ -1,0 +1,481 @@
+import * as THREE from 'three';
+import { Assets } from './Assets';
+import { WEAPONS, WEAPON_ORDER, type WeaponDef, type WeaponId } from './config';
+import { FootLock } from './FootLock';
+import { RestPose, rotateWorld } from './Rig';
+import type { SurvivorAssets, SurvivorTemplate } from './SurvivorAssets';
+import type { SurvivorDef } from './survivors';
+import { buildViewmodel } from './Weapons';
+import { GripDebug } from './grip/GripDebug';
+import { HandRig } from './grip/HandRig';
+import { grips } from './grip/profiles';
+
+type ClipKey = 'idle' | 'walk' | 'jog' | 'sprint' | 'jumpStart' | 'jump' | 'jumpLand' | 'death';
+const CLIP_KEYS: ClipKey[] = ['idle', 'walk', 'jog', 'sprint', 'jumpStart', 'jump', 'jumpLand', 'death'];
+type Stride = 'walk' | 'jog' | 'sprint';
+const STRIDES: Stride[] = ['walk', 'jog', 'sprint'];
+/** Fallback ground speeds (m/s) if a loop could not be measured on the skeleton. */
+const FALLBACK_SPEED: Record<Stride, number> = { walk: 1.4, jog: 3.4, sprint: 6.2 };
+/** Below this the body stands; above it the stride loops take over. */
+const STAND = 0.3;
+/** The legs may turn this far (rad) from the aim before the body has to step around. */
+const TURN_LIMIT = 1.0;
+/** Furthest the legs turn from the aim when strafing (rad); the spine takes the rest back to the aim. */
+const LEG_YAW_MAX = 1.4;
+/** How much of the standing landing clip to use when touching down at ground speed v (m/s). */
+/** Turning in place: step cycles per second (two steps each) and the swing foot's lift (m). */
+const TURN_STEP_RATE = 1.4;
+/** Fastest the legs re-aim at a change of direction (rad/s). */
+const LEG_YAW_RATE = 7;
+const _lift: [number, number] = [0, 0];
+const TURN_STEP_LIFT = 0.07;
+const landWeight = (v: number) => THREE.MathUtils.clamp(1 - (v - 1) / 3.5, 0.12, 1);
+/** How long the landing state holds before locomotion takes over. */
+const landHold = (v: number) => 0.12 + 0.22 * landWeight(v);
+type Mode = 'ground' | 'takeoff' | 'air' | 'land' | 'dead';
+
+interface Gun { group: THREE.Group; muzzle: THREE.Object3D; box: THREE.Box3; flash: THREE.Sprite }
+
+/** The player's body for the third-person camera: the survivor picked on the select screen. */
+export class PlayerModel {
+  /** At the player's feet, turned to the aim yaw; its -Z is forward. */
+  readonly root = new THREE.Group();
+  private model: THREE.Object3D | null = null;
+  protected mixer!: THREE.AnimationMixer;
+  protected actions = new Map<ClipKey, THREE.AnimationAction>();
+  /** Current blend weight of each action (they always sum to 1). */
+  protected weights = new Map<ClipKey, number>();
+  /** Measured stride loops: ground speed, distance per loop, left-foot-down phase. */
+  private gait = new Map<Stride, { speed: number; cycle: number; phase: number }>();
+  /** Shared stride phase (0..1, left foot down at 0) that every stride loop follows, so blends never cross feet. */
+  private strideP = 0;
+  /** The floor under the feet: where they are when grounded, where they left it while in the air. */
+  private floorY = 0;
+  /** Turning in place: the step cycle (left swings in [0, 0.4), right in [0.5, 0.9)) and each foot's lift (m). */
+  private turnP = 0;
+  private stepping = false;
+  private readonly turnLift: [number, number] = [0, 0];
+  /** Measured hips lift per clip that keeps its lowest foot on the ground. */
+  private lift = new Map<ClipKey, number>();
+  /** Ankles and toes, with their standing heights above the feet (for the ground-contact constraint). */
+  private contacts: { bone: THREE.Object3D; rest: number }[] = [];
+  /** Foot locking: a planted foot is held where it touched down until the clip lifts it. */
+  private feet!: FootLock;
+  /** Gameplay leg layer: ground constraint and foot locking (the lab turns it off to show the clips alone). */
+  protected legIK = true;
+  /** Locks let go because they stretched too far (QA counter). */
+  get lockReleases() { return this.feet?.releases ?? 0; }
+  protected mode: Mode = 'ground';
+  private modeT = 0;
+  private airT = 0;
+  /** World yaw the feet point along while standing (they stay planted while the aim turns). */
+  private feetYaw = 0;
+  private turning = false;
+  private standT = 0;
+  private strideDir = 1;
+  private rest!: RestPose;
+  private bones!: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'neck' | 'head', THREE.Bone>;
+  /** Hands on the weapon. */
+  rig!: HandRig;
+  /**
+   * Animation-lab switches. raw: show only the clips (and the legs turned toward the travel direction), without the
+   * aim, the bladed stance, the gun or the hand IK, to check the retargeted animation on its own.
+   */
+  raw = false;
+  /** Share of the counter-twist (legs back to the aim) taken by spine, spine1 and spine2. */
+  protected spineSplit: [number, number, number] = [0.5, 0.3, 0.2];
+  readonly gripDebug = new GripDebug(0.05);
+  private guns = new Map<WeaponId, Gun>();
+  private weapon: WeaponId = 'pistol';
+  protected legYaw = 0;
+  private kick = 0;
+  private sprintK = 0;
+  private torso = 0;
+  private flashT = 0;
+  /** The survivor in use; its id is the grips.json character key. */
+  survivor: SurvivorDef | null = null;
+  private gunsLoaded = false;
+  get loaded() { return this.gunsLoaded && !!this.model; }
+  /** grips.json character key of the current survivor. */
+  get gripId() { return this.survivor?.grip ?? 'fpArms'; }
+
+  /** The three third-person guns (shared by every survivor; scaled per survivor). */
+  async loadGuns(assets: Assets) {
+    for (const id of WEAPON_ORDER) {
+      const def = WEAPONS[id];
+      const gltf = await assets.gltf(def.model);
+      const { group, muzzle, box } = buildViewmodel(gltf.scene, def);
+      group.traverse((o) => { if ((o as THREE.Mesh).isMesh) (o as THREE.Mesh).castShadow = true; });
+      group.visible = false;
+      const flash = new THREE.Sprite(new THREE.SpriteMaterial({
+        map: assets.texture('vfx/muzzle_01.png', { srgb: true }), color: 0xffd9a0, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true,
+      }));
+      flash.visible = false;
+      flash.scale.setScalar(0.35);
+      muzzle.add(flash);
+      this.root.add(group);
+      this.guns.set(id, { group, muzzle, box, flash });
+    }
+    this.gunsLoaded = true;
+    this.setWeapon(this.weapon);
+  }
+
+  /** Swap the body to another survivor (loads it if needed). The previous body's GPU resources are kept in the shared cache. */
+  async setSurvivor(survivors: SurvivorAssets, def: SurvivorDef) {
+    if (this.survivor?.id === def.id && this.model) return;
+    const t = await survivors.load(def);
+    this.use(survivors, t);
+  }
+
+  private use(survivors: SurvivorAssets, t: SurvivorTemplate) {
+    if (this.model) { this.mixer.stopAllAction(); this.mixer.uncacheRoot(this.model); this.model.parent?.remove(this.model); }
+    const { model } = survivors.instance(t);
+    // the instance wrapper is not needed here: the model goes straight under root, which follows the player
+    this.model = model;
+    this.survivor = t.def;
+    this.root.add(model);
+    this.root.updateMatrixWorld(true);
+    const S = t.def.skeleton;
+    const b = (n: string) => {
+      const bone = model.getObjectByName(n) as THREE.Bone | undefined;
+      if (!bone) throw new Error(`survivor ${t.def.id}: bone ${n} missing`);
+      return bone;
+    };
+    this.bones = {
+      hips: b(S.body.hips), spine: b(S.body.spine), spine1: b(S.body.spine1), spine2: b(S.body.spine2), neck: b(S.body.neck), head: b(S.body.head),
+    };
+    this.rig = new HandRig(model, S.hands);
+    const restY = (o: THREE.Object3D) => o.getWorldPosition(_v1).y - this.root.position.y;
+    this.contacts = [...S.feet, ...S.toes].map((n) => ({ bone: b(n), rest: restY(b(n)) }));
+    this.feet = new FootLock(model, S.feet, S.toes, this.root.position.y);
+    this.rest = new RestPose(model);
+    this.mixer = new THREE.AnimationMixer(model);
+    this.actions.clear();
+    this.weights.clear();
+    this.gait.clear();
+    for (const key of CLIP_KEYS) {
+      const clip = t.clips.get(t.def.animations[key]);
+      if (!clip) continue;
+      const a = this.mixer.clipAction(clip);
+      if (key === 'death' || key === 'jumpStart' || key === 'jumpLand') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
+      // the stride loops are driven by the shared phase, not by the mixer's clock
+      if ((STRIDES as string[]).includes(key)) a.timeScale = 0;
+      a.setEffectiveWeight(0).play();
+      this.actions.set(key, a);
+      this.weights.set(key, 0);
+    }
+    this.lift.clear();
+    for (const key of CLIP_KEYS) {
+      const name = t.def.animations[key];
+      const l = t.lift.get(name);
+      if (l !== undefined) this.lift.set(key, l);
+    }
+    for (const key of STRIDES) {
+      const clip = t.clips.get(t.def.animations[key]);
+      const g = clip && t.gait.get(clip.name);
+      const speed = g && g.speed > 0.2 ? g.speed : FALLBACK_SPEED[key];
+      this.gait.set(key, { speed, cycle: speed * (clip?.duration ?? 1), phase: g?.phase ?? 0 });
+    }
+    for (const [id, g] of this.guns) g.group.scale.setScalar(t.def.weaponScale?.[id] ?? 1);
+    this.enter('ground');
+    this.weights.set('idle', 1);
+  }
+
+  /** The weapon in the hands now. */
+  get gun() { return this.guns.get(this.weapon)!.group; }
+  get weaponId() { return this.weapon; }
+
+  setWeapon(id: WeaponId) {
+    this.weapon = id;
+    for (const [k, g] of this.guns) g.group.visible = k === id;
+  }
+
+  protected enter(mode: Mode) {
+    this.mode = mode;
+    this.modeT = 0;
+    const once: Partial<Record<Mode, ClipKey>> = { takeoff: 'jumpStart', land: 'jumpLand', dead: 'death' };
+    const key = once[mode];
+    if (key) this.actions.get(key)?.reset().play();
+  }
+
+  /** Locomotion blend for a ground speed: idle and the stride loops, weighted between their measured speeds. */
+  private strideWeights(v: number, sprinting: boolean, out: Map<ClipKey, number>) {
+    const sw = this.gait.get('walk')!.speed, sj = this.gait.get('jog')!.speed, ss = this.gait.get('sprint')!.speed;
+    // not sprinting: the jog loop is the fastest one (it just steps quicker at higher speed)
+    const top = sprinting ? ss : sj;
+    if (v <= sw) { out.set('idle', 1 - v / sw); out.set('walk', v / sw); }
+    else if (v <= sj || !sprinting) { const k = Math.min(1, (v - sw) / (sj - sw)); out.set('walk', 1 - k); out.set('jog', k); }
+    else { const k = Math.min(1, (v - sj) / Math.max(0.1, top - sj)); out.set('jog', 1 - k); out.set('sprint', k); }
+  }
+
+  /** Fired a shot: recoil and a muzzle flash on the third-person gun. */
+  shot(def: WeaponDef) {
+    this.kick = Math.min(1, this.kick + (def.pellets > 1 ? 1 : 0.5));
+    const g = this.guns.get(this.weapon);
+    if (!g) return;
+    g.flash.visible = true;
+    g.flash.material.rotation = Math.random() * Math.PI * 2;
+    this.flashT = 0.05;
+  }
+
+  muzzleWorld(out = new THREE.Vector3()) {
+    const g = this.guns.get(this.weapon);
+    return g ? g.muzzle.getWorldPosition(out) : this.root.getWorldPosition(out).setY(1.4);
+  }
+
+  reset() {
+    this.legYaw = 0;
+    this.feet?.reset();
+    this.floorY = this.root.position.y;
+    this.turning = false;
+    this.actions.get('death')?.stop();
+    for (const k of this.weights.keys()) this.weights.set(k, k === 'idle' ? 1 : 0);
+    this.enter('ground');
+  }
+
+  /**
+   * Picks the animation state and blends it. Stride loops (walk, jog, sprint) share one phase advanced by the real
+   * ground speed over the blended stride length, so the planted foot moves at the speed the body does (no sliding)
+   * and a walk-to-jog blend keeps both loops on the same foot. Standing, the feet stay planted while the aim turns;
+   * past TURN_LIMIT (or after standing twisted a moment) they step around to the aim.
+   */
+  protected locomotion(dt: number, s: { yaw: number; velocity: THREE.Vector3; onGround: boolean; sprinting: boolean; alive: boolean }) {
+    const fwdV = -(s.velocity.x * Math.sin(s.yaw) + s.velocity.z * Math.cos(s.yaw));
+    const rightV = s.velocity.x * Math.cos(s.yaw) - s.velocity.z * Math.sin(s.yaw);
+    const v = Math.hypot(fwdV, rightV);
+    this.modeT += dt;
+
+    // state
+    if (!s.alive) { if (this.mode !== 'dead') this.enter('dead'); }
+    else if (this.mode === 'dead') this.enter('ground');
+    else if (!s.onGround) {
+      this.airT += dt;
+      if (this.mode === 'ground' || this.mode === 'land') {
+        // a jump (rising fast) takes off at once; walking off a ledge or a step waits a moment before it counts
+        if (s.velocity.y > 1.5 && this.actions.has('jumpStart')) {
+          this.enter('takeoff');
+          // the game's jump leaves the ground at once: skip the clip's crouch and start at the push-off
+          const a = this.actions.get('jumpStart')!;
+          a.time = a.getClip().duration * TAKEOFF_AT;
+        } else if (this.airT > 0.15) this.enter('air');
+      } else if (this.mode === 'takeoff') {
+        const a = this.actions.get('jumpStart')!;
+        if (a.time >= a.getClip().duration * 0.98 || (s.velocity.y < 0 && this.modeT > 0.15)) this.enter('air');
+      }
+    } else {
+      if (this.mode === 'takeoff' || this.mode === 'air') {
+        this.enter(this.airT > 0.3 && this.actions.has('jumpLand') ? 'land' : 'ground');
+        // touch down at the start of a stance (strideP 0 / 0.5 are the left / right touchdowns), so the landing foot
+        // gets a whole stance to stay planted; the phase stood still in the air and could be at the end of one
+        if (v > STAND) this.strideP = this.strideP < 0.25 || this.strideP >= 0.75 ? 0 : 0.5;
+      } else if (this.mode === 'land' && this.modeT > landHold(v)) this.enter('ground');
+      this.airT = 0;
+    }
+
+    // legs
+    const standing = v < STAND;
+    if (this.mode === 'ground' && !standing) {
+      let ang = Math.atan2(rightV, fwdV);
+      // facing the legs forward or backward along the motion: past 108° always backward; between 72° and 108°
+      // whichever needs less hip rotation from where the legs are (a strafe that reverses backpedals for a moment
+      // instead of swinging the hips through 160° over planted feet), with the current choice kept (hysteresis)
+      const abs = Math.abs(ang), angB = ang - Math.sign(ang) * Math.PI;
+      let back = abs > Math.PI * 0.6;
+      if (!back && abs > Math.PI * 0.4) {
+        const turnF = Math.abs(wrapAngle(ang - this.legYaw)), turnB = Math.abs(wrapAngle(angB - this.legYaw));
+        back = this.strideDir < 0 ? turnB < turnF + 0.4 : turnB + 0.4 < turnF;
+      }
+      if (back) ang = angB;
+      this.strideDir = back ? -1 : 1;
+      // the hips turn at most LEG_YAW_RATE so a sharp change of direction is stepped through, not twisted over planted feet
+      const want = THREE.MathUtils.damp(this.legYaw, THREE.MathUtils.clamp(ang, -LEG_YAW_MAX, LEG_YAW_MAX), 10, dt);
+      this.legYaw += THREE.MathUtils.clamp(want - this.legYaw, -LEG_YAW_RATE * dt, LEG_YAW_RATE * dt);
+      this.feetYaw = s.yaw - this.legYaw;
+      this.turning = false;
+      this.standT = 0;
+    } else if (this.mode === 'ground' || this.mode === 'land') {
+      this.standT += dt;
+      const rel = wrapAngle(s.yaw - this.feetYaw);
+      if (!this.turning && (Math.abs(rel) > TURN_LIMIT || (this.standT > 1.2 && Math.abs(rel) > 0.35))) {
+        this.turning = true;
+        // step with the foot on the side of the turn first (yaw grows turning left)
+        if (!this.stepping) { this.turnP = rel > 0 ? 0 : 0.5; this.stepping = true; }
+      }
+      if (this.turning) {
+        this.feetYaw += Math.sign(rel) * Math.min(Math.abs(rel), 3.5 * dt);
+        if (Math.abs(wrapAngle(s.yaw - this.feetYaw)) < 0.03) { this.turning = false; this.standT = 0; }
+      }
+      this.strideDir = 1;
+      this.legYaw = wrapAngle(s.yaw - this.feetYaw);
+    } else {
+      this.legYaw = THREE.MathUtils.damp(this.legYaw, 0, 6, dt);
+      this.feetYaw = s.yaw - this.legYaw;
+    }
+
+    // turn steps: the idle pose does not step, so while turning in place each foot is lifted and carried in turn;
+    // a step in progress finishes after the turn ends
+    // (a step cut short, by moving off or jumping, sets the foot down over a few frames rather than dropping it)
+    const lift = _lift; lift[0] = lift[1] = 0;
+    if (this.stepping) {
+      const inSwing = (u: number) => (u < 0.4 ? u / 0.4 : u >= 0.5 && u < 0.9 ? (u - 0.5) / 0.4 : -1);
+      if (!this.turning && inSwing(this.turnP) < 0 || this.mode !== 'ground' && this.mode !== 'land' || !standing) this.stepping = false;
+      else {
+        this.turnP = fract(this.turnP + TURN_STEP_RATE * dt);
+        const f = inSwing(this.turnP);
+        if (f >= 0) lift[this.turnP < 0.5 ? 0 : 1] = TURN_STEP_LIFT * Math.sin(Math.PI * f);
+      }
+    }
+    for (let i = 0; i < 2; i++) this.turnLift[i] = this.stepping ? lift[i] : THREE.MathUtils.damp(this.turnLift[i], 0, 25, dt);
+
+    // target weights
+    const target = _target;
+    for (const k of CLIP_KEYS) target.set(k, 0);
+    let rate = 10;
+    // stepping around in place: a short, low-weight stride
+    const vStride = this.turning && standing ? 0.6 : v;
+    switch (this.mode) {
+      case 'dead': target.set('death', 1); rate = 8; break;
+      case 'takeoff': target.set('jumpStart', 1); rate = 22; break;
+      case 'air': target.set('jump', 1); rate = 12; break;
+      case 'land': {
+        // Jump_Land is a standing landing (feet stop together): at running speed the body would slide over planted
+        // feet, so it fades with ground speed and the stride carries the landing (a rolling landing)
+        const k = landWeight(v);
+        this.strideWeights(vStride, s.sprinting, target);
+        for (const key of CLIP_KEYS) target.set(key, target.get(key)! * (1 - k));
+        target.set('jumpLand', k);
+        rate = 25;
+        break;
+      }
+      default: this.strideWeights(vStride, s.sprinting, target); rate = this.modeT < 0.25 ? 14 : 10;
+    }
+    let sum = 0;
+    for (const k of CLIP_KEYS) {
+      if (!this.actions.has(k)) continue;
+      const w = THREE.MathUtils.damp(this.weights.get(k) ?? 0, target.get(k)!, rate, dt);
+      this.weights.set(k, w);
+      sum += w;
+    }
+    for (const [k, a] of this.actions) a.setEffectiveWeight(sum > 1e-6 ? this.weights.get(k)! / sum : k === 'idle' ? 1 : 0);
+
+    // shared stride phase
+    let wsum = 0, cyc = 0;
+    for (const k of STRIDES) { const w = this.weights.get(k) ?? 0; wsum += w; cyc += w * this.gait.get(k)!.cycle; }
+    if (wsum > 1e-4) this.strideP = fract(this.strideP + this.strideDir * vStride / (cyc / wsum) * dt);
+    for (const k of STRIDES) {
+      const a = this.actions.get(k);
+      if (a) a.time = fract(this.strideP + this.gait.get(k)!.phase) * a.getClip().duration;
+    }
+  }
+
+  /** Debug and QA: the blend and stride state. */
+  get locoState() {
+    return {
+      mode: this.mode, turning: this.turning, lockReleases: this.lockReleases, legYaw: this.legYaw, strideP: this.strideP,
+      weights: Object.fromEntries(this.weights), gait: Object.fromEntries(this.gait),
+    };
+  }
+
+  update(dt: number, s: {
+    position: THREE.Vector3; yaw: number; pitch: number; velocity: THREE.Vector3; onGround: boolean; sprinting: boolean; alive: boolean;
+    reloadK: number; switchK?: number;
+  }) {
+    if (!this.loaded || !this.model) return;
+    this.root.position.copy(s.position);
+    this.root.rotation.y = s.yaw;
+
+    this.locomotion(dt, s);
+    this.rest.apply();
+    this.mixer.update(dt);
+    this.root.updateMatrixWorld(true);
+    // ground contact: raise (or lower) the hips by the blended, measured lift of the clips playing
+    let lift = 0;
+    for (const [k, l] of this.lift) lift += (this.actions.get(k)?.getEffectiveWeight() ?? 0) * l;
+    // and never through the ground, whatever the blend does: a walk pose blended with the jog's lower hips can push
+    // a foot below the floor that neither clip puts there. Only raises (flight phases are left alone).
+    const legIK = this.legIK && !this.raw;
+    // In the air the floor is taken as the height the feet left (jumps land where they took off, near enough), so
+    // the feet reaching down for the landing do not dip through it in the last frames before touchdown (only between
+    // the take-off height and 45 cm above it: below it the body has stepped off a ledge and that floor is gone).
+    if (s.onGround) this.floorY = this.root.position.y;
+    if (legIK && this.mode !== 'dead' && (s.onGround || Math.abs(this.root.position.y - this.floorY - 0.2) < 0.25)) {
+      let sink = 0;
+      for (const c of this.contacts) sink = Math.max(sink, c.rest - (c.bone.getWorldPosition(_v1).y + lift - this.floorY));
+      lift += sink;
+    }
+    if (Math.abs(lift) > 1e-4) {
+      const h = this.bones.hips;
+      h.getWorldPosition(_v1).y += lift;
+      h.position.copy(h.parent!.worldToLocal(_v1));
+      h.updateMatrixWorld(true);
+    }
+    if (this.mode === 'dead') { this.guns.get(this.weapon)!.group.visible = false; return; }
+    this.guns.get(this.weapon)!.group.visible = true;
+
+    const B = this.bones;
+    // legs follow the movement direction, the torso stays on the aim
+    _q1.setFromAxisAngle(_up, -this.legYaw);
+    rotateWorld(B.hips, _q1);
+    // the spine turns back to the aim over three joints, so no single joint twists more than half of it
+    const [s0, s1, s2] = this.spineSplit;
+    rotateWorld(B.spine, _q1.setFromAxisAngle(_up, this.legYaw * s0));
+    rotateWorld(B.spine1, _q1.setFromAxisAngle(_up, this.legYaw * s1));
+    rotateWorld(B.spine2, _q1.setFromAxisAngle(_up, this.legYaw * s2));
+    if (legIK) {
+      _v3.set(-Math.sin(this.feetYaw), 0, -Math.cos(this.feetYaw));
+      this.feet.update(dt, s.onGround && (this.mode === 'ground' || this.mode === 'land'), this.root.position.y, _v3, 1, undefined, this.stepping || this.turnLift[0] + this.turnLift[1] > 1e-3 ? this.turnLift : undefined);
+    }
+    if (this.raw) { this.guns.get(this.weapon)!.group.visible = false; return; }
+    // bend the spine and head with the aim pitch
+    _right.set(1, 0, 0).applyQuaternion(this.root.quaternion);
+    for (const [bone, k] of [[B.spine1, 0.25], [B.spine2, 0.25], [B.neck, 0.2], [B.head, 0.2]] as const) {
+      rotateWorld(bone, _q1.setFromAxisAngle(_right, s.pitch * k));
+    }
+
+    // bladed stance for long guns: the chest turns toward the shooting side, the head stays on the aim
+    const grip0 = grips.resolve(this.gripId, this.weapon);
+    this.torso = THREE.MathUtils.damp(this.torso, THREE.MathUtils.degToRad(grip0.hold.torso ?? 0), 8, dt);
+    if (Math.abs(this.torso) > 1e-4) {
+      _q1.setFromAxisAngle(_up, -this.torso * 0.5);
+      rotateWorld(B.spine1, _q1);
+      rotateWorld(B.spine2, _q1);
+      rotateWorld(B.neck, _q1.setFromAxisAngle(_up, this.torso * 0.6));
+      rotateWorld(B.head, _q1.setFromAxisAngle(_up, this.torso * 0.4));
+    }
+
+    // The gun: aim rotation (pitch, recoil climb, low-ready while sprinting), placed so the right palm sits where the
+    // profile's hold puts it from the right shoulder. It reads the animated shoulder, never the hands.
+    this.kick = THREE.MathUtils.damp(this.kick, 0, 14, dt);
+    this.sprintK = THREE.MathUtils.damp(this.sprintK, s.sprinting ? 1 : 0, 8, dt);
+    const grip = grips.resolve(this.gripId, this.weapon);
+    const gun = this.guns.get(this.weapon)!;
+    const g = gun.group;
+    // weapon switch: the gun dips and turns in toward the chest, the new one comes back up from there
+    const sw = Math.sin(Math.min(1, s.switchK ?? 0) * Math.PI / 2);
+    g.quaternion.setFromEuler(_e.set(s.pitch + this.kick * 0.12 - this.sprintK * 0.6 - sw * 0.9, this.sprintK * 0.45 + sw * 0.5, 0, 'YXZ'));
+    const shoulder = this.root.worldToLocal(this.rig.arms.right.upper.getWorldPosition(_v1));
+    const h = grip.hold, sp = grip.sockets.right.pos;
+    _v2.set(h.dir[0], h.dir[1], h.dir[2]).normalize().multiplyScalar(h.reach * this.rig.armLength('right'));
+    _v3.set(sp[0], sp[1], sp[2]).multiplyScalar(g.scale.x);
+    g.position.copy(_v2).sub(_v3).applyQuaternion(g.quaternion).add(shoulder);
+    if (sw > 0) g.position.y -= sw * 0.12;
+    // recoil shoves the gun back along its bore; the hands ride it
+    g.position.add(_v4.set(0, 0, this.kick * 0.05).applyQuaternion(g.quaternion));
+    g.updateMatrixWorld(true);
+    this.rig.pose({ weapon: g, grip, body: this.root.quaternion, reload: s.reloadK });
+    this.gripDebug.update(this.rig, `third person · ${this.weapon}`);
+
+    if (this.flashT > 0 && (this.flashT -= dt) <= 0) gun.flash.visible = false;
+  }
+}
+
+/** Where in Jump_Start the take-off begins (the clip opens with a crouch the game's instant jump has no time for). */
+const TAKEOFF_AT = 0.35;
+const _target = new Map<ClipKey, number>();
+const fract = (x: number) => x - Math.floor(x);
+const wrapAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
+const _up = new THREE.Vector3(0, 1, 0);
+const _right = new THREE.Vector3();
+const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3();
+const _q1 = new THREE.Quaternion();
+const _e = new THREE.Euler();

@@ -1,0 +1,23 @@
+{
+  "name": "last-light-district",
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc",
+    "assets": "node scripts/import-assets.mjs && node scripts/encode-intro.mjs && node scripts/optimize-models.mjs",
+    "optimize": "node scripts/optimize-models.mjs"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/cli": "^4.5.1",
+    "@types/three": "^0.187.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  },
+  "private": true,
+  "type": "module"
+}

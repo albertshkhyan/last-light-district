@@ -1,0 +1,650 @@
+import * as THREE from 'three';
+import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
+import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { Assets } from './Assets';
+import { Audio } from './Audio';
+import { ZOMBIE_KINDS, type ZombieKind, type ZombieKindDef } from './config';
+import type { Gait } from './Gait';
+import { measureGait } from './Gait';
+import { Level } from './Level';
+import { hash, makeProfile, rng, styleFor, type BaseClip, type Injury, type VariantId, type Wounds, type ZombieProfile } from './zombie/variation';
+import { ZombieMotion } from './zombie/ZombieMotion';
+
+/** Offset between the rigged models' forward axis and our yaw convention (both +Z, checked in game). */
+const MODEL_YAW = 0;
+const RADIUS = 0.32;
+
+type State = 'rise' | 'chase' | 'attack' | 'stagger' | 'dead';
+
+export interface HitResult {
+  zombie: Zombie;
+  dist: number;
+  point: THREE.Vector3;
+  head: boolean;
+  region: HitRegion;
+}
+
+export type HitRegion = 'head' | 'torso' | 'leg_l' | 'leg_r' | 'arm_l' | 'arm_r';
+
+/** Animation level of detail by distance: near = every frame, full layer, foot locking; far = 12 fps, clips only. */
+export const ZOMBIE_LOD = { near: 14, medium: 32 } as const;
+const LOD_STEP = [0, 1 / 30, 1 / 12] as const;
+/** Turn rate limits (rad/s): heavier zombies swing round slower and slow down to do it. */
+const TURN_RATE = { walker: 2.6, runner: 4.2, brute: 1.7, crawl: 1.3 } as const;
+
+type BoneKey = 'head' | 'neck' | 'pelvis' | 'spine' | 'calfL' | 'calfR' | 'thighL' | 'thighR' | 'footL' | 'footR'
+  | 'upperarmL' | 'upperarmR' | 'lowerarmL' | 'lowerarmR' | 'handL' | 'handR';
+
+export class Zombie {
+  readonly root = new THREE.Group();
+  readonly model: THREE.Object3D;
+  readonly mixer: THREE.AnimationMixer;
+  private actions = new Map<string, THREE.AnimationAction>();
+  /** Blend weights the actions are moving toward, and how fast (1 / fade time). */
+  private targets = new Map<THREE.AnimationAction, number>();
+  private fadeRate = 5;
+  private bones: Record<BoneKey, THREE.Object3D>;
+  /** Procedural layer and crawl (see zombie/ZombieMotion.ts). */
+  readonly motion: ZombieMotion;
+
+  def!: ZombieKindDef;
+  profile!: ZombieProfile;
+  hp = 100;
+  maxHp = 100;
+  speed = 1;
+  state: State = 'chase';
+  stateT = 0;
+  attackCd = 0;
+  active = false;
+  private attackDone = false;
+  private attackLen = 1;
+  private los = false;
+  private losT = 0;
+  private groanT = 0;
+  private knock = new THREE.Vector3();
+  readonly vel = new THREE.Vector3();
+  readonly steer = new THREE.Vector3();
+  private deadT = 0;
+  /** Procedural hit jolt layered on top of the clips: amplitude, decays to 0. */
+  private flinch = 0;
+  /** Knocked down: get up with the Rise clip when the stagger ends (or start crawling, legs gone). */
+  private down = false;
+  private flinchHead = 0;
+  private flinchAxis = new THREE.Vector3(1, 0, 0);
+  /** Wounds so far and the movement they give (see zombie/variation.ts styleFor). */
+  readonly wounds: Wounds = { legL: 0, legR: 0, armL: 0, armR: 0, hp: 1, down: false };
+  injury: Injury = 'healthy';
+  moveLabel = '';
+  private base: BaseClip | null = 'Walk';
+  /** Shared stride phase (left foot down at 0), advanced by the ground speed over the measured stride. */
+  private strideP = 0;
+  private yawPrev = 0;
+  private turnRate = 0;
+  lod: 0 | 1 | 2 = 0;
+  private animAcc = 0;
+  private time = 0;
+
+  constructor(readonly modelName: string, gltf: GLTF, private gait: Map<string, Gait>) {
+    this.model = SkeletonUtils.clone(gltf.scene);
+    this.model.rotation.y = MODEL_YAW;
+    this.model.traverse((o) => {
+      const m = o as THREE.SkinnedMesh;
+      if (m.isMesh) {
+        m.castShadow = true;
+        m.receiveShadow = true;
+        m.frustumCulled = false;
+      }
+    });
+    this.root.add(this.model);
+    this.mixer = new THREE.AnimationMixer(this.model);
+    for (const clip of gltf.animations) this.actions.set(clip.name, this.mixer.clipAction(clip));
+    const find = (n: string) => {
+      const b = this.model.getObjectByName(n);
+      if (!b) throw new Error(`bone ${n} missing in ${modelName}`);
+      return b;
+    };
+    this.bones = {
+      head: find('Head'), neck: find('neck_01'), pelvis: find('pelvis'), spine: find('spine_02'), calfL: find('calf_l'), calfR: find('calf_r'),
+      thighL: find('thigh_l'), thighR: find('thigh_r'), footL: find('foot_l'), footR: find('foot_r'),
+      upperarmL: find('upperarm_l'), upperarmR: find('upperarm_r'), lowerarmL: find('lowerarm_l'), lowerarmR: find('lowerarm_r'),
+      handL: find('hand_l'), handR: find('hand_r'),
+    };
+    this.motion = new ZombieMotion(this.model, this.root);
+    this.root.visible = false;
+  }
+
+  get position() { return this.root.position; }
+  get alive() { return this.active && this.state !== 'dead'; }
+
+  /**
+   * Bring this zombie into play. Everything about how it moves comes from `profile` (drawn from a seed), so the same
+   * seed gives the same zombie: speed, size, facing, posture, stride and its locomotion style.
+   */
+  spawn(def: ZombieKindDef, pos: THREE.Vector3, rise: boolean, healthMult: number, speedMult: number, profile: ZombieProfile) {
+    this.def = def;
+    this.profile = profile;
+    const r = rng(hash(profile.seed, 3));
+    this.maxHp = this.hp = def.health * healthMult;
+    this.speed = THREE.MathUtils.lerp(def.speed[0], def.speed[1], r()) * profile.speedMul * speedMult;
+    this.root.position.copy(pos);
+    this.root.scale.setScalar(def.scale * (0.95 + r() * 0.1));
+    this.root.rotation.y = this.yawPrev = r() * Math.PI * 2;
+    this.root.visible = true;
+    this.active = true;
+    this.attackCd = 0.5;
+    this.vel.set(0, 0, 0);
+    this.knock.set(0, 0, 0);
+    this.groanT = 1 + Math.random() * 5;
+    this.deadT = 0;
+    this.flinch = this.flinchHead = 0;
+    this.down = false;
+    Object.assign(this.wounds, { legL: 0, legR: 0, armL: 0, armR: 0, hp: 1, down: false });
+    this.strideP = profile.phase;
+    this.time = 0;
+    this.animAcc = 0;
+    this.motion.setProfile(profile);
+    this.restyle(true);
+    this.mixer.stopAllAction();
+    for (const a of this.actions.values()) a.setEffectiveWeight(0);
+    this.targets.clear();
+    if (rise) {
+      this.setState('rise');
+      this.play('Rise', { loop: false, fade: 0 });
+    } else {
+      this.setState('chase');
+      this.playMove(true);
+    }
+  }
+
+  despawn() {
+    this.active = false;
+    this.root.visible = false;
+    this.mixer.stopAllAction();
+  }
+
+  private setState(s: State) {
+    this.state = s;
+    this.stateT = 0;
+  }
+
+  /** The movement style from the born variant and the wounds so far. */
+  private restyle(instant = false) {
+    const st = styleFor(this.profile.variant, this.wounds);
+    this.base = st.base;
+    this.injury = st.injury;
+    this.moveLabel = st.label;
+    this.motion.setStyle(st.style, instant);
+    this.motion.setCrawl(st.base === null, instant);
+  }
+
+  get crawling() { return this.base === null; }
+
+  /** Start a clip on its own (one-shots: rise, attacks, hits, death), fading the others out over `fade` seconds. */
+  private play(name: string, o: { loop?: boolean; fade?: number; timeScale?: number } = {}) {
+    const a = this.actions.get(name);
+    if (!a) return 0;
+    a.reset();
+    a.setLoop(o.loop === false ? THREE.LoopOnce : THREE.LoopRepeat, Infinity);
+    a.clampWhenFinished = o.loop === false;
+    a.timeScale = o.timeScale ?? 1;
+    a.play();
+    this.targets.clear();
+    this.targets.set(a, 1);
+    const fade = o.fade ?? 0.2;
+    this.fadeRate = fade > 0 ? 3 / fade : Infinity;
+    return a.getClip().duration / a.timeScale;
+  }
+
+  /**
+   * Locomotion: the style's base loop (its clock driven by the stride phase, not the mixer) blended with Idle by the
+   * ground speed, so a zombie that stops stands instead of walking in place. A crawler lies on top of Idle.
+   */
+  private playMove(instant = false) {
+    const loop = this.base ? this.actions.get(this.base) : null;
+    const idle = this.actions.get('Idle');
+    this.targets.clear();
+    if (loop) { loop.timeScale = 0; loop.setLoop(THREE.LoopRepeat, Infinity); if (!loop.isRunning()) loop.play(); }
+    if (idle) { idle.timeScale = 1; idle.setLoop(THREE.LoopRepeat, Infinity); if (!idle.isRunning()) idle.play(); }
+    this.fadeRate = instant ? Infinity : 3 / 0.3;
+    this.updateLocoTargets();
+  }
+
+  private updateLocoTargets() {
+    const loop = this.base ? this.actions.get(this.base) : null;
+    const idle = this.actions.get('Idle');
+    const k = this.base ? THREE.MathUtils.clamp(Math.hypot(this.vel.x, this.vel.z) / 0.5, 0, 1) : 0;
+    this.targets.clear();
+    if (loop) this.targets.set(loop, idle ? k : 1);
+    if (idle) this.targets.set(idle, loop ? 1 - k : 1);
+  }
+
+  /** Move every action's weight toward its target and keep the total at 1 (no blending toward the bind pose). */
+  private blend(dt: number) {
+    const k = Number.isFinite(this.fadeRate) ? 1 - Math.exp(-this.fadeRate * dt) : 1;
+    let sum = 0;
+    for (const a of this.actions.values()) {
+      const w0 = a.getEffectiveWeight();
+      const goal = this.targets.get(a) ?? 0;
+      if (w0 === 0 && goal === 0) continue;
+      let w = w0 + (goal - w0) * k;
+      if (goal === 0 && w < 0.01) { w = 0; a.stop(); }
+      a.setEffectiveWeight(w);
+      sum += w;
+    }
+    if (sum > 1e-4 && Math.abs(sum - 1) > 1e-3) for (const a of this.actions.values()) {
+      const w = a.getEffectiveWeight();
+      if (w > 0) a.setEffectiveWeight(w / sum);
+    }
+  }
+
+  /** Upper chest in world space, for aim assist; null while dead or still rising out of the ground. */
+  aimPoint(out: THREE.Vector3): THREE.Vector3 | null {
+    if (!this.alive || this.state === 'rise') return null;
+    this.bones.pelvis.getWorldPosition(_a);
+    this.bones.neck.getWorldPosition(out);
+    return out.lerp(_a, 0.35);
+  }
+
+  /** Body line from the hips to the centre of the head (world space), for aim assist; false while dead or rising. */
+  aimSegment(lo: THREE.Vector3, hi: THREE.Vector3): boolean {
+    if (!this.alive || this.state === 'rise') return false;
+    this.bones.pelvis.getWorldPosition(lo);
+    this.bones.head.getWorldPosition(_h);
+    this.bones.neck.getWorldPosition(_n);
+    hi.copy(_h).sub(_n).multiplyScalar(0.9).add(_h); // same head centre as the hit sphere
+    lo.lerp(_n, 0.15);
+    return true;
+  }
+
+  // --------------------------------------------------------------- hit volumes
+  /** Nearest hit along the ray: head sphere, torso capsule, and a capsule per upper/lower limb segment. */
+  hitTest(ray: THREE.Ray, maxDist: number): { dist: number; head: boolean; region: HitRegion } | null {
+    if (!this.alive) return null;
+    const s = this.root.scale.x * (this.def.kind === 'brute' ? 1.35 : 1);
+    // quick reject with a bounding sphere around the torso (a crawler lies along the ground: a bigger sphere)
+    this.bones.pelvis.getWorldPosition(_a);
+    if (ray.distanceSqToPoint(_a) > 1.7 * 1.7 * s * s) return null;
+
+    this.bones.head.getWorldPosition(_h);
+    this.bones.neck.getWorldPosition(_n);
+    const headC = _hc.copy(_h).sub(_n).multiplyScalar(0.9).add(_h);
+    const headR = 0.15 * s;
+    let best: { dist: number; head: boolean; region: HitRegion } | null = null;
+    const dh = raySphere(ray, headC, headR);
+    if (dh !== null && dh < maxDist) best = { dist: dh, head: true, region: 'head' };
+    const consider = (d: number | null, region: HitRegion) => {
+      if (d !== null && d < maxDist && (!best || d < best.dist - (best.head ? 0.05 : 0))) best = { dist: d, head: false, region };
+    };
+    consider(rayCapsule(ray, _a, _n, 0.24 * s), 'torso');
+    const B = this.bones;
+    const seg = (x: THREE.Object3D, y: THREE.Object3D, r: number, region: HitRegion) =>
+      consider(rayCapsule(ray, x.getWorldPosition(_l1), y.getWorldPosition(_l2), r * s), region);
+    seg(B.thighL, B.calfL, 0.12, 'leg_l'); seg(B.calfL, B.footL, 0.085, 'leg_l');
+    seg(B.thighR, B.calfR, 0.12, 'leg_r'); seg(B.calfR, B.footR, 0.085, 'leg_r');
+    seg(B.upperarmL, B.lowerarmL, 0.075, 'arm_l'); seg(B.lowerarmL, B.handL, 0.06, 'arm_l');
+    seg(B.upperarmR, B.lowerarmR, 0.075, 'arm_r'); seg(B.lowerarmR, B.handR, 0.06, 'arm_r');
+    return best;
+  }
+
+  /** Returns true if this hit killed it. `region` (where it was hit) drives the injury states. */
+  damage(amount: number, head: boolean, dir: THREE.Vector3, stagger: boolean, region?: HitRegion): boolean {
+    if (!this.alive) return false;
+    this.hp -= amount;
+    if (this.hp <= 0) {
+      this.setState('dead');
+      this.play('Death', { loop: false, fade: 0.1, timeScale: 1.1 });
+      this.motion.setCrawl(false, true);
+      this.knock.copy(dir).setY(0).normalize().multiplyScalar(stagger ? 2.5 : 1);
+      return true;
+    }
+    // wounds: a limb counts a hit when the shot carried real damage (a fifth of full health, or a stagger)
+    const w = this.wounds;
+    w.hp = this.hp / this.maxHp;
+    const counts = stagger || amount >= this.maxHp * 0.2;
+    if (counts && region === 'leg_l') w.legL++;
+    else if (counts && region === 'leg_r') w.legR++;
+    else if (counts && region === 'arm_l') w.armL++;
+    else if (counts && region === 'arm_r') w.armR++;
+    const wasCrawling = this.crawling;
+    this.restyle();
+    if (this.state === 'rise') return false;
+    const canFlinch = Math.random() < this.def.flinchChance || (head && this.def.kind !== 'brute') || stagger;
+    // every hit jolts the body a little on top of the animation; a flinch also plays a hit clip and stops it
+    this.kickBody(dir, head, canFlinch ? 0.45 : 0.35);
+    if (this.crawling) {
+      // a crawler only jolts; one that just lost its legs drops where it stands
+      if (!wasCrawling) { this.setState('chase'); this.playMove(); }
+      return false;
+    }
+    // a leg shot that staggers takes the legs out from under it
+    const legShot = region === 'leg_l' || region === 'leg_r';
+    if (canFlinch && this.state !== 'stagger' && this.state !== 'attack') {
+      const big = (stagger || (legShot && counts && Math.random() < 0.35)) && this.def.kind !== 'brute';
+      this.setState('stagger');
+      const len = this.play(big ? 'Hit_Knockback' : head ? 'Hit_Head' : 'Hit_Chest', { loop: false, fade: 0.06, timeScale: big ? 1.15 : 1.2 });
+      this.stateT = -len;
+      this.down = big;
+      w.down = big;
+      if (big) { this.knock.copy(dir).setY(0).normalize().multiplyScalar(3); this.restyle(); }
+    }
+    return false;
+  }
+
+  private kickBody(dir: THREE.Vector3, head: boolean, k: number) {
+    // rotate about the horizontal axis perpendicular to the shot so the torso bends away from it
+    this.flinchAxis.set(dir.z, 0, -dir.x).normalize();
+    this.flinch = Math.min(1, this.flinch + 0.6 * k);
+    if (head) this.flinchHead = Math.min(1, this.flinchHead + 0.9 * k);
+  }
+
+  /** Apply the flinch on top of the animated pose (call after mixer.update). */
+  private applyFlinch(dt: number) {
+    if (this.flinch < 0.01 && this.flinchHead < 0.01) return;
+    const rotate = (bone: THREE.Object3D, angle: number) => {
+      bone.parent!.getWorldQuaternion(_pq);
+      _q.setFromAxisAngle(this.flinchAxis, angle);
+      // local = parent^-1 * world * parent * local
+      bone.quaternion.premultiply(_pq.clone().invert().multiply(_q).multiply(_pq));
+    };
+    const e = (x: number) => Math.sin(Math.min(1, x) * Math.PI * 0.5);
+    rotate(this.bones.spine, 0.45 * e(this.flinch));
+    rotate(this.bones.head, 0.7 * e(this.flinchHead) + 0.15 * e(this.flinch));
+    this.flinch *= Math.exp(-7 * dt);
+    this.flinchHead *= Math.exp(-6 * dt);
+  }
+
+  /**
+   * Pose the body: blend weights, the stride loop's clock, the mixer, the hit jolt and the procedural layer. Runs every
+   * frame near the camera, at 30 fps at medium range and 12 fps far away (the pose holds in between).
+   */
+  private animate(dt: number) {
+    this.animAcc += dt;
+    if (this.animAcc < LOD_STEP[this.lod]) return;
+    const step = this.animAcc;
+    this.animAcc = 0;
+    const ground = Math.hypot(this.vel.x, this.vel.z);
+    const locomoting = this.state === 'chase';
+    if (locomoting) this.updateLocoTargets();
+    this.blend(step);
+    const loop = this.base ? this.actions.get(this.base) : null;
+    if (loop && loop.getEffectiveWeight() > 0) {
+      const g = this.gait.get(this.base!);
+      const cycle = (g && g.cycle > 0.05 ? g.cycle : this.def.clipSpeed * loop.getClip().duration) * this.root.scale.x * this.profile.stride;
+      if (locomoting) this.strideP = fract(this.strideP + (ground / cycle) * step);
+      loop.time = this.motion.clipPhase(this.strideP, g?.phase ?? 0) * loop.getClip().duration;
+    }
+    this.mixer.update(step);
+    if (this.state !== 'dead') {
+      this.applyFlinch(step);
+      this.motion.apply(step, {
+        phase: this.strideP, speed: ground, turn: this.turnRate, lod: this.lod,
+        grounded: this.state === 'chase' || this.state === 'attack',
+      });
+    }
+  }
+
+  update(dt: number, target: THREE.Vector3, level: Level, onAttack: (z: Zombie) => void, audio: Audio) {
+    this.time += dt;
+    this.animate(dt);
+    this.stateT += dt;
+    const pos = this.root.position;
+    const yaw = this.root.rotation.y;
+    this.turnRate = THREE.MathUtils.damp(this.turnRate, Math.atan2(Math.sin(yaw - this.yawPrev), Math.cos(yaw - this.yawPrev)) / Math.max(dt, 1e-4), 8, dt);
+    this.yawPrev = yaw;
+
+    if (this.state === 'dead') {
+      pos.addScaledVector(this.knock, dt);
+      this.knock.multiplyScalar(Math.exp(-5 * dt));
+      level.collide(pos, RADIUS * 0.8);
+      this.deadT += dt;
+      if (this.deadT > 4) pos.y -= dt * 0.35;
+      if (this.deadT > 6.5) this.despawn();
+      return;
+    }
+
+    this.attackCd -= dt;
+    this.groanT -= dt;
+    const toT = _t.copy(target).sub(pos).setY(0);
+    const dist = toT.length();
+    if (this.groanT < 0) {
+      this.groanT = 3 + Math.random() * 7;
+      if (dist < 30) audio.play(['z_moan_1', 'z_moan_2', 'z_moan_3', 'z_moan_4', 'z_moan_5', 'z_moan_6', 'z_undead_1', 'z_undead_2', 'z_undead_3', 'z_undead_4'],
+        { at: pos.clone().setY(this.crawling ? 0.4 : 1.6), volume: 0.7, pitchVar: 0.1, refDistance: 2.5 });
+    }
+
+    switch (this.state) {
+      case 'rise': {
+        const len = this.actions.get('Rise')!.getClip().duration;
+        if (this.stateT >= len * 0.95) { this.setState('chase'); this.playMove(); }
+        return;
+      }
+      case 'stagger': {
+        pos.addScaledVector(this.knock, dt);
+        this.knock.multiplyScalar(Math.exp(-6 * dt));
+        level.collide(pos, RADIUS);
+        if (this.stateT >= 0) {
+          this.wounds.down = false;
+          if (this.down && !this.crawling) {
+            // Hit_Knockback ends on the ground; Rise starts there
+            this.down = false;
+            this.restyle();
+            this.stateT = -this.play('Rise', { loop: false, fade: 0.1, timeScale: 1.3 }) * 0.92;
+          } else { this.down = false; this.restyle(); this.setState('chase'); this.playMove(); }
+        }
+        return;
+      }
+      case 'attack': {
+        this.face(toT, dt, 10, TURN_RATE.crawl * 3);
+        if (this.crawling) this.motion.lunge = Math.sin(Math.min(1, this.stateT / this.attackLen) * Math.PI);
+        if (!this.attackDone && this.stateT > this.attackLen * 0.45) {
+          this.attackDone = true;
+          const reach = this.crawling ? 1.0 : this.def.attackRange * this.root.scale.x + 0.6;
+          if (dist < reach) onAttack(this);
+        }
+        if (this.stateT >= this.attackLen) { this.motion.lunge = 0; this.setState('chase'); this.playMove(); }
+        return;
+      }
+      case 'chase': {
+        const reach = this.crawling ? 0.85 : this.def.attackRange * this.root.scale.x;
+        this.losT -= dt;
+        if (this.losT <= 0) {
+          this.losT = 0.25 + Math.random() * 0.2;
+          this.los = dist < 14 && level.lineOfSight(pos, target);
+        }
+        if (dist < reach && this.attackCd <= 0 && this.los) {
+          this.setState('attack');
+          this.attackDone = false;
+          this.attackCd = this.def.attackInterval;
+          if (this.crawling) this.attackLen = 0.9; // a lunge and a grab from the ground (procedural)
+          else {
+            const hook = Math.random() < 0.4;
+            this.attackLen = this.play(hook ? 'Attack_Hook' : 'Attack_Scratch', { loop: false, fade: 0.12, timeScale: hook ? 0.85 : 1.25 });
+          }
+          audio.play(['z_yell_1', 'z_yell_2', 'z_yell_3', 'z_yell_4', 'z_yell_5', 'z_yell_6', 'z_attack'], { at: pos.clone().setY(1.6), volume: 0.8, pitchVar: 0.1 });
+          return;
+        }
+        // desired direction: straight at the player when visible, otherwise follow the flow field
+        const desired = _d.set(0, 0, 0);
+        if (this.los || dist < 1.5) desired.copy(toT).normalize();
+        else if (!level.nav.flow(pos, desired)) desired.copy(toT).normalize();
+        // staggering zombies weave along their path (a slow, seeded wobble, not per-frame noise)
+        const weave = this.motion.style.weave;
+        if (weave > 1e-3 && dist > 2) desired.applyAxisAngle(_up, weave * Math.sin(this.time * 0.9 + this.profile.seed % 7));
+        desired.addScaledVector(this.steer, 1.2);
+        if (desired.lengthSq() > 1e-6) desired.normalize();
+        const stop = dist < reach * 0.8;
+        // slower while turning hard, stumbling, or hurt; crawlers drag themselves along
+        const heading = Math.atan2(desired.x, desired.z) - this.root.rotation.y;
+        const turnSlow = Math.max(0.35, Math.cos(Math.atan2(Math.sin(heading), Math.cos(heading))));
+        const pace = this.motion.style.pace * (1 - this.motion.stumbleSlow) * turnSlow;
+        const sp = stop ? 0 : this.crawling ? 0.45 * this.root.scale.x * pace : this.speed * pace;
+        this.vel.lerp(desired.multiplyScalar(sp), 1 - Math.exp(-6 * dt));
+        pos.addScaledVector(this.vel, dt);
+        level.collide(pos, RADIUS);
+        const rate = this.crawling ? TURN_RATE.crawl : TURN_RATE[this.def.kind];
+        this.face(this.vel.lengthSq() > 0.04 && !stop ? this.vel : toT, dt, 6, rate);
+        return;
+      }
+    }
+  }
+
+  /** Turn toward `dir`, eased (`rate`) and never faster than `max` rad/s. */
+  private face(dir: THREE.Vector3, dt: number, rate: number, max = Infinity) {
+    if (dir.lengthSq() < 1e-6) return;
+    const want = Math.atan2(dir.x, dir.z);
+    let d = want - this.root.rotation.y;
+    d = Math.atan2(Math.sin(d), Math.cos(d));
+    const step = THREE.MathUtils.clamp(d * (1 - Math.exp(-rate * dt)), -max * dt, max * dt);
+    this.root.rotation.y += step;
+  }
+
+  /** Debug and QA: what this zombie is doing. */
+  get info() {
+    return {
+      model: this.modelName, variant: this.profile.variant, move: this.moveLabel, injury: this.injury, lod: this.lod,
+      speed: +Math.hypot(this.vel.x, this.vel.z).toFixed(2), state: this.state, ...this.motion.debug, footLockReleases: this.motion.feet.releases,
+      plantedShare: this.motion.feet.steps ? +(this.motion.feet.plantedSteps / this.motion.feet.steps).toFixed(2) : 0,
+    };
+  }
+}
+
+export class ZombieManager {
+  readonly root = new THREE.Group();
+  readonly zombies: Zombie[] = [];
+  private templates = new Map<string, GLTF>();
+  /** Measured locomotion loops per model (Walk, Run, Sprint): stride length and left-foot phase, for speed sync. */
+  private gaits = new Map<string, Map<string, Gait>>();
+  /** Spawn counter: the seed of each zombie's profile, so a run's zombies are the same every time. */
+  private spawnCount = 0;
+  /** Seed base (change for a different but still reproducible horde). */
+  seed = 1;
+  /** Debug and QA: give every new zombie this locomotion style instead of drawing one. */
+  forceVariant: VariantId | null = null;
+  private navT = 0;
+  onAttack: (z: Zombie) => void = () => {};
+
+  constructor(private assets: Assets, private level: Level, private audio: Audio) {}
+
+  async load(names: string[]) {
+    await Promise.all(names.map(async (n) => {
+      if (this.templates.has(n)) return;
+      const gltf = await this.assets.gltf(`models/zombies/${n}.glb`);
+      const gait = new Map<string, Gait>();
+      for (const clip of gltf.animations) {
+        if (clip.name !== 'Walk' && clip.name !== 'Run' && clip.name !== 'Sprint') continue;
+        const g = measureGait(gltf.scene, clip, ['foot_l', 'foot_r'], 'pelvis', ['ball_l', 'ball_r']);
+        if (g) gait.set(clip.name, g);
+      }
+      this.gaits.set(n, gait);
+      this.templates.set(n, gltf);
+    }));
+  }
+
+  /** Load the remaining models in the background. */
+  streamRest() {
+    const all = new Set(Object.values(ZOMBIE_KINDS).flatMap((k) => k.models));
+    let chain = Promise.resolve();
+    for (const n of all) {
+      if (this.templates.has(n)) continue;
+      chain = chain.then(() => this.load([n])).catch(() => {});
+    }
+  }
+
+  get aliveCount() {
+    let c = 0;
+    for (const z of this.zombies) if (z.alive) c++;
+    return c;
+  }
+
+  spawn(kind: ZombieKind, pos: THREE.Vector3, rise: boolean, healthMult: number, speedMult: number, opts: { model?: string; variant?: VariantId } = {}) {
+    const def = ZOMBIE_KINDS[kind];
+    const ready = def.models.filter((m) => this.templates.has(m));
+    if (!ready.length) return null;
+    const seed = hash(this.seed, ++this.spawnCount);
+    const name = opts.model && this.templates.has(opts.model) ? opts.model : ready[rng(seed)() * ready.length | 0];
+    let z = this.zombies.find((q) => !q.active && q.modelName === name);
+    if (!z) {
+      z = new Zombie(name, this.templates.get(name)!, this.gaits.get(name)!);
+      this.zombies.push(z);
+      this.root.add(z.root);
+    }
+    z.spawn(def, pos, rise, healthMult, speedMult, makeProfile(seed, kind, opts.variant ?? this.forceVariant ?? undefined));
+    return z;
+  }
+
+  /** `viewer`: where the camera is (animation level of detail by distance); defaults to the target. */
+  update(dt: number, target: THREE.Vector3, viewer: THREE.Vector3 = target) {
+    this.navT -= dt;
+    if (this.navT <= 0) {
+      this.navT = 0.25;
+      this.level.nav.update(target);
+    }
+    // separation so the horde doesn't collapse into a single point
+    const live = this.zombies.filter((z) => z.alive);
+    for (const z of live) z.steer.set(0, 0, 0);
+    for (let i = 0; i < live.length; i++) {
+      for (let j = i + 1; j < live.length; j++) {
+        const a = live[i], b = live[j];
+        const dx = a.position.x - b.position.x, dz = a.position.z - b.position.z;
+        const d2 = dx * dx + dz * dz;
+        const min = 0.8;
+        if (d2 > min * min || d2 < 1e-6) continue;
+        const d = Math.sqrt(d2), k = (min - d) / min;
+        a.steer.x += (dx / d) * k; a.steer.z += (dz / d) * k;
+        b.steer.x -= (dx / d) * k; b.steer.z -= (dz / d) * k;
+        // hard push so they never overlap
+        const push = (min * 0.6 - d) * 0.5;
+        if (push > 0) {
+          a.position.x += (dx / d) * push; a.position.z += (dz / d) * push;
+          b.position.x -= (dx / d) * push; b.position.z -= (dz / d) * push;
+        }
+      }
+    }
+    for (const z of this.zombies) {
+      if (!z.active) continue;
+      const d2 = z.position.distanceToSquared(viewer);
+      z.lod = d2 < ZOMBIE_LOD.near ** 2 ? 0 : d2 < ZOMBIE_LOD.medium ** 2 ? 1 : 2;
+      z.update(dt, target, this.level, this.onAttack, this.audio);
+    }
+  }
+
+  hitscan(ray: THREE.Ray, maxDist: number): HitResult | null {
+    let best: HitResult | null = null;
+    for (const z of this.zombies) {
+      const h = z.hitTest(ray, best ? best.dist : maxDist);
+      if (h) best = { zombie: z, dist: h.dist, head: h.head, region: h.region, point: ray.at(h.dist, new THREE.Vector3()) };
+    }
+    return best;
+  }
+
+  clear() {
+    for (const z of this.zombies) z.despawn();
+  }
+}
+
+// ---------------------------------------------------------------- geometry helpers
+const _a = new THREE.Vector3(), _h = new THREE.Vector3(), _n = new THREE.Vector3(), _hc = new THREE.Vector3();
+const _l1 = new THREE.Vector3(), _l2 = new THREE.Vector3(), _t = new THREE.Vector3(), _d = new THREE.Vector3();
+const _w = new THREE.Vector3(), _u = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
+const fract = (x: number) => x - Math.floor(x);
+const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion();
+
+function raySphere(ray: THREE.Ray, c: THREE.Vector3, r: number): number | null {
+  const oc = _w.copy(ray.origin).sub(c);
+  const b = oc.dot(ray.direction);
+  const cc = oc.lengthSq() - r * r;
+  const disc = b * b - cc;
+  if (disc < 0) return null;
+  const t = -b - Math.sqrt(disc);
+  return t >= 0 ? t : null;
+}
+
+/** Approximate ray vs capsule: distance along the ray to the first point within r of the segment. */
+function rayCapsule(ray: THREE.Ray, a: THREE.Vector3, b: THREE.Vector3, r: number): number | null {
+  const pRay = new THREE.Vector3(), pSeg = new THREE.Vector3();
+  const d2 = ray.distanceSqToSegment(a, b, pRay, pSeg);
+  if (d2 > r * r) return null;
+  const tClose = _u.copy(pRay).sub(ray.origin).dot(ray.direction);
+  const t = tClose - Math.sqrt(r * r - d2);
+  return t >= 0 ? t : tClose >= 0 ? 0 : null;
+}
