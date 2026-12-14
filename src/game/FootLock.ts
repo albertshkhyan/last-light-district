@@ -50,8 +50,10 @@ export class FootLock {
    * gaits (zombies) keep the swinging foot within a few centimetres of the ground, so height alone would lock it.
    * `lift` (m, left and right): a procedural step the caller drives (turning in place on a pose that does not step):
    * a foot with lift > 0 is in swing: it is let go, raised by that much and carried to its animated spot.
+   * `drop` (m, world): the hips stand this much higher than the animation's feet need (a raise easing back down): both
+   * feet are reached down by it, so they land where they would without it, and are tested for planting there.
    */
-  update(dt: number, grounded: boolean, groundY: number, forward: THREE.Vector3, scale = 1, bodySpeed?: number, lift?: readonly [number, number]) {
+  update(dt: number, grounded: boolean, groundY: number, forward: THREE.Vector3, scale = 1, bodySpeed?: number, lift?: readonly [number, number], drop = 0) {
     for (let i = 0; i < 2; i++) {
       const leg = this.legs[i], up = lift ? lift[i] * scale : 0;
       const A = leg.foot.getWorldPosition(_a);
@@ -65,8 +67,8 @@ export class FootLock {
       }
       leg.prevA.copy(A); leg.prevT.copy(T); leg.hasPrev = true;
       const pivot = !grounded || !still || up > 0 ? null
-        : T.y - groundY < (leg.restToe + 0.02) * scale ? 'ball'
-          : A.y - groundY < (leg.restAnkle + 0.03) * scale ? 'ankle' : null;
+        : T.y - drop - groundY < (leg.restToe + 0.02) * scale ? 'ball'
+          : A.y - drop - groundY < (leg.restAnkle + 0.03) * scale ? 'ankle' : null;
       const P = pivot === 'ball' ? T : A;
       // (re)lock where the corrected point is now, so a heel-to-ball hand-over does not jump
       if (pivot && pivot !== leg.planted) leg.lock.copy(P).add(leg.offset);
@@ -80,10 +82,10 @@ export class FootLock {
       }
       // a driven step moves the foot over the ground while it is up (the travel follows the lift), not as it leaves or lands
       if (!leg.planted) leg.offset.multiplyScalar(Math.exp(-(up > 0 ? 28 * (up / (STEP_LIFT * scale)) ** 2 : 14) * dt));
-      if (leg.offset.lengthSq() < 1e-6 && up <= 0) continue;
+      if (leg.offset.lengthSq() < 1e-6 && up <= 0 && drop < 1e-4) continue;
       // the ankle moves with the planted point (the foot's rotation is the animation's, so ankle and ball move together)
       const target = _g.copy(A).add(leg.offset);
-      target.y += up;
+      target.y += up - drop;
       leg.foot.getWorldQuaternion(_q);
       const pole = leg.calf.getWorldPosition(_p).addScaledVector(forward, 0.4 * scale);
       solveTwoBone(leg.thigh, leg.calf, leg.foot, target, pole);
