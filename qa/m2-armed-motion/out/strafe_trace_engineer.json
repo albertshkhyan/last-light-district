@@ -1,0 +1,10466 @@
+{
+ "surv": "engineer",
+ "found": 1,
+ "errs": [],
+ "frames": [
+  {
+   "t": 0.0061,
+   "seg": "",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.8068,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.0228,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.8237,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.0395,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.8404,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.0561,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.857,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.0725,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.8734,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.0894,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.8903,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.1055,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.9064,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.1226,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.9234,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.1387,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.9396,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.1554,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.9562,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.173,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.9738,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.1895,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     0.9903,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.2054,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.0062,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.2229,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.0237,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.2396,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.0404,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.2556,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.0564,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.2726,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.0734,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.2895,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.0903,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.3064,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.1072,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.3228,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.1236,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.3387,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.1395,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.3562,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.157,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.3729,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.1738,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.3895,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.1903,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.4055,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.2064,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.4229,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.2237,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.4388,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.2396,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.4556,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.2564,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.472,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.2729,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.4895,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.2903,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.5058,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.3067,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.5224,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.3231,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.5395,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.3403,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.5553,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.3562,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.5729,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.3738,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.5895,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.3904,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.6056,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.4064,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.6228,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.4237,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.6395,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.4403,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.6556,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.4563,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.6728,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.4737,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.6895,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.4903,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.7063,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.5071,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.7229,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.5236,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.7395,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.5404,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.7552,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.556,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.7727,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.5735,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.7897,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.5905,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.8062,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.6071,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.8219,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.6227,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.8386,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.6395,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.8562,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.6571,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.8722,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.6731,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.889,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.6898,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.9062,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.7071,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.9223,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.7231,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.9395,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.7403,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.9556,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.7564,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.9728,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.7737,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 0.9885,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.7894,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 1.0061,
+   "seg": "0.0s  idle",
+   "vx": 0,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     1,
+     1.8069,
+     "Idle_Loop"
+    ]
+   },
+   "dbg": {
+    "v": 0
+   }
+  },
+  {
+   "t": 1.0227,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -0.304,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     0.9544,
+     1.8234,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0456,
+     1.2827,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": false,
+    "dirOnT": 0,
+    "v": 0.3039628921585897
+   }
+  },
+  {
+   "t": 1.0398,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -0.55,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     0.8772,
+     1.8403,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.1228,
+     1.2919,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": false,
+    "dirOnT": 0.0165,
+    "v": 0.5504150483447244
+   }
+  },
+  {
+   "t": 1.0557,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -0.737,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     0.7875,
+     1.8564,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.2125,
+     1.3036,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": false,
+    "dirOnT": 0.033400000095367435,
+    "v": 0.7367336484483424
+   }
+  },
+  {
+   "t": 1.0729,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -0.895,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     0.6811,
+     1.8737,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.3189,
+     1.3188,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": false,
+    "dirOnT": 0.0495,
+    "v": 0.8952523177440086
+   }
+  },
+  {
+   "t": 1.0895,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.015,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0,
+   "acts": {
+    "idle": [
+     0.577,
+     1.8903,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.423,
+     0.0021,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": false,
+    "dirOnT": 0.06680000007152558,
+    "v": 1.01520231314313
+   }
+  },
+  {
+   "t": 1.1067,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.112,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.238,
+   "acts": {
+    "idle": [
+     0.4657,
+     1.9073,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.4532,
+     0.0205,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0022,
+     0.0629,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.0789,
+     0.0207,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": false,
+    "dirOnT": 0.08340000009536744,
+    "v": 1.1123075451911109
+   }
+  },
+  {
+   "t": 1.1229,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.186,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.413,
+   "acts": {
+    "idle": [
+     0.3762,
+     1.9236,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.4437,
+     0.0389,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0045,
+     0.0758,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.1756,
+     0.0398,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.10040000009536744,
+    "v": 1.18604101451491
+   }
+  },
+  {
+   "t": 1.1394,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.246,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.551,
+   "acts": {
+    "idle": [
+     0.304,
+     1.9403,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.4159,
+     0.0585,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0063,
+     0.0895,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.2738,
+     0.0603,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.11670000004768372,
+    "v": 1.2460088382314245
+   }
+  },
+  {
+   "t": 1.1561,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.293,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.655,
+   "acts": {
+    "idle": [
+     0.2488,
+     1.9569,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.3822,
+     0.0784,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0076,
+     0.1035,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.3615,
+     0.0814,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.13340000009536743,
+    "v": 1.2932221057324476
+   }
+  },
+  {
+   "t": 1.1729,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.331,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.737,
+   "acts": {
+    "idle": [
+     0.2055,
+     1.9737,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.347,
+     0.0989,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0083,
+     0.1178,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.4392,
+     0.1035,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.15,
+    "v": 1.3310446619192018
+   }
+  },
+  {
+   "t": 1.1894,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.361,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.798,
+   "acts": {
+    "idle": [
+     0.1719,
+     1.9903,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.3135,
+     0.1193,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0087,
+     0.1322,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.5059,
+     0.1257,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.16680000007152557,
+    "v": 1.3606239666094349
+   }
+  },
+  {
+   "t": 1.2062,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.384,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.846,
+   "acts": {
+    "idle": [
+     0.1447,
+     2.0071,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.2818,
+     0.1402,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0087,
+     0.1468,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.5649,
+     0.1486,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.18340000009536742,
+    "v": 1.384319952013153
+   }
+  },
+  {
+   "t": 1.223,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.403,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.882,
+   "acts": {
+    "idle": [
+     0.1228,
+     2.0237,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.2528,
+     0.161,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0085,
+     0.1613,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.6159,
+     0.1716,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.2002000000476837,
+    "v": 1.4028515069485825
+   }
+  },
+  {
+   "t": 1.2397,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.418,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.91,
+   "acts": {
+    "idle": [
+     0.1046,
+     2.0405,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.2257,
+     0.1821,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0081,
+     0.1761,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.6616,
+     0.1951,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.21680000007152556,
+    "v": 1.4176971383742305
+   }
+  },
+  {
+   "t": 1.2559,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.429,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.93,
+   "acts": {
+    "idle": [
+     0.09,
+     2.0566,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.202,
+     0.2024,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0077,
+     0.1903,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.7004,
+     0.2177,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.23360000002384185,
+    "v": 1.4289955044449525
+   }
+  },
+  {
+   "t": 1.2729,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.439,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.947,
+   "acts": {
+    "idle": [
+     0.0768,
+     2.0737,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.1788,
+     0.224,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0071,
+     0.2054,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.7372,
+     0.242,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.2497000000476837,
+    "v": 1.4385097309018002
+   }
+  },
+  {
+   "t": 1.2897,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.446,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.959,
+   "acts": {
+    "idle": [
+     0.0659,
+     2.0904,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.1583,
+     0.2451,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0066,
+     0.2202,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.7692,
+     0.2658,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.26680000007152554,
+    "v": 1.445842902724832
+   }
+  },
+  {
+   "t": 1.3064,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.452,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.969,
+   "acts": {
+    "idle": [
+     0.0566,
+     2.1071,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.1397,
+     0.2662,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.006,
+     0.2349,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.7977,
+     0.2896,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.2835,
+    "v": 1.451647255692077
+   }
+  },
+  {
+   "t": 1.3229,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.456,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.976,
+   "acts": {
+    "idle": [
+     0.0486,
+     2.1237,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.123,
+     0.2871,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0054,
+     0.2496,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.8229,
+     0.3135,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.3002000000476837,
+    "v": 1.4562170808762709
+   }
+  },
+  {
+   "t": 1.3393,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.46,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.982,
+   "acts": {
+    "idle": [
+     0.0419,
+     2.14,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.1082,
+     0.3077,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0049,
+     0.264,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.845,
+     0.3369,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.3168000000715256,
+    "v": 1.4597809857759738
+   }
+  },
+  {
+   "t": 1.3562,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.463,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.986,
+   "acts": {
+    "idle": [
+     0.0358,
+     2.157,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0943,
+     0.3292,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0044,
+     0.279,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.8655,
+     0.3614,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.3331000000238419,
+    "v": 1.4627256513632148
+   }
+  },
+  {
+   "t": 1.3723,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.465,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 0.989,
+   "acts": {
+    "idle": [
+     0.0309,
+     2.1731,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0826,
+     0.3495,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0039,
+     0.2932,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.8826,
+     0.3846,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.3501000000238419,
+    "v": 1.4649371228382018
+   }
+  },
+  {
+   "t": 1.3894,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.467,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0263,
+     2.1902,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0704,
+     0.3711,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0033,
+     0.3083,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.9,
+     0.4094,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.36620000004768377,
+    "v": 1.4667993779894497
+   }
+  },
+  {
+   "t": 1.4055,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.468,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0226,
+     2.2064,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0604,
+     0.3915,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0028,
+     0.3227,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.9141,
+     0.4328,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.38330000007152565,
+    "v": 1.4681964469466378
+   }
+  },
+  {
+   "t": 1.4226,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.469,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0193,
+     2.2234,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0515,
+     0.413,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0024,
+     0.3377,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.9268,
+     0.4574,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.3995000000000001,
+    "v": 1.4693587405047273
+   }
+  },
+  {
+   "t": 1.4395,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.47,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0164,
+     2.2403,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0439,
+     0.4344,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0021,
+     0.3527,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.9376,
+     0.4819,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.4165000000000001,
+    "v": 1.4702700869909369
+   }
+  },
+  {
+   "t": 1.4556,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.471,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0141,
+     2.2564,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0377,
+     0.4548,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0018,
+     0.367,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.9465,
+     0.5052,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.4334000000953675,
+    "v": 1.470959067781966
+   }
+  },
+  {
+   "t": 1.4721,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.472,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.012,
+     2.2729,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0322,
+     0.4757,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0015,
+     0.3816,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.9543,
+     0.5291,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.44950000000000007,
+    "v": 1.4715211571795457
+   }
+  },
+  {
+   "t": 1.4895,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.472,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0102,
+     2.2903,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0272,
+     0.4978,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0013,
+     0.3971,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.9613,
+     0.5544,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.4660000000000001,
+    "v": 1.4719888069533182
+   }
+  },
+  {
+   "t": 1.5058,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.472,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0087,
+     2.3066,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0232,
+     0.5184,
+     "Walk_Loop"
+    ],
+    "jog": [
+     0.0011,
+     0.4115,
+     "Jog_Fwd_Loop"
+    ],
+    "walkF": [
+     0.967,
+     0.578,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.4834000000953675,
+    "v": 1.4723347285341295
+   }
+  },
+  {
+   "t": 1.5218,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.473,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0074,
+     2.3227,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0199,
+     0.5388,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9718,
+     0.6014,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.4997000000476838,
+    "v": 1.4726070582160988
+   }
+  },
+  {
+   "t": 1.5388,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.473,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0063,
+     2.3396,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0169,
+     0.5603,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9761,
+     0.6259,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.5158000000715256,
+    "v": 1.4728340067238892
+   }
+  },
+  {
+   "t": 1.5556,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.473,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0053,
+     2.3565,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0143,
+     0.5817,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9797,
+     0.6504,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.5327000000476837,
+    "v": 1.473013138757909
+   }
+  },
+  {
+   "t": 1.5717,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.473,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0046,
+     2.3726,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0122,
+     0.6021,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9827,
+     0.6738,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.5496000000238418,
+    "v": 1.4731485631372834
+   }
+  },
+  {
+   "t": 1.5894,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.473,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0038,
+     2.3903,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0102,
+     0.6246,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9854,
+     0.6995,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.5657000000476836,
+    "v": 1.4732661291525588
+   }
+  },
+  {
+   "t": 1.606,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.473,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0033,
+     2.4068,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0087,
+     0.6455,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9876,
+     0.7235,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.5834000000953673,
+    "v": 1.4733523628399507
+   }
+  },
+  {
+   "t": 1.6221,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.473,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0028,
+     2.4229,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0074,
+     0.6659,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9895,
+     0.7468,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.5999000000953673,
+    "v": 1.4734193307393497
+   }
+  },
+  {
+   "t": 1.6384,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.473,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0024,
+     2.4393,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0063,
+     0.6867,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.991,
+     0.7706,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.6159999999999999,
+    "v": 1.4734736704360332
+   }
+  },
+  {
+   "t": 1.6558,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.002,
+     2.4565,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0053,
+     0.7086,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9924,
+     0.7956,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.6324000000953673,
+    "v": 1.4735187262656397
+   }
+  },
+  {
+   "t": 1.6721,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0017,
+     2.4729,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0045,
+     0.7294,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9936,
+     0.8194,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.6496000000238418,
+    "v": 1.473552675116837
+   }
+  },
+  {
+   "t": 1.6897,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0014,
+     2.4905,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0038,
+     0.7517,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9946,
+     0.845,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.6659999999999999,
+    "v": 1.473581401198271
+   }
+  },
+  {
+   "t": 1.7057,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.0012,
+     0.0065,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0032,
+     0.772,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9954,
+     0.8682,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.6836000000238418,
+    "v": 1.4736020334744553
+   }
+  },
+  {
+   "t": 1.7226,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "idle": [
+     0.001,
+     0.0234,
+     "Idle_Loop"
+    ],
+    "walk": [
+     0.0027,
+     0.7934,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9961,
+     0.8928,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.6996000000238418,
+    "v": 1.4736193476083224
+   }
+  },
+  {
+   "t": 1.7398,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walk": [
+     0.0023,
+     0.8151,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9967,
+     0.9176,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.7164999999999999,
+    "v": 1.4736331569249161
+   }
+  },
+  {
+   "t": 1.7556,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walk": [
+     0.002,
+     0.8353,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9972,
+     0.9407,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.7336000000238417,
+    "v": 1.4736433454389462
+   }
+  },
+  {
+   "t": 1.7727,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walk": [
+     0.0017,
+     0.8571,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9976,
+     0.9657,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.7494999999999998,
+    "v": 1.4736520906162764
+   }
+  },
+  {
+   "t": 1.789,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walk": [
+     0.0014,
+     0.8777,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.998,
+     0.9892,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.7667000000476836,
+    "v": 1.4736586083825804
+   }
+  },
+  {
+   "t": 1.8055,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walk": [
+     0.0012,
+     0.8987,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9983,
+     1.0133,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.7829000000953673,
+    "v": 1.4736639175244899
+   }
+  },
+  {
+   "t": 1.8223,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walk": [
+     0.001,
+     0.9199,
+     "Walk_Loop"
+    ],
+    "walkF": [
+     0.9986,
+     1.0375,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.7994999999999999,
+    "v": 1.473668148207409
+   }
+  },
+  {
+   "t": 1.8394,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9988,
+     1.0625,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.8162000000476836,
+    "v": 1.4736715855627707
+   }
+  },
+  {
+   "t": 1.8557,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.999,
+     1.086,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.8334000000953673,
+    "v": 1.4736741474180606
+   }
+  },
+  {
+   "t": 1.8729,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9991,
+     1.1109,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.8496000000238417,
+    "v": 1.4736762898540179
+   }
+  },
+  {
+   "t": 1.8887,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9993,
+     1.1339,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.8667000000476835,
+    "v": 1.4736778705433056
+   }
+  },
+  {
+   "t": 1.9061,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9994,
+     1.1594,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.8826000000238416,
+    "v": 1.4736792481928414
+   }
+  },
+  {
+   "t": 1.922,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9995,
+     1.1824,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.9001000000238416,
+    "v": 1.473680238501122
+   }
+  },
+  {
+   "t": 1.9395,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9996,
+     1.2077,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.9159999999999997,
+    "v": 1.4736810972486356
+   }
+  },
+  {
+   "t": 1.956,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9996,
+     1.2317,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.9334000000953672,
+    "v": 1.4736817393949524
+   }
+  },
+  {
+   "t": 1.9726,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9997,
+     1.2558,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.9499000000953671,
+    "v": 1.4736822518359112
+   }
+  },
+  {
+   "t": 1.9889,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9997,
+     1.2791,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.9664999999999997,
+    "v": 1.473682647105754
+   }
+  },
+  {
+   "t": 2.0052,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9998,
+     1.303,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.9826000000238415,
+    "v": 1.4736829678391687
+   }
+  },
+  {
+   "t": 2.0228,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9998,
+     1.3287,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 0.9989999999999997,
+    "v": 1.4736832405890767
+   }
+  },
+  {
+   "t": 2.0396,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9998,
+     0.0196,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.0167000000476833,
+    "v": 1.4736834428014918
+   }
+  },
+  {
+   "t": 2.0557,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9999,
+     0.0431,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.0334000000953671,
+    "v": 1.4736835985880725
+   }
+  },
+  {
+   "t": 2.0726,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9999,
+     0.0678,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.0496000000238415,
+    "v": 1.4736837281949458
+   }
+  },
+  {
+   "t": 2.0885,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9999,
+     0.0909,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.0666000000238414,
+    "v": 1.4736838244514252
+   }
+  },
+  {
+   "t": 2.1056,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9999,
+     0.1156,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.0824999999999996,
+    "v": 1.473683906221048
+   }
+  },
+  {
+   "t": 2.1226,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9999,
+     0.1402,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.0994999999999995,
+    "v": 1.4736839706720848
+   }
+  },
+  {
+   "t": 2.1394,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9999,
+     0.1645,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.1164999999999994,
+    "v": 1.47368402067687
+   }
+  },
+  {
+   "t": 2.1561,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9999,
+     0.189,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.1332000000476832,
+    "v": 1.473684060676829
+   }
+  },
+  {
+   "t": 2.1728,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2131,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.1501000000238413,
+    "v": 1.4736840917512657
+   }
+  },
+  {
+   "t": 2.1887,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2362,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.166700000047683,
+    "v": 1.4736841154546134
+   }
+  },
+  {
+   "t": 2.2056,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2608,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.1826000000238412,
+    "v": 1.4736841354855605
+   }
+  },
+  {
+   "t": 2.2226,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2855,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.1994999999999993,
+    "v": 1.4736841513789904
+   }
+  },
+  {
+   "t": 2.2394,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.3098,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.2164999999999992,
+    "v": 1.4736841637755156
+   }
+  },
+  {
+   "t": 2.2555,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.3334,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.2333000000715248,
+    "v": 1.4736841732621795
+   }
+  },
+  {
+   "t": 2.2727,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.3583,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.2494999999999992,
+    "v": 1.473684181236749
+   }
+  },
+  {
+   "t": 2.2894,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.3824,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.266700000047683,
+    "v": 1.4736841873105555
+   }
+  },
+  {
+   "t": 2.3061,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.4068,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.2833000000715247,
+    "v": 1.4736841921762829
+   }
+  },
+  {
+   "t": 2.3219,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.4296,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.300100000023841,
+    "v": 1.4736841957971238
+   }
+  },
+  {
+   "t": 2.3394,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.4552,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.3158000000715246,
+    "v": 1.4736841990138392
+   }
+  },
+  {
+   "t": 2.3562,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.4794,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.3334000000953665,
+    "v": 1.473684201413959
+   }
+  },
+  {
+   "t": 2.3727,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.5034,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.350100000023841,
+    "v": 1.4736842032934787
+   }
+  },
+  {
+   "t": 2.3892,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.5274,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.366600000023841,
+    "v": 1.4736842047853276
+   }
+  },
+  {
+   "t": 2.4062,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.552,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.383100000023841,
+    "v": 1.4736842060012534
+   }
+  },
+  {
+   "t": 2.4221,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.5753,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.4001000000238408,
+    "v": 1.473684206909365
+   }
+  },
+  {
+   "t": 2.4385,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.5991,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.4161000000238408,
+    "v": 1.473684207651377
+   }
+  },
+  {
+   "t": 2.4556,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.6238,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.432499999999999,
+    "v": 1.4736842082602812
+   }
+  },
+  {
+   "t": 2.4721,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.6477,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.449499999999999,
+    "v": 1.4736842087276747
+   }
+  },
+  {
+   "t": 2.4884,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.6716,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.4659999999999989,
+    "v": 1.4736842090966633
+   }
+  },
+  {
+   "t": 2.5055,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.6964,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.4824000000953663,
+    "v": 1.4736842094010363
+   }
+  },
+  {
+   "t": 2.5227,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.7212,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.499499999999999,
+    "v": 1.4736842096406082
+   }
+  },
+  {
+   "t": 2.5395,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.7455,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.5166000000238409,
+    "v": 1.4736842098252605
+   }
+  },
+  {
+   "t": 2.5561,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.7697,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.5333000000715247,
+    "v": 1.4736842099714165
+   }
+  },
+  {
+   "t": 2.5724,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.7934,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.5499999999999992,
+    "v": 1.4736842100846352
+   }
+  },
+  {
+   "t": 2.5886,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.8169,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.5663000000715248,
+    "v": 1.4736842101742609
+   }
+  },
+  {
+   "t": 2.6055,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.8414,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.5824999999999991,
+    "v": 1.4736842102484364
+   }
+  },
+  {
+   "t": 2.6228,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.8666,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.5994000000953665,
+    "v": 1.4736842103082084
+   }
+  },
+  {
+   "t": 2.6394,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.8908,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.6167000000476828,
+    "v": 1.4736842103536794
+   }
+  },
+  {
+   "t": 2.6562,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.9151,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.6334000000953666,
+    "v": 1.4736842103896706
+   }
+  },
+  {
+   "t": 2.6727,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.939,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.650100000023841,
+    "v": 1.4736842104178551
+   }
+  },
+  {
+   "t": 2.6885,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.962,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.666600000023841,
+    "v": 1.4736842104393784
+   }
+  },
+  {
+   "t": 2.7055,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.9868,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.6824000000953665,
+    "v": 1.4736842104578873
+   }
+  },
+  {
+   "t": 2.7226,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.0116,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.6994999999999991,
+    "v": 1.4736842104724557
+   }
+  },
+  {
+   "t": 2.7387,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.035,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.716600000023841,
+    "v": 1.4736842104833248
+   }
+  },
+  {
+   "t": 2.7561,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.0601,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.7327000000476829,
+    "v": 1.4736842104925723
+   }
+  },
+  {
+   "t": 2.7728,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.0845,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.7499999999999991,
+    "v": 1.4736842104996444
+   }
+  },
+  {
+   "t": 2.7887,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.1076,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.7668000000715247,
+    "v": 1.473684210504967
+   }
+  },
+  {
+   "t": 2.8061,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.1327,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.782700000047683,
+    "v": 1.4736842105095591
+   }
+  },
+  {
+   "t": 2.8225,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.1567,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.7999999999999992,
+    "v": 1.4736842105130152
+   }
+  },
+  {
+   "t": 2.8393,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.1811,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.8164999999999991,
+    "v": 1.4736842105158028
+   }
+  },
+  {
+   "t": 2.8561,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.2053,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.8333000000715247,
+    "v": 1.4736842105179946
+   }
+  },
+  {
+   "t": 2.8721,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.2286,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.8499999999999992,
+    "v": 1.4736842105196646
+   }
+  },
+  {
+   "t": 2.8893,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.2534,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.8659999999999992,
+    "v": 1.4736842105210806
+   }
+  },
+  {
+   "t": 2.9061,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.2779,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.8831000000238411,
+    "v": 1.4736842105221837
+   }
+  },
+  {
+   "t": 2.9225,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.3019,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.8999999999999992,
+    "v": 1.4736842105230359
+   }
+  },
+  {
+   "t": 2.9385,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.325,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.9164999999999992,
+    "v": 1.4736842105236905
+   }
+  },
+  {
+   "t": 2.9562,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.0172,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.9324000000953667,
+    "v": 1.4736842105242638
+   }
+  },
+  {
+   "t": 2.9726,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.0412,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.9499999999999993,
+    "v": 1.473684210524687
+   }
+  },
+  {
+   "t": 2.9886,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.0644,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.9664999999999992,
+    "v": 1.4736842105250139
+   }
+  },
+  {
+   "t": 3.0054,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.0886,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.9824999999999993,
+    "v": 1.4736842105252852
+   }
+  },
+  {
+   "t": 3.0228,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.1141,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 1.999200000047683,
+    "v": 1.473684210525509
+   }
+  },
+  {
+   "t": 3.0385,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.137,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.016700000047683,
+    "v": 1.4736842105256691
+   }
+  },
+  {
+   "t": 3.056,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.1624,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.0324999999999993,
+    "v": 1.4736842105258097
+   }
+  },
+  {
+   "t": 3.0725,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.1864,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.0499999999999994,
+    "v": 1.473684210525914
+   }
+  },
+  {
+   "t": 3.0894,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2108,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.0664999999999996,
+    "v": 1.4736842105259982
+   }
+  },
+  {
+   "t": 3.1056,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2343,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.083300000071525,
+    "v": 1.4736842105260626
+   }
+  },
+  {
+   "t": 3.1227,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2591,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.0994999999999995,
+    "v": 1.4736842105261165
+   }
+  },
+  {
+   "t": 3.1386,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2823,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.1166000000238414,
+    "v": 1.4736842105261565
+   }
+  },
+  {
+   "t": 3.1561,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.3076,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.1326000000238414,
+    "v": 1.473684210526191
+   }
+  },
+  {
+   "t": 3.1728,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.3317,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.1499999999999995,
+    "v": 1.473684210526217
+   }
+  },
+  {
+   "t": 3.1885,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.3548,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.1666000000238412,
+    "v": 1.4736842105262367
+   }
+  },
+  {
+   "t": 3.2055,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.3795,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.182499999999999,
+    "v": 1.4736842105262533
+   }
+  },
+  {
+   "t": 3.2227,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.4043,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.199499999999999,
+    "v": 1.4736842105262666
+   }
+  },
+  {
+   "t": 3.2387,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.4277,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.216600000023841,
+    "v": 1.4736842105262766
+   }
+  },
+  {
+   "t": 3.2562,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.4528,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.232700000047683,
+    "v": 1.473684210526285
+   }
+  },
+  {
+   "t": 3.2726,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.4769,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.2499999999999996,
+    "v": 1.4736842105262915
+   }
+  },
+  {
+   "t": 3.2886,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.5,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.2666000000238413,
+    "v": 1.4736842105262964
+   }
+  },
+  {
+   "t": 3.3061,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.5253,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.2824999999999993,
+    "v": 1.4736842105263006
+   }
+  },
+  {
+   "t": 3.3218,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.5484,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.299900000095367,
+    "v": 1.4736842105263037
+   }
+  },
+  {
+   "t": 3.3394,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.5738,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.315800000071525,
+    "v": 1.4736842105263064
+   }
+  },
+  {
+   "t": 3.356,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.598,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.333300000071525,
+    "v": 1.4736842105263084
+   }
+  },
+  {
+   "t": 3.3726,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.6221,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.349999999999999,
+    "v": 1.47368421052631
+   }
+  },
+  {
+   "t": 3.3894,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.6465,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.366600000023841,
+    "v": 1.473684210526311
+   }
+  },
+  {
+   "t": 3.4054,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.6696,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.3834000000953663,
+    "v": 1.473684210526312
+   }
+  },
+  {
+   "t": 3.4227,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.6947,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.3993000000715243,
+    "v": 1.4736842105263128
+   }
+  },
+  {
+   "t": 3.4395,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.719,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.416600000023841,
+    "v": 1.4736842105263135
+   }
+  },
+  {
+   "t": 3.4556,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.7425,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.4333000000715246,
+    "v": 1.473684210526314
+   }
+  },
+  {
+   "t": 3.4719,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.7663,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.449499999999999,
+    "v": 1.4736842105263144
+   }
+  },
+  {
+   "t": 3.4885,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.7903,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.4659000000953664,
+    "v": 1.4736842105263146
+   }
+  },
+  {
+   "t": 3.506,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.8157,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.4824000000953665,
+    "v": 1.4736842105263148
+   }
+  },
+  {
+   "t": 3.5219,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.8388,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.4999000000953666,
+    "v": 1.473684210526315
+   }
+  },
+  {
+   "t": 3.5386,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.863,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.5158000000715246,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.5551,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.887,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.532499999999999,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.5726,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.9125,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.548999999999999,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.5896,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.9369,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.5666000000238407,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.606,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.9609,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.583400000095366,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.6227,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.9853,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.5999000000953663,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.6389,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.0087,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.6167000000476826,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.656,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.0336,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.6328000000715246,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.6722,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.057,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.649999999999999,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.6893,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.082,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.666100000023841,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.706,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.1062,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.6833000000715246,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.7226,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.1302,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.699999999999999,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.7386,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.1533,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.716499999999999,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.7552,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.1775,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.7324000000953665,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.7727,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.203,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.749100000023841,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.789,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.2266,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.766600000023841,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.8053,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.2504,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.7829000000953665,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.8226,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.2756,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.7993000000715247,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.8393,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.2998,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.816600000023841,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.8562,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     1.3241,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.833300000071525,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.8727,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.0148,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.849999999999999,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.8894,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.0391,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.866600000023841,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.906,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.0632,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.8833000000715248,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.9226,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.0874,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.8999000000953665,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.9387,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.1107,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.916600000023841,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.955,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.1345,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.932600000023841,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.9726,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.1599,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.948999999999999,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 3.9894,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.1843,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.966499999999999,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 4.0061,
+   "seg": "1.0s  walk",
+   "vx": 0,
+   "vz": -1.474,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2085,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 1.4520574199176925,
+    "wishSpeed": 1.0148938949052366,
+    "wishF": 1.4736842105263157,
+    "wishR": 0,
+    "dirOn": true,
+    "dirOnT": 2.9833000000715244,
+    "v": 1.4736842105263153
+   }
+  },
+  {
+   "t": 4.0228,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 0.307,
+   "vz": -1.166,
+   "yaw": 0,
+   "legYaw": 0.0396,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2284,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 2.9999999999999987,
+    "v": 1.2062336545258994
+   }
+  },
+  {
+   "t": 4.0392,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 0.548,
+   "vz": -0.926,
+   "yaw": 0,
+   "legYaw": 0.1149,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     1,
+     0.2459,
+     "Walk_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.0167000000476825,
+    "v": 1.0757911261118231
+   }
+  },
+  {
+   "t": 4.056,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 0.742,
+   "vz": -0.732,
+   "yaw": 0,
+   "legYaw": 0.2175,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.9935,
+     0.2634,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.0065,
+     0.3323,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.0332000000476826,
+    "v": 1.0420763992753204
+   }
+  },
+  {
+   "t": 4.072,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 0.889,
+   "vz": -0.585,
+   "yaw": 0,
+   "legYaw": 0.2714,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.871,
+     0.2882,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.129,
+     0.3571,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.049999999999999,
+    "v": 1.0639628643559467
+   }
+  },
+  {
+   "t": 4.0893,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.014,
+   "vz": -0.46,
+   "yaw": 0,
+   "legYaw": 0.2958,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.7228,
+     0.32,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.2772,
+     0.3889,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.065999999999999,
+    "v": 1.1132894097520096
+   }
+  },
+  {
+   "t": 4.1056,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.108,
+   "vz": -0.366,
+   "yaw": 0,
+   "legYaw": 0.2993,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.5961,
+     0.3524,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.4039,
+     0.4213,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.0832000000476825,
+    "v": 1.1666110751269063
+   }
+  },
+  {
+   "t": 4.1226,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.186,
+   "vz": -0.288,
+   "yaw": 0,
+   "legYaw": 0.2897,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.4819,
+     0.3876,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.5181,
+     0.4565,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.0994999999999986,
+    "v": 1.220126281886092
+   }
+  },
+  {
+   "t": 4.1393,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.246,
+   "vz": -0.228,
+   "yaw": 0,
+   "legYaw": 0.273,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.3896,
+     0.4225,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.6104,
+     0.4914,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.1166000000238405,
+    "v": 1.2663825134325999
+   }
+  },
+  {
+   "t": 4.1561,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.293,
+   "vz": -0.181,
+   "yaw": 0,
+   "legYaw": 0.2525,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.3143,
+     0.4574,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.6857,
+     0.5263,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.1333000000715243,
+    "v": 1.3055372265054785
+   }
+  },
+  {
+   "t": 4.1727,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.331,
+   "vz": -0.143,
+   "yaw": 0,
+   "legYaw": 0.23,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.2522,
+     0.4927,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.7478,
+     0.5615,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.149900000095366,
+    "v": 1.3384883422020164
+   }
+  },
+  {
+   "t": 4.1894,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.36,
+   "vz": -0.113,
+   "yaw": 0,
+   "legYaw": 0.2075,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.2026,
+     0.5274,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.7974,
+     0.5963,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.1667000000476824,
+    "v": 1.3651684991820423
+   }
+  },
+  {
+   "t": 4.2054,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.383,
+   "vz": -0.09,
+   "yaw": 0,
+   "legYaw": 0.1865,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.1639,
+     0.5609,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.8361,
+     0.6298,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.183300000071524,
+    "v": 1.386144150232756
+   }
+  },
+  {
+   "t": 4.2227,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.403,
+   "vz": -0.071,
+   "yaw": 0,
+   "legYaw": 0.1649,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.1299,
+     0.597,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.8701,
+     0.6658,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.199300000071524,
+    "v": 1.4044502832244865
+   }
+  },
+  {
+   "t": 4.2393,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.417,
+   "vz": -0.056,
+   "yaw": 0,
+   "legYaw": 0.1456,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.1037,
+     0.6317,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.8963,
+     0.7006,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.2166000000238406,
+    "v": 1.4185760791335191
+   }
+  },
+  {
+   "t": 4.2556,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.429,
+   "vz": -0.045,
+   "yaw": 0,
+   "legYaw": 0.1285,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0834,
+     0.6653,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9166,
+     0.7341,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.2333000000715244,
+    "v": 1.4295727844046284
+   }
+  },
+  {
+   "t": 4.2727,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.438,
+   "vz": -0.035,
+   "yaw": 0,
+   "legYaw": 0.1122,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.066,
+     0.7006,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.934,
+     0.7695,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.249499999999999,
+    "v": 1.438843527649798
+   }
+  },
+  {
+   "t": 4.2886,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.445,
+   "vz": -0.028,
+   "yaw": 0,
+   "legYaw": 0.0986,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0532,
+     0.7335,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9468,
+     0.8024,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.266600000023841,
+    "v": 1.4457261010544742
+   }
+  },
+  {
+   "t": 4.3061,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.452,
+   "vz": -0.022,
+   "yaw": 0,
+   "legYaw": 0.0852,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0418,
+     0.7696,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9582,
+     0.8385,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.282499999999999,
+    "v": 1.4517536701740144
+   }
+  },
+  {
+   "t": 4.3228,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.456,
+   "vz": -0.017,
+   "yaw": 0,
+   "legYaw": 0.0739,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0333,
+     0.804,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9667,
+     0.8729,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.299999999999999,
+    "v": 1.4562976594179002
+   }
+  },
+  {
+   "t": 4.3394,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.46,
+   "vz": -0.014,
+   "yaw": 0,
+   "legYaw": 0.0641,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0265,
+     0.8382,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9735,
+     0.9071,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.3167000000476827,
+    "v": 1.4598856958408342
+   }
+  },
+  {
+   "t": 4.3557,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.463,
+   "vz": -0.011,
+   "yaw": 0,
+   "legYaw": 0.0556,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0212,
+     0.8717,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9788,
+     0.9406,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.3333000000715245,
+    "v": 1.4626903027612401
+   }
+  },
+  {
+   "t": 4.3726,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.465,
+   "vz": -0.009,
+   "yaw": 0,
+   "legYaw": 0.0479,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0167,
+     0.9064,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9833,
+     0.9753,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.3496000000238406,
+    "v": 1.4649996785166473
+   }
+  },
+  {
+   "t": 4.3893,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.467,
+   "vz": -0.007,
+   "yaw": 0,
+   "legYaw": 0.0412,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0133,
+     0.941,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9867,
+     1.0098,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.366499999999999,
+    "v": 1.4668155358426285
+   }
+  },
+  {
+   "t": 4.406,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.468,
+   "vz": -0.005,
+   "yaw": 0,
+   "legYaw": 0.0355,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0105,
+     0.975,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9895,
+     1.0439,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.3833000000715243,
+    "v": 1.4682372340366932
+   }
+  },
+  {
+   "t": 4.4225,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.469,
+   "vz": -0.004,
+   "yaw": 0,
+   "legYaw": 0.0305,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0084,
+     1.0091,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9916,
+     1.078,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.399900000095366,
+    "v": 1.4693651071086946
+   }
+  },
+  {
+   "t": 4.4387,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.47,
+   "vz": -0.003,
+   "yaw": 0,
+   "legYaw": 0.0263,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0067,
+     1.0422,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9933,
+     1.1111,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.4164999999999988,
+    "v": 1.4702356877429081
+   }
+  },
+  {
+   "t": 4.4562,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.471,
+   "vz": -0.003,
+   "yaw": 0,
+   "legYaw": 0.0224,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0052,
+     1.0779,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9948,
+     1.1468,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.432600000023841,
+    "v": 1.4709805663823474
+   }
+  },
+  {
+   "t": 4.4722,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.472,
+   "vz": -0.002,
+   "yaw": 0,
+   "legYaw": 0.0193,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0042,
+     1.1109,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9958,
+     1.1798,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.449999999999999,
+    "v": 1.4715257686702543
+   }
+  },
+  {
+   "t": 4.4889,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.472,
+   "vz": -0.002,
+   "yaw": 0,
+   "legYaw": 0.0165,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0033,
+     1.145,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9967,
+     1.2139,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.466100000023841,
+    "v": 1.4719731060175745
+   }
+  },
+  {
+   "t": 4.506,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.472,
+   "vz": -0.001,
+   "yaw": 0,
+   "legYaw": 0.014,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0026,
+     1.1805,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9974,
+     1.2494,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.4827000000476827,
+    "v": 1.4723409977362836
+   }
+  },
+  {
+   "t": 4.5223,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.473,
+   "vz": -0.001,
+   "yaw": 0,
+   "legYaw": 0.012,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0021,
+     1.2139,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9979,
+     1.2828,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.499999999999999,
+    "v": 1.4726149604212537
+   }
+  },
+  {
+   "t": 4.5393,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.473,
+   "vz": -0.001,
+   "yaw": 0,
+   "legYaw": 0.0102,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0016,
+     1.2486,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9984,
+     1.3175,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.5163000000715248,
+    "v": 1.4728401793495374
+   }
+  },
+  {
+   "t": 4.5556,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.473,
+   "vz": -0.001,
+   "yaw": 0,
+   "legYaw": 0.0088,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.0013,
+     1.282,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.9987,
+     0.0176,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.533200000047683,
+    "v": 1.4730123518905847
+   }
+  },
+  {
+   "t": 4.5721,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.473,
+   "vz": -0.001,
+   "yaw": 0,
+   "legYaw": 0.0075,
+   "dirK": 1,
+   "acts": {
+    "walkF": [
+     0.001,
+     1.3161,
+     "Walk_Loop"
+    ],
+    "walkR": [
+     0.999,
+     0.0516,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.549499999999999,
+    "v": 1.473151650677008
+   }
+  },
+  {
+   "t": 4.5888,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.473,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0064,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9992,
+     0.0857,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.566100000023841,
+    "v": 1.4732620723084071
+   }
+  },
+  {
+   "t": 4.6056,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.473,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0054,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9993,
+     0.1201,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.5827000000476827,
+    "v": 1.4733505370718625
+   }
+  },
+  {
+   "t": 4.6228,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.473,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0046,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9995,
+     0.1554,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.599499999999999,
+    "v": 1.473421937230211
+   }
+  },
+  {
+   "t": 4.6395,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.473,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0039,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9996,
+     0.1894,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.6167000000476826,
+    "v": 1.4734763212657713
+   }
+  },
+  {
+   "t": 4.656,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0033,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9997,
+     0.2237,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.6333000000715243,
+    "v": 1.4735196595763846
+   }
+  },
+  {
+   "t": 4.6724,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0028,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9997,
+     0.2573,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.6499999999999986,
+    "v": 1.4735534154619836
+   }
+  },
+  {
+   "t": 4.6894,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0024,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9998,
+     0.292,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.666400000095366,
+    "v": 1.4735809721077848
+   }
+  },
+  {
+   "t": 4.706,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0021,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9999,
+     0.326,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.683300000071524,
+    "v": 1.4736023801665468
+   }
+  },
+  {
+   "t": 4.7227,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0017,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     0.9999,
+     0.3601,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.699900000095366,
+    "v": 1.4736193490358271
+   }
+  },
+  {
+   "t": 4.7386,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0015,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.3929,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.7164999999999986,
+    "v": 1.473632365526336
+   }
+  },
+  {
+   "t": 4.7561,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0013,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.4288,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.7324999999999986,
+    "v": 1.4736436310544256
+   }
+  },
+  {
+   "t": 4.7727,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0011,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.463,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.7499999999999987,
+    "v": 1.4736520909663213
+   }
+  },
+  {
+   "t": 4.7887,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0009,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.4956,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.7667000000476825,
+    "v": 1.4736585008516951
+   }
+  },
+  {
+   "t": 4.8057,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0008,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.5303,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.7826000000238404,
+    "v": 1.4736639176642115
+   }
+  },
+  {
+   "t": 4.8227,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0007,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.5651,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.7994999999999988,
+    "v": 1.4736682156144698
+   }
+  },
+  {
+   "t": 4.8387,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0006,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.5981,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.8164999999999987,
+    "v": 1.4736714434236682
+   }
+  },
+  {
+   "t": 4.8561,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0005,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.634,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.8326000000238407,
+    "v": 1.4736742176477269
+   }
+  },
+  {
+   "t": 4.8718,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0004,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.666,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.850100000023841,
+    "v": 1.473676178206635
+   }
+  },
+  {
+   "t": 4.8894,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0003,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.7019,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.8657000000476827,
+    "v": 1.473677923589526
+   }
+  },
+  {
+   "t": 4.9061,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0003,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.7364,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.8832000000476827,
+    "v": 1.4736792412490858
+   }
+  },
+  {
+   "t": 4.9227,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0002,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.7704,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.899999999999999,
+    "v": 1.4736802717316573
+   }
+  },
+  {
+   "t": 4.9394,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0002,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8046,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.916600000023841,
+    "v": 1.4736810928902913
+   }
+  },
+  {
+   "t": 4.9555,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0002,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8379,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.9333000000715246,
+    "v": 1.4736817255198889
+   }
+  },
+  {
+   "t": 4.9721,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0001,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8719,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.949499999999999,
+    "v": 1.473682240837792
+   }
+  },
+  {
+   "t": 4.9894,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0001,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.9074,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.966100000023841,
+    "v": 1.4736826645191843
+   }
+  },
+  {
+   "t": 5.0059,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0001,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.9412,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.9834000000953664,
+    "v": 1.4736829833993077
+   }
+  },
+  {
+   "t": 5.0226,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0001,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.9753,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 3.9999000000953666,
+    "v": 1.4736832378697673
+   }
+  },
+  {
+   "t": 5.0393,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0001,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.0095,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.016499999999999,
+    "v": 1.4736834406490507
+   }
+  },
+  {
+   "t": 5.0557,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0001,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.0431,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.033200000047683,
+    "v": 1.4736835985881995
+   }
+  },
+  {
+   "t": 5.0717,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0.0001,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.076,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.04960000002384,
+    "v": 1.4736837213948977
+   }
+  },
+  {
+   "t": 5.0893,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1118,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.06560000002384,
+    "v": 1.4736838276809212
+   }
+  },
+  {
+   "t": 5.1063,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1469,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.08310000002384,
+    "v": 1.4736839091887055
+   }
+  },
+  {
+   "t": 5.1227,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1805,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.100200000047682,
+    "v": 1.473683971007665
+   }
+  },
+  {
+   "t": 5.1388,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2136,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.11660000002384,
+    "v": 1.473684019343274
+   }
+  },
+  {
+   "t": 5.1563,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2492,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.132700000047682,
+    "v": 1.4736840606768367
+   }
+  },
+  {
+   "t": 5.1727,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2829,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.15010000002384,
+    "v": 1.4736840914182343
+   }
+  },
+  {
+   "t": 5.1892,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.3167,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.166499999999997,
+    "v": 1.47368411598553
+   }
+  },
+  {
+   "t": 5.2061,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.0182,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.182999999999997,
+    "v": 1.4736841360090138
+   }
+  },
+  {
+   "t": 5.2231,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.0531,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.1999999999999975,
+    "v": 1.473684151791577
+   }
+  },
+  {
+   "t": 5.2386,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.0849,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.216999999999998,
+    "v": 1.4736841632489643
+   }
+  },
+  {
+   "t": 5.256,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.1206,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.232499999999998,
+    "v": 1.473684173470276
+   }
+  },
+  {
+   "t": 5.2721,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.1536,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.249900000095366,
+    "v": 1.4736841809483006
+   }
+  },
+  {
+   "t": 5.2885,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.1872,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.265999999999998,
+    "v": 1.4736841870161865
+   }
+  },
+  {
+   "t": 5.3054,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.2221,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.2824000000953655,
+    "v": 1.4736841919955685
+   }
+  },
+  {
+   "t": 5.3225,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.2571,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.299400000095366,
+    "v": 1.473684195940765
+   }
+  },
+  {
+   "t": 5.3393,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.2916,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.316499999999999,
+    "v": 1.4736841989977103
+   }
+  },
+  {
+   "t": 5.3559,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.3254,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.3333000000715245,
+    "v": 1.4736842013756066
+   }
+  },
+  {
+   "t": 5.3717,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.3578,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.349800000071524,
+    "v": 1.4736842031915067
+   }
+  },
+  {
+   "t": 5.3886,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.3927,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.36560000002384,
+    "v": 1.4736842047449996
+   }
+  },
+  {
+   "t": 5.4058,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.4274,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.3826000000238405,
+    "v": 1.4736842059630828
+   }
+  },
+  {
+   "t": 5.4226,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.4622,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.399499999999999,
+    "v": 1.4736842069295633
+   }
+  },
+  {
+   "t": 5.4395,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.4969,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.416499999999999,
+    "v": 1.473684207687374
+   }
+  },
+  {
+   "t": 5.4554,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.5293,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.433400000095367,
+    "v": 1.473684208250744
+   }
+  },
+  {
+   "t": 5.4721,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.5637,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.449200000047683,
+    "v": 1.4736842087276747
+   }
+  },
+  {
+   "t": 5.4893,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.599,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.465999999999999,
+    "v": 1.473684209112586
+   }
+  },
+  {
+   "t": 5.5059,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.6332,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.483200000047683,
+    "v": 1.4736842094073201
+   }
+  },
+  {
+   "t": 5.5225,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.6673,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.499900000095367,
+    "v": 1.4736842096393674
+   }
+  },
+  {
+   "t": 5.5387,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.7003,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.516499999999999,
+    "v": 1.4736842098183565
+   }
+  },
+  {
+   "t": 5.5554,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.7346,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.532600000023841,
+    "v": 1.4736842099659517
+   }
+  },
+  {
+   "t": 5.5726,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.7698,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.549300000071525,
+    "v": 1.4736842100858702
+   }
+  },
+  {
+   "t": 5.5884,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8024,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.566499999999999,
+    "v": 1.4736842101737677
+   }
+  },
+  {
+   "t": 5.606,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8385,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.582400000095366,
+    "v": 1.4736842102507608
+   }
+  },
+  {
+   "t": 5.6221,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8713,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.599999999999999,
+    "v": 1.4736842103060606
+   }
+  },
+  {
+   "t": 5.6392,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.9066,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.615999999999999,
+    "v": 1.4736842103531955
+   }
+  },
+  {
+   "t": 5.656,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.9411,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.633200000047682,
+    "v": 1.4736842103894794
+   }
+  },
+  {
+   "t": 5.6721,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.9739,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.649999999999999,
+    "v": 1.4736842104169403
+   }
+  },
+  {
+   "t": 5.6886,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.0077,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.665999999999999,
+    "v": 1.4736842104395
+   }
+  },
+  {
+   "t": 5.7056,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.0424,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.682499999999998,
+    "v": 1.4736842104577914
+   }
+  },
+  {
+   "t": 5.7229,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.0778,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.699400000095366,
+    "v": 1.473684210472531
+   }
+  },
+  {
+   "t": 5.739,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1109,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.716700000047682,
+    "v": 1.473684210483385
+   }
+  },
+  {
+   "t": 5.7561,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1459,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.732800000071524,
+    "v": 1.473684210492525
+   }
+  },
+  {
+   "t": 5.7728,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1802,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.749900000095366,
+    "v": 1.4736842104995695
+   }
+  },
+  {
+   "t": 5.7889,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2132,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.76660000002384,
+    "v": 1.473684210504967
+   }
+  },
+  {
+   "t": 5.8056,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2476,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.782700000047682,
+    "v": 1.4736842105094414
+   }
+  },
+  {
+   "t": 5.8228,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2827,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.799499999999998,
+    "v": 1.4736842105130339
+   }
+  },
+  {
+   "t": 5.8396,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.3172,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.81660000002384,
+    "v": 1.4736842105158177
+   }
+  },
+  {
+   "t": 5.8556,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.0168,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.833400000095366,
+    "v": 1.4736842105179362
+   }
+  },
+  {
+   "t": 5.8722,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.0509,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.849499999999998,
+    "v": 1.473684210519674
+   }
+  },
+  {
+   "t": 5.8893,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.0862,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.86610000002384,
+    "v": 1.4736842105210952
+   }
+  },
+  {
+   "t": 5.906,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.1202,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.883300000071523,
+    "v": 1.4736842105221777
+   }
+  },
+  {
+   "t": 5.9227,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.1544,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.899900000095365,
+    "v": 1.4736842105230403
+   }
+  },
+  {
+   "t": 5.9387,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.1875,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.9166000000238395,
+    "v": 1.4736842105237014
+   }
+  },
+  {
+   "t": 5.9552,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.2211,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.9327000000476815,
+    "v": 1.4736842105242376
+   }
+  },
+  {
+   "t": 5.9725,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.2568,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.949100000023839,
+    "v": 1.4736842105246868
+   }
+  },
+  {
+   "t": 5.9888,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.2902,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.966499999999997,
+    "v": 1.4736842105250192
+   }
+  },
+  {
+   "t": 6.0056,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.3244,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.9828000000715225,
+    "v": 1.4736842105252894
+   }
+  },
+  {
+   "t": 6.0229,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.3597,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 4.999499999999997,
+    "v": 1.473684210525509
+   }
+  },
+  {
+   "t": 6.0388,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.3925,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.01670000004768,
+    "v": 1.473684210525671
+   }
+  },
+  {
+   "t": 6.0561,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.4278,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.03270000004768,
+    "v": 1.4736842105258088
+   }
+  },
+  {
+   "t": 6.0726,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.4618,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.049900000095364,
+    "v": 1.4736842105259138
+   }
+  },
+  {
+   "t": 6.0888,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.4949,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.066499999999996,
+    "v": 1.4736842105259949
+   }
+  },
+  {
+   "t": 6.1062,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.5305,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.082600000023838,
+    "v": 1.4736842105260641
+   }
+  },
+  {
+   "t": 6.1229,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.5648,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.099999999999996,
+    "v": 1.4736842105261165
+   }
+  },
+  {
+   "t": 6.1393,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.5986,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.11670000004768,
+    "v": 1.4736842105261576
+   }
+  },
+  {
+   "t": 6.1561,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.6331,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.13320000004768,
+    "v": 1.4736842105261907
+   }
+  },
+  {
+   "t": 6.1725,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.6669,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.149999999999996,
+    "v": 1.4736842105262165
+   }
+  },
+  {
+   "t": 6.1885,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.6997,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.166499999999996,
+    "v": 1.4736842105262364
+   }
+  },
+  {
+   "t": 6.2061,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.7356,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.182499999999996,
+    "v": 1.4736842105262538
+   }
+  },
+  {
+   "t": 6.2229,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.7699,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.199999999999996,
+    "v": 1.4736842105262666
+   }
+  },
+  {
+   "t": 6.2395,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8041,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.2167000000476795,
+    "v": 1.4736842105262768
+   }
+  },
+  {
+   "t": 6.2553,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8363,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.233400000095363,
+    "v": 1.4736842105262846
+   }
+  },
+  {
+   "t": 6.2728,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.8724,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.249100000023838,
+    "v": 1.4736842105262915
+   }
+  },
+  {
+   "t": 6.2892,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.906,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.26670000004768,
+    "v": 1.4736842105262964
+   }
+  },
+  {
+   "t": 6.3059,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.9405,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.283100000023838,
+    "v": 1.4736842105263004
+   }
+  },
+  {
+   "t": 6.3226,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.9747,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.299900000095364,
+    "v": 1.4736842105263035
+   }
+  },
+  {
+   "t": 6.3386,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.0073,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.316600000023838,
+    "v": 1.473684210526306
+   }
+  },
+  {
+   "t": 6.3555,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.0422,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.332499999999996,
+    "v": 1.473684210526308
+   }
+  },
+  {
+   "t": 6.3726,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.0771,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.349499999999996,
+    "v": 1.4736842105263095
+   }
+  },
+  {
+   "t": 6.3889,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1105,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.366499999999997,
+    "v": 1.4736842105263108
+   }
+  },
+  {
+   "t": 6.4055,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1447,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.382800000071522,
+    "v": 1.473684210526312
+   }
+  },
+  {
+   "t": 6.4226,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.1796,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.399499999999996,
+    "v": 1.4736842105263128
+   }
+  },
+  {
+   "t": 6.4392,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2138,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.4164999999999965,
+    "v": 1.4736842105263135
+   }
+  },
+  {
+   "t": 6.4555,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2471,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.43320000004768,
+    "v": 1.473684210526314
+   }
+  },
+  {
+   "t": 6.4721,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.2811,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.449400000095364,
+    "v": 1.4736842105263144
+   }
+  },
+  {
+   "t": 6.4892,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     1.3164,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.465999999999997,
+    "v": 1.4736842105263146
+   }
+  },
+  {
+   "t": 6.5059,
+   "seg": "4.0s  walk -> strafe right",
+   "vx": 1.474,
+   "vz": 0,
+   "yaw": 0,
+   "legYaw": 0,
+   "dirK": 1,
+   "acts": {
+    "walkR": [
+     1,
+     0.0173,
+     "Walk_R_Loop"
+    ]
+   },
+   "dbg": {
+    "fits": true,
+    "ratio": 2.0507076818378533,
+    "wishSpeed": 0.7186222705352102,
+    "wishF": 0,
+    "wishR": 1.4736842105263157,
+    "dirOn": true,
+    "dirOnT": 5.48320000004768,
+    "v": 1.4736842105263148
+   }
+  }
+ ]
+}

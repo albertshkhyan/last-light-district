@@ -122,6 +122,7 @@ export const UAL_SKELETON: SkeletonDef = {
     },
     finger: (h, f, j) => new RegExp(`^${UAL_FINGER[f]}_0${j}_${h === 'right' ? 'r' : 'l'}$`),
     palmDepth: 0.22,
+    clavicleReach: 20,
   },
   retarget: Object.fromEntries(UAL_BONES.map((b) => [b, b])),
   hips: ['pelvis', 'pelvis'],

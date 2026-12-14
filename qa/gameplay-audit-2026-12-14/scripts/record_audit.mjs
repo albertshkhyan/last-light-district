@@ -3,6 +3,8 @@
 // walk->strafe, strafe->idle. Passes B/C (data only): pistol at walk pace; rifle on keys (full walkSpeed).
 // Per-frame upper-body snapshots at three stages come from probe.js. Nothing in src/ or public/ is changed.
 // usage: node record_audit.mjs [outDir=qa/gameplay-audit-2026-12-14/out]
+//   env: PORT (dev server, default 5241); SURVIVOR (default defender);
+//        PATCH='<served file>|<exact text>|<replacement>' rewrites a served source in the page only (A/B without disk edits)
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -12,6 +14,8 @@ const { chromium } = require('playwright');
 const here = path.dirname(new URL(import.meta.url).pathname);
 const out = process.argv[2] ?? path.join(here, '../out');
 const FIX = process.env.AUDIT_FIX === '1'; // emulate the proposed fix in the page (verification only)
+const PORT = process.env.PORT ?? '5241', SURVIVOR = process.env.SURVIVOR ?? 'defender';
+const PATCH = process.env.PATCH?.split('|');
 fs.mkdirSync(`${out}/raw`, { recursive: true });
 const size = { width: 1600, height: 900 };
 const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu'] });
@@ -19,9 +23,14 @@ const ctx = await browser.newContext({ viewport: size, recordVideo: { dir: `${ou
 const page = await ctx.newPage();
 const errs = []; page.on('pageerror', (e) => errs.push(e.message)); page.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 const tPage = Date.now();
-await page.goto('http://localhost:5241/');
+if (PATCH) await page.route(new RegExp(`/src/game/${PATCH[0].replace('.', '\\.')}`), async (route) => {
+  const r = await route.fetch(); const body = await r.text();
+  if (!body.includes(PATCH[1])) errs.push(`PATCH text not found in ${PATCH[0]}`);
+  await route.fulfill({ response: r, body: body.replace(PATCH[1], PATCH[2]) });
+});
+await page.goto(`http://localhost:${PORT}/`);
 await page.waitForFunction(() => window.__qa && window.__game, null, { timeout: 120000 });
-await page.evaluate(async () => { await window.__qa.start(true, 'defender'); });
+await page.evaluate(async (s) => { await window.__qa.start(true, s); }, SURVIVOR);
 await page.evaluate(async () => { await window.__qa.weapon('rifle'); });
 await page.addScriptTag({ path: path.join(here, 'probe.js') });
 await page.evaluate((fix) => { window.__audit.fix = fix; }, FIX);

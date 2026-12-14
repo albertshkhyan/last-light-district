@@ -1,0 +1,67 @@
+{
+ "tag": "scout_on_r2",
+ "surv": "scout",
+ "mode": "on",
+ "rep": 2,
+ "raw": false,
+ "found": 1,
+ "errs": [],
+ "gait": {
+  "Walk_Loop": {
+   "speed": 1.05,
+   "phase": 0.958,
+   "slip": 0.389
+  },
+  "Jog_Fwd_Loop": {
+   "speed": 6.337,
+   "phase": 0.01,
+   "slip": 0.043
+  },
+  "Sprint_Loop": {
+   "speed": 9.377,
+   "phase": 0.03,
+   "slip": 0.802
+  }
+ },
+ "results": [
+  {
+   "action": "walk",
+   "after": {
+    "slideMean": 1,
+    "slideP50": 0,
+    "slideP90": 3.8,
+    "plantedFrames": 185,
+    "toeMinCm": 1.8,
+    "toeMinAt": -0.01,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "jog",
+   "after": {
+    "slideMean": 0.2,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 86,
+    "toeMinCm": 1.6,
+    "toeMinAt": 1.67,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "sprint",
+   "after": {
+    "slideMean": 0,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 49,
+    "toeMinCm": 1.6,
+    "toeMinAt": 0.08,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  }
+ ]
+}

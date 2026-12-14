@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import { SURVIVOR_UAL2 } from './anim/sets';
 import { hipHeight, retargetUal2, UAL2_FILE } from './anim/Ual2';
+import { UAL1_STRIDE_CAL, ual1Speed } from './anim/ual1Calibration';
 import type { Assets } from './Assets';
 import { measureGait, measureLift, type Gait } from './Gait';
 import { retargetClips } from './Rig';
@@ -118,16 +119,22 @@ export class SurvivorAssets {
     // measure the loops on this body: its legs set the stride, so the speeds differ per survivor
     const K = def.skeleton;
     const gait = new Map<string, Gait>(), lift = new Map<string, number>();
+    const hips = hipHeight(scene, K.hips[0]);
     for (const key of ['walk', 'jog', 'sprint'] as const) {
       const clip = clips.get(def.animations[key]);
       const g = clip && measureGait(scene, clip, K.feet, K.hips[0], K.toes);
-      if (g) { gait.set(clip.name, g); lift.set(clip.name, g.lift); }
+      if (!g) continue;
+      // a loop measureGait misreads (the sprint): the mannequin's calibrated speed scaled to this body
+      const cal = UAL1_STRIDE_CAL[clip.name];
+      if (cal) { g.speed = ual1Speed(clip.name, hips); g.cycle = g.speed * clip.duration; g.phase = cal.phase; }
+      gait.set(clip.name, g);
+      lift.set(clip.name, g.lift);
     }
     for (const name of [def.animations.idle, def.animations.jumpLand, ...SURVIVOR_UAL2]) {
       const clip = clips.get(name);
       if (clip) lift.set(clip.name, measureLift(scene, clip, K.feet, K.hips[0], K.toes));
     }
-    return { def, scene, clips, gait, lift, hips: hipHeight(scene, K.hips[0]), textureBytes };
+    return { def, scene, clips, gait, lift, hips, textureBytes };
   }
 
   /** A posable copy of the survivor, scaled and turned so its -Z faces forward, inside a group at the feet. */

@@ -880,7 +880,7 @@ export class Game {
     const p = this.player, w = this.weapons;
     this.body.setWeapon(w.current);
     this.body.update(dt, {
-      position: p.position, yaw: p.yaw, pitch: p.pitch, velocity: p.velocity, onGround: p.onGround, sprinting: p.sprinting,
+      position: p.position, yaw: p.yaw, pitch: p.pitch, velocity: p.velocity, wish: p.wishVelocity, onGround: p.onGround, sprinting: p.sprinting,
       alive: p.alive, reloadK: w.reloadK, switchK: w.switchK, bandaging: p.bandaging,
     });
   }
