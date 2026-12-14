@@ -109,6 +109,10 @@ export class PlayerModel {
   private strideDir = 1;
   private rest!: RestPose;
   private mixerPose!: MixerPose;
+  private steady!: ArmedSteady;
+  /** The gun's anchor: the right shoulder in root space, low-passed (two cascaded stages); `anchorOn` false = reseed it. */
+  private readonly anchor = [new THREE.Vector3(), new THREE.Vector3()];
+  private anchorOn = false;
   private bones!: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'neck' | 'head', THREE.Bone>;
   /** Hands on the weapon. */
   rig!: HandRig;
@@ -260,6 +264,10 @@ export class PlayerModel {
     for (const [id, g] of this.guns) g.group.scale.setScalar(t.def.weaponScale?.[id] ?? 1);
     // the raw mixer pose of this body and these actions (the gesture's included), from its bind pose
     this.mixerPose = new MixerPose(model, [...this.actions.values(), ...(this.gesture ? [this.gesture] : [])]);
+    this.anchorOn = false;
+    // the chest chain the armed steadying holds: the three spine joints and both collarbones
+    this.steady = new ArmedSteady([this.bones.spine, this.bones.spine1, this.bones.spine2, this.rig.arms.left.upper.parent as THREE.Bone, this.rig.arms.right.upper.parent as THREE.Bone],
+      [...STRIDES, ...DIR_KEYS].map((k) => this.actions.get(k)).filter((a): a is THREE.AnimationAction => !!a));
     this.enter('ground');
     this.weights.set('idle', 1);
   }
@@ -310,6 +318,7 @@ export class PlayerModel {
 
   reset() {
     this.legYaw = 0;
+    this.anchorOn = false;
     this.feet?.reset();
     this.floorY = this.root.position.y;
     this.turning = false;
@@ -595,6 +604,9 @@ export class PlayerModel {
     // the gun goes away while the hands bandage
     this.guns.get(this.weapon)!.group.visible = gk < GESTURE_GUN;
     if (gk > 0) for (let i = 0; i < this.gestureBones.length; i++) this.gestureSnap[i].copy(this.gestureBones[i].quaternion);
+    // armed: the chest chain toward the locomotion's mean pose (the clips are unarmed and swing it; the gun hangs off
+    // the right shoulder). The gesture takes over from it as it does from the grip.
+    if (!this.raw) this.steady.apply(ARMED_STEADY * (1 - gk));
 
     const B = this.bones;
     // legs follow the movement direction, the torso stays on the aim
@@ -628,7 +640,9 @@ export class PlayerModel {
     }
 
     // The gun: aim rotation (pitch, recoil climb, low-ready while sprinting), placed so the right palm sits where the
-    // profile's hold puts it from the right shoulder. It reads the animated shoulder, never the hands.
+    // profile's hold puts it from the right shoulder. It reads the animated shoulder, never the hands, through a
+    // low-pass: the stride's bounce (the hips rise and fall 16 cm per step in the jog) stays in the body and the arms
+    // take it up, as a shooter's do, instead of carrying the gun with it. Aim, recoil and the switch dip are not filtered.
     this.kick = THREE.MathUtils.damp(this.kick, 0, 14, dt);
     this.sprintK = THREE.MathUtils.damp(this.sprintK, s.sprinting ? 1 : 0, 8, dt);
     const grip = grips.resolve(this.gripId, this.weapon);
@@ -637,7 +651,17 @@ export class PlayerModel {
     // weapon switch: the gun dips and turns in toward the chest, the new one comes back up from there
     const sw = Math.sin(Math.min(1, s.switchK ?? 0) * Math.PI / 2);
     g.quaternion.setFromEuler(_e.set(s.pitch + this.kick * 0.12 - this.sprintK * 0.6 - sw * 0.9, this.sprintK * 0.45 + sw * 0.5, 0, 'YXZ'));
-    const shoulder = this.root.worldToLocal(this.rig.arms.right.upper.getWorldPosition(_v1));
+    const raw = this.root.worldToLocal(this.rig.arms.right.upper.getWorldPosition(_v1));
+    const [a0, a1] = this.anchor;
+    if (!this.anchorOn || dt > 0.25) { a0.copy(raw); a1.copy(raw); this.anchorOn = true; }
+    // slow while moving steadily (the bounce), fast while standing, starting, stopping or turning the travel: those
+    // shift the posture (the walk leans the shoulder 8-22 cm forward of the idle's), and a gun lagging behind it
+    // stretched the arms past their reach (Player accelerates at up to ~50 m/s²; a steady stride reads ~0)
+    const steadyK = THREE.MathUtils.smoothstep(Math.hypot(s.velocity.x, s.velocity.z), 0.3, 1)
+      * (1 - THREE.MathUtils.smoothstep(Math.hypot(this.accel.x, this.accel.z), 1.5, 5));
+    const ka = 1 - Math.exp(-THREE.MathUtils.lerp(GUN_ANCHOR_FOLLOW, GUN_ANCHOR_RATE, steadyK) * dt);
+    a0.lerp(raw, ka);
+    const shoulder = a1.lerp(a0, ka);
     const h = grip.hold, sp = grip.sockets.right.pos;
     _v2.set(h.dir[0], h.dir[1], h.dir[2]).normalize().multiplyScalar(h.reach * this.rig.armLength('right'));
     _v3.set(sp[0], sp[1], sp[2]).multiplyScalar(g.scale.x);
@@ -653,6 +677,75 @@ export class PlayerModel {
 
     if (this.flashT > 0 && (this.flashT -= dt) <= 0) gun.flash.visible = false;
   }
+}
+
+/**
+ * Share of the locomotion's chest swing taken out while armed (0 = the clips' unarmed swing, 1 = their mean pose). The
+ * UAL loops are unarmed: on keys the jog swings the chest 46° and the collarbones 51° per stride, and the gun, hung from
+ * the right shoulder, bobbed 15/18/11 cm (qa/gameplay-audit-2026-12-14/REPORT.md, issue 3).
+ */
+const ARMED_STEADY = 0.75;
+/**
+ * Rate (1/s) of each of the two low-pass stages between the right shoulder and the gun. The response at the stride's
+ * bounce (twice per cycle: ~9 rad/s at the walk, ~16 in the jog) is rate² / (rate² + ω²): about 40% and 20% at 8/s.
+ * Only while moving steadily: otherwise the rate is GUN_ANCHOR_FOLLOW.
+ */
+const GUN_ANCHOR_RATE = 8;
+/** The same stages' rate while standing or changing velocity (see update): the gun follows a change of posture. */
+const GUN_ANCHOR_FOLLOW = 30;
+
+/**
+ * Pulls a few bones toward the mean pose of the locomotion clips that are playing, by their blend weights: the clip's
+ * lean and posture stay, its oscillation around them shrinks. Each clip's mean is taken from its keys once (the
+ * retargeted clips are baked at a fixed rate). The share of the blend held by other actions (idle, jumps) keeps the
+ * bone's current rotation. Stateless: no lag on a change of gait.
+ */
+class ArmedSteady {
+  /** Per action: each bone's mean local rotation over the clip, or null where the clip has no track for it. */
+  private readonly means: { action: THREE.AnimationAction; q: (THREE.Quaternion | null)[] }[] = [];
+
+  constructor(private readonly bones: THREE.Bone[], actions: THREE.AnimationAction[]) {
+    for (const action of actions) {
+      const tracks = action.getClip().tracks;
+      this.means.push({
+        action, q: bones.map((b) => {
+          const t = tracks.find((tr) => tr.name === `${b.name}.quaternion`);
+          if (!t || t.values.length < 4) return null;
+          const v = t.values, m = new THREE.Quaternion(0, 0, 0, 0);
+          for (let i = 0; i < v.length; i += 4) {
+            const sg = v[i] * v[0] + v[i + 1] * v[1] + v[i + 2] * v[2] + v[i + 3] * v[3] < 0 ? -1 : 1;
+            m.x += sg * v[i]; m.y += sg * v[i + 1]; m.z += sg * v[i + 2]; m.w += sg * v[i + 3];
+          }
+          return m.normalize();
+        }),
+      });
+    }
+  }
+
+  apply(k: number) {
+    if (k <= 1e-3) return;
+    for (let i = 0; i < this.bones.length; i++) {
+      const cur = this.bones[i].quaternion;
+      let wl = 0;
+      _acc.set(0, 0, 0, 0);
+      for (const m of this.means) {
+        const q = m.q[i], w = m.action.getEffectiveWeight();
+        if (!q || w < 1e-4) continue;
+        addAligned(_acc, q, w, cur);
+        wl += w;
+      }
+      if (wl < 1e-3) continue;
+      if (wl < 1) addAligned(_acc, cur, 1 - wl, cur);
+      cur.slerp(_acc.normalize(), k);
+    }
+  }
+}
+
+const _acc = new THREE.Quaternion();
+/** acc += w * q, with q on cur's side of the double cover. */
+function addAligned(acc: THREE.Quaternion, q: THREE.Quaternion, w: number, cur: THREE.Quaternion) {
+  const sg = q.dot(cur) < 0 ? -w : w;
+  acc.x += sg * q.x; acc.y += sg * q.y; acc.z += sg * q.z; acc.w += sg * q.w;
 }
 
 /**

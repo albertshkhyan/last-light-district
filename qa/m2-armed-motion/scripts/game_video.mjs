@@ -11,9 +11,12 @@ const require = createRequire(process.env.HOME + '/node_modules/');
 const { chromium } = require('playwright');
 const here = path.dirname(new URL(import.meta.url).pathname);
 
-/** before = the code as it was: [served file pattern, exact text, replacement]. */
+/** before = the code as it was: [served file pattern, [[exact text, replacement], ...]] (served files are compiled JS). */
 const PATCHES = {
-  wish: [/\/src\/game\/Game\.ts/, 'wish: p.wishVelocity,', ''],
+  wish: [/\/src\/game\/Game\.ts/, [['wish: p.wishVelocity,', '']]],
+  // step 3: no chest steadying, and the gun anchor following the shoulder exactly
+  armed: [/\/src\/game\/PlayerModel\.ts/, [['const ARMED_STEADY = .75;', 'const ARMED_STEADY = 0;'],
+    ['const GUN_ANCHOR_RATE = 8;', 'const GUN_ANCHOR_RATE = 1e6;'], ['const GUN_ANCHOR_FOLLOW = 30;', 'const GUN_ANCHOR_FOLLOW = 1e6;']]],
 };
 const [name, outFile, surv = 'defender', weapon = 'rifle'] = process.argv.slice(2);
 const patch = PATCHES[name];
@@ -37,7 +40,7 @@ for (const mode of ['before', 'after']) {
   const errs = []; page.on('pageerror', (e) => errs.push(e.message));
   await page.route(patch[0], async (route) => {
     const r = await route.fetch(); let body = await r.text();
-    if (mode === 'before') { if (!body.includes(patch[1])) errs.push('patch text not found'); body = body.replace(patch[1], patch[2]); }
+    if (mode === 'before') for (const [a, b] of patch[1]) { if (!body.includes(a)) errs.push(`patch text not found: ${a}`); body = body.replace(a, b); }
     await route.fulfill({ response: r, body });
   });
   const t0 = Date.now();
