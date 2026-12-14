@@ -19,8 +19,13 @@ const PATCHES = {
     ['const GUN_ANCHOR_RATE = 8;', 'const GUN_ANCHOR_RATE = 1e6;'], ['const GUN_ANCHOR_FOLLOW = 30;', 'const GUN_ANCHOR_FOLLOW = 1e6;']]],
   // step 4: no clavicle reach for the support hand
   clavicle: [/\/src\/game\/survivors\.ts/, [['clavicleReach: 20', 'clavicleReach: 0']]],
-  // M4: the ground-contact raise of the hips let go at once (as before qa/m4-rifle-arm-jitter)
-  sink: [/\/src\/game\/PlayerModel\.ts/, [['const SINK_RELEASE = 12;', 'const SINK_RELEASE = 1e6;']]],
+  // M4: the ground-contact raise of the hips following the feet exactly (as before qa/m4-rifle-arm-jitter)
+  sink: [/\/src\/game\/PlayerModel\.ts/, [['this.sinkHeld = e * (j0 + j1 * dt) + sink;', 'this.sinkHeld = sink;']]],
+  // M5: as M4 left it (qa/m5-move-off-kick): no chest or arm springs, the raise rising at once and easing down at
+  // 12/s, the gun anchor's rate switching at once
+  m5: [/\/src\/game\/PlayerModel\.ts/, [['const CHEST_SPRING = 30;', 'const CHEST_SPRING = 1e6;'],
+    ['const GUN_ANCHOR_EASE = 15;', 'const GUN_ANCHOR_EASE = 1e6;'],
+    ['this.sinkHeld = e * (j0 + j1 * dt) + sink;', 'this.sinkHeld = sink >= this.sinkHeld ? sink : THREE.MathUtils.damp(this.sinkHeld, sink, 12, dt);']]],
 };
 const [name, outFile, surv = 'defender', weapon = 'rifle'] = process.argv.slice(2);
 // M3: the shared pistol hold as it was before the refitted arms (reach 1)
