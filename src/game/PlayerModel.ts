@@ -326,15 +326,19 @@ export class PlayerModel {
    * and a walk-to-jog blend keeps both loops on the same foot. Standing, the feet stay planted while the aim turns;
    * past TURN_LIMIT (or after standing twisted a moment) they step around to the aim.
    */
-  protected locomotion(dt: number, s: { yaw: number; velocity: THREE.Vector3; onGround: boolean; sprinting: boolean; alive: boolean }) {
+  protected locomotion(dt: number, s: { yaw: number; velocity: THREE.Vector3; wish?: THREE.Vector3; onGround: boolean; sprinting: boolean; alive: boolean }) {
     const fwdV = -(s.velocity.x * Math.sin(s.yaw) + s.velocity.z * Math.cos(s.yaw));
     const rightV = s.velocity.x * Math.cos(s.yaw) - s.velocity.z * Math.sin(s.yaw);
     const v = Math.hypot(fwdV, rightV);
     this.modeT += dt;
-    // where the velocity is heading (Player eases it toward the input at a fixed rate)
+    // where the velocity is heading: the input's own target when the caller has it. Else estimated (Player eases the
+    // velocity toward the input at a fixed rate), but the smoothed estimate lags a change of direction and then
+    // overshoots it: a walk turned into a strafe read as 1.7 m/s slightly backward for 0.2 s, which pushed the
+    // side-step past its cadence limit and swung the hips 79° (qa/m2-armed-motion/REPORT.md, step 2).
     if (dt > 0) this.accel.lerp(_v2.subVectors(s.velocity, this.prevVel).setY(0).divideScalar(dt), 1 - Math.exp(-20 * dt));
     this.prevVel.copy(s.velocity);
-    const wx = s.velocity.x + this.accel.x / WISH_RATE, wz = s.velocity.z + this.accel.z / WISH_RATE;
+    const wx = s.wish ? s.wish.x : s.velocity.x + this.accel.x / WISH_RATE;
+    const wz = s.wish ? s.wish.z : s.velocity.z + this.accel.z / WISH_RATE;
     const wishF = -(wx * Math.sin(s.yaw) + wz * Math.cos(s.yaw)), wishR = wx * Math.cos(s.yaw) - wz * Math.sin(s.yaw);
 
     // state
@@ -544,6 +548,8 @@ export class PlayerModel {
   update(dt: number, s: {
     position: THREE.Vector3; yaw: number; pitch: number; velocity: THREE.Vector3; onGround: boolean; sprinting: boolean; alive: boolean;
     reloadK: number; switchK?: number; bandaging?: boolean;
+    /** The velocity the input asks for (Player.wishVelocity); without it, it is estimated from the velocity's change. */
+    wish?: THREE.Vector3;
   }) {
     if (!this.loaded || !this.model) return;
     this.root.position.copy(s.position);

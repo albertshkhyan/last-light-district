@@ -30,6 +30,8 @@ export class Player {
   private shake = 0;
   private stepT = 0;
   readonly velocity = new THREE.Vector3();
+  /** The velocity the input asks for this frame (m/s, world); `velocity` eases toward it. */
+  readonly wishVelocity = new THREE.Vector3();
   aiming = false;
   flashlightOn = true;
   /** Over-the-shoulder camera instead of the eyes. */
@@ -130,7 +132,8 @@ export class Player {
     let speed = (this.sprinting ? PLAYER.sprintSpeed : PLAYER.walkSpeed) * this.mods.moveSpeed;
     if (this.aiming) speed *= PLAYER.adsSpeedMult;
     const accel = this.onGround ? 14 : 3;
-    this.velocity.lerp(wish.multiplyScalar(speed), 1 - Math.exp(-accel * dt));
+    this.wishVelocity.copy(wish.multiplyScalar(speed));
+    this.velocity.lerp(wish, 1 - Math.exp(-accel * dt));
 
     if (this.onGround && input.act('jump')) { this.vy = PLAYER.jumpSpeed; this.onGround = false; }
     this.vy -= PLAYER.gravity * dt;
