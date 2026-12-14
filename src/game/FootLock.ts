@@ -50,8 +50,9 @@ export class FootLock {
    * gaits (zombies) keep the swinging foot within a few centimetres of the ground, so height alone would lock it.
    * `lift` (m, left and right): a procedural step the caller drives (turning in place on a pose that does not step):
    * a foot with lift > 0 is in swing: it is let go, raised by that much and carried to its animated spot.
-   * `drop` (m, world): the hips stand this much higher than the animation's feet need (a raise easing back down): both
-   * feet are reached down by it, so they land where they would without it, and are tested for planting there.
+   * `drop` (m, world): the hips stand this much higher than the animation's feet need (below 0: lower; a raise of the
+   * hips that lags its goal): both feet are moved down by it, so they land where they would without the lag, and are
+   * tested for planting there.
    */
   update(dt: number, grounded: boolean, groundY: number, forward: THREE.Vector3, scale = 1, bodySpeed?: number, lift?: readonly [number, number], drop = 0) {
     for (let i = 0; i < 2; i++) {
@@ -82,7 +83,7 @@ export class FootLock {
       }
       // a driven step moves the foot over the ground while it is up (the travel follows the lift), not as it leaves or lands
       if (!leg.planted) leg.offset.multiplyScalar(Math.exp(-(up > 0 ? 28 * (up / (STEP_LIFT * scale)) ** 2 : 14) * dt));
-      if (leg.offset.lengthSq() < 1e-6 && up <= 0 && drop < 1e-4) continue;
+      if (leg.offset.lengthSq() < 1e-6 && up <= 0 && Math.abs(drop) < 1e-4) continue;
       // the ankle moves with the planted point (the foot's rotation is the animation's, so ankle and ball move together)
       const target = _g.copy(A).add(leg.offset);
       target.y += up - drop;

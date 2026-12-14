@@ -50,3 +50,8 @@ qa/m4-rifle-arm-jitter/**/*.mp4
 qa/m4-rifle-arm-jitter/**/*.png
 qa/m4-rifle-arm-jitter/**/frames.json
 qa/m4-rifle-arm-jitter/logs/
+qa/m5-move-off-kick/**/raw/
+qa/m5-move-off-kick/**/*.mp4
+qa/m5-move-off-kick/**/*.png
+qa/m5-move-off-kick/**/frames.json
+qa/m5-move-off-kick/logs/

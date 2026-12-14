@@ -85,10 +85,17 @@ export class PlayerModel {
   private strideP = 0;
   /** The floor under the feet: where they are when grounded, where they left it while in the air. */
   private floorY = 0;
-  /** The ground-contact raise of the hips (m) last frame: it rises at once and eases back (see update, SINK_RELEASE). */
+  /** The ground-contact raise of the hips (m), sprung, and its rate (m/s) (see update, SINK_SPRING). */
   private sinkHeld = 0;
-  /** How much of sinkHeld the feet do not need this frame (m): the leg IK reaches them back down by it. */
+  private sinkVel = 0;
+  /** How much higher sinkHeld holds the hips than the feet need this frame (m; below 0: lower): the leg IK takes it out. */
   private sinkSpare = 0;
+  /** The gun anchor's share of its steady (slow) rate, eased (see GUN_ANCHOR_EASE). */
+  private anchorK = 0;
+  /** The chest's orientation against the root, sprung (see CHEST_SPRING). */
+  private readonly chestSpring = new QuatSpring();
+  /** The collarbones' and upper arms' own (local) rotations, sprung the same way: left and right collarbone, then arm. */
+  private readonly armSprings = [new QuatSpring(), new QuatSpring(), new QuatSpring(), new QuatSpring()];
   /** Turning in place: the step cycle (left swings in [0, 0.4), right in [0.5, 0.9)) and each foot's lift (m). */
   private turnP = 0;
   private stepping = false;
@@ -325,7 +332,9 @@ export class PlayerModel {
     this.anchorOn = false;
     this.feet?.reset();
     this.floorY = this.root.position.y;
-    this.sinkHeld = this.sinkSpare = 0;
+    this.sinkHeld = this.sinkVel = this.sinkSpare = 0;
+    this.chestSpring.reset();
+    for (const a of this.armSprings) a.reset();
     this.turning = false;
     this.actions.get('death')?.stop();
     this.actions.get('transform')?.stop();
@@ -597,22 +606,24 @@ export class PlayerModel {
     if (legIK && this.mode !== 'dead' && (s.onGround || Math.abs(this.root.position.y - this.floorY - 0.2) < 0.25)) {
       let sink = 0;
       for (const c of this.contacts) sink = Math.max(sink, c.rest - (c.bone.getWorldPosition(_v1).y + lift - this.floorY));
-      // At once when a foot would go through the floor, but eased back down: the raise follows the deepest foot, and
-      // when that foot left for its swing it fell from ~5 cm to 0 in three frames, dropping the whole upper body once
-      // per step (on keys the walk/jog blend dips a foot 5 cm; the IK'd arms carried the jolt). While it eases
-      // back the hips stand higher than the feet need, and the leg IK reaches the feet down by the difference
-      // (sinkSpare), so they stay where the raise alone would put them: never through the floor, and not floating.
-      this.sinkHeld = sink >= this.sinkHeld ? sink : THREE.MathUtils.damp(this.sinkHeld, sink, SINK_RELEASE, dt);
+      // Sprung, not followed: the raise follows the deepest foot, and when that foot left for its swing it fell ~5 cm
+      // in three frames (once per step on keys: the walk/jog blend dips a foot 5 cm), and on moving off it rose 1.6 cm
+      // in one; the whole upper body went with it and the IK'd arms carried the jolt. The hips take the sprung raise,
+      // and the leg IK moves both feet by the difference (sinkSpare: down where the hips are higher than needed, up
+      // where lower), so the feet stay where the raise alone would put them: on the floor, never through it.
+      const y = SINK_SPRING, j0 = this.sinkHeld - sink, j1 = this.sinkVel + j0 * y, e = Math.exp(-y * dt);
+      this.sinkHeld = e * (j0 + j1 * dt) + sink;
+      this.sinkVel = e * (this.sinkVel - j1 * y * dt);
       this.sinkSpare = this.sinkHeld - sink;
       lift += this.sinkHeld;
-    } else this.sinkHeld = this.sinkSpare = 0;
+    } else this.sinkHeld = this.sinkVel = this.sinkSpare = 0;
     if (Math.abs(lift) > 1e-4) {
       const h = this.bones.hips;
       h.getWorldPosition(_v1).y += lift;
       h.position.copy(h.parent!.worldToLocal(_v1));
       h.updateMatrixWorld(true);
     }
-    if (this.mode === 'dead') { this.guns.get(this.weapon)!.group.visible = false; return; }
+    if (this.mode === 'dead') { this.guns.get(this.weapon)!.group.visible = false; this.chestSpring.reset(); for (const a of this.armSprings) a.reset(); return; }
     // the gun goes away while the hands bandage
     this.guns.get(this.weapon)!.group.visible = gk < GESTURE_GUN;
     if (gk > 0) for (let i = 0; i < this.gestureBones.length; i++) this.gestureSnap[i].copy(this.gestureBones[i].quaternion);
@@ -629,6 +640,32 @@ export class PlayerModel {
     rotateWorld(B.spine, _q1.setFromAxisAngle(_up, this.legYaw * s0));
     rotateWorld(B.spine1, _q1.setFromAxisAngle(_up, this.legYaw * s1));
     rotateWorld(B.spine2, _q1.setFromAxisAngle(_up, this.legYaw * s2));
+    // the chest's orientation against the root, through a spring: a change of blend at a keypress (moving off,
+    // stopping) turned the hips and chest 3-4° in one frame and the arms, hanging the gun from the shoulders, kicked
+    // 7-9°. The legs keep the blend's own timing (slowing it skated the feet 30-40 cm); the chest follows it smoothly.
+    // Before the aim pitch, so the aim is not sprung. The gesture takes over from it as it does from the grip.
+    if (!this.raw) {
+      const rootQ = this.root.getWorldQuaternion(_q2), chest = B.spine2.getWorldQuaternion(_q3);
+      const goal = _q4.copy(rootQ).invert().multiply(chest); // root space
+      const q = this.chestSpring.step(goal, CHEST_SPRING, dt);
+      // the world rotation from the chest as posed to the sprung one, spread over the three spine joints
+      const delta = _q5.copy(rootQ).multiply(q).multiply(chest.invert());
+      if (delta.w < 0) delta.set(-delta.x, -delta.y, -delta.z, -delta.w);
+      if (1 - delta.w > 1e-9) {
+        const k = 1 - gk;
+        rotateWorld(B.spine, _q1.identity().slerp(delta, s0 * k));
+        rotateWorld(B.spine1, _q1.identity().slerp(delta, s1 * k));
+        rotateWorld(B.spine2, _q1.identity().slerp(delta, s2 * k));
+      }
+      // the arms are the gun's (HandRig), but they start from the clip's collarbones and keep its upper-arm twist,
+      // which kicked the same way: those rotations, against their parents, through the same spring
+      const arms = this.rig.arms, bones = [arms.left.upper.parent!, arms.right.upper.parent!, arms.left.upper, arms.right.upper];
+      for (let i = 0; i < 4; i++) {
+        const b = bones[i], q = this.armSprings[i].step(b.quaternion, CHEST_SPRING, dt);
+        b.quaternion.slerp(q, 1 - gk);
+        b.updateMatrixWorld(true);
+      }
+    }
     if (legIK) {
       _v3.set(-Math.sin(this.feetYaw), 0, -Math.cos(this.feetYaw));
       this.feet.update(dt, s.onGround && (this.mode === 'ground' || this.mode === 'land'), this.root.position.y, _v3, 1, undefined, this.stepping || this.turnLift[0] + this.turnLift[1] > 1e-3 ? this.turnLift : undefined, this.sinkSpare);
@@ -665,13 +702,15 @@ export class PlayerModel {
     g.quaternion.setFromEuler(_e.set(s.pitch + this.kick * 0.12 - this.sprintK * 0.6 - sw * 0.9, this.sprintK * 0.45 + sw * 0.5, 0, 'YXZ'));
     const raw = this.root.worldToLocal(this.rig.arms.right.upper.getWorldPosition(_v1));
     const [a0, a1] = this.anchor;
-    if (!this.anchorOn || dt > 0.25) { a0.copy(raw); a1.copy(raw); this.anchorOn = true; }
+    if (!this.anchorOn || dt > 0.25) { a0.copy(raw); a1.copy(raw); this.anchorOn = true; this.anchorK = 0; }
     // slow while moving steadily (the bounce), fast while standing, starting, stopping or turning the travel: those
     // shift the posture (the walk leans the shoulder 8-22 cm forward of the idle's), and a gun lagging behind it
     // stretched the arms past their reach (Player accelerates at up to ~50 m/s²; a steady stride reads ~0)
     const steadyK = THREE.MathUtils.smoothstep(Math.hypot(s.velocity.x, s.velocity.z), 0.3, 1)
       * (1 - THREE.MathUtils.smoothstep(Math.hypot(this.accel.x, this.accel.z), 1.5, 5));
-    const ka = 1 - Math.exp(-THREE.MathUtils.lerp(GUN_ANCHOR_FOLLOW, GUN_ANCHOR_RATE, steadyK) * dt);
+    // eased: the acceleration steps at a keypress, and the rate stepping 8 -> 30 with it lurched the gun 1.7 cm in a frame
+    this.anchorK = THREE.MathUtils.damp(this.anchorK, steadyK, GUN_ANCHOR_EASE, dt);
+    const ka = 1 - Math.exp(-THREE.MathUtils.lerp(GUN_ANCHOR_FOLLOW, GUN_ANCHOR_RATE, this.anchorK) * dt);
     a0.lerp(raw, ka);
     const shoulder = a1.lerp(a0, ka);
     const h = grip.hold, sp = grip.sockets.right.pos;
@@ -705,11 +744,20 @@ const ARMED_STEADY = 0.75;
 const GUN_ANCHOR_RATE = 8;
 /** The same stages' rate while standing or changing velocity (see update): the gun follows a change of posture. */
 const GUN_ANCHOR_FOLLOW = 30;
+/** Rate (1/s) at which the anchor's rate moves between the two (qa/m5-move-off-kick). */
+const GUN_ANCHOR_EASE = 15;
 /**
- * Rate (1/s) at which the ground-contact raise of the hips eases back down once the foot that needed it lifts: most of
- * the way in about 0.2 s, against three frames before (qa/m4-rifle-arm-jitter).
+ * Natural rate (1/s) of the critically damped spring the chest's orientation and the arms' starting pose follow
+ * (see update). A change of
+ * angular velocity is spread over ~2 / rate instead of one frame; the stride's sway (8-16 rad/s, already mostly taken
+ * out by ARMED_STEADY) is kept at rate² / (rate² + ω²) of itself (qa/m5-move-off-kick).
  */
-const SINK_RELEASE = 12;
+const CHEST_SPRING = 30;
+/**
+ * Natural rate (1/s) of the critically damped spring the ground-contact raise of the hips follows: a mean delay of
+ * 2 / rate (80 ms), with no jump in its speed (qa/m4-rifle-arm-jitter: an eased release; qa/m5-move-off-kick: both ways).
+ */
+const SINK_SPRING = 25;
 
 /**
  * Pulls a few bones toward the mean pose of the locomotion clips that are playing, by their blend weights: the clip's
@@ -717,6 +765,35 @@ const SINK_RELEASE = 12;
  * retargeted clips are baked at a fixed rate). The share of the blend held by other actions (idle, jumps) keeps the
  * bone's current rotation. Stateless: no lag on a change of gait.
  */
+/**
+ * A critically damped spring on a rotation: follows a goal with continuous angular velocity (the exact solution, so any
+ * time step is stable). Snaps to the goal on the first step after reset() or after a long gap.
+ */
+class QuatSpring {
+  readonly q = new THREE.Quaternion();
+  private readonly w = new THREE.Vector3();
+  private live = false;
+
+  reset() { this.live = false; }
+
+  step(goal: THREE.Quaternion, rate: number, dt: number) {
+    if (!this.live || dt > 0.1) { this.q.copy(goal); this.w.set(0, 0, 0); this.live = true; return this.q; }
+    // offset from the goal as a rotation vector: q = exp(j0) · goal
+    const d = _sq.copy(this.q).multiply(_sg.copy(goal).invert());
+    if (d.w < 0) d.set(-d.x, -d.y, -d.z, -d.w);
+    const sn = Math.hypot(d.x, d.y, d.z), th = 2 * Math.atan2(sn, d.w);
+    const j0 = sn > 1e-9 ? _sv.set(d.x, d.y, d.z).multiplyScalar(th / sn) : _sv.set(0, 0, 0);
+    const j1 = _sw.copy(this.w).addScaledVector(j0, rate);
+    const e = Math.exp(-rate * dt);
+    j0.addScaledVector(j1, dt).multiplyScalar(e);
+    this.w.addScaledVector(j1, -rate * dt).multiplyScalar(e);
+    const a = j0.length();
+    if (a > 1e-9) d.setFromAxisAngle(j0.divideScalar(a), a); else d.identity();
+    return this.q.copy(d).multiply(goal);
+  }
+}
+const _sq = new THREE.Quaternion(), _sg = new THREE.Quaternion(), _sv = new THREE.Vector3(), _sw = new THREE.Vector3();
+
 class ArmedSteady {
   /** Per action: each bone's mean local rotation over the clip, or null where the clip has no track for it. */
   private readonly means: { action: THREE.AnimationAction; q: (THREE.Quaternion | null)[] }[] = [];
@@ -830,4 +907,5 @@ const _up = new THREE.Vector3(0, 1, 0);
 const _right = new THREE.Vector3();
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3();
 const _q1 = new THREE.Quaternion();
+const _q2 = new THREE.Quaternion(), _q3 = new THREE.Quaternion(), _q4 = new THREE.Quaternion(), _q5 = new THREE.Quaternion();
 const _e = new THREE.Euler();
