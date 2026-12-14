@@ -1,0 +1,181 @@
+{
+ "source": {
+  "idle": {
+   "clip": "Idle_Loop",
+   "dur": 2.5,
+   "hipHeightCm": 91.7,
+   "clavicleSwingDeg": {
+    "R": 2.7,
+    "L": 2.8
+   },
+   "chestSwingDeg": 4,
+   "shoulderExcursionCm": {
+    "x": 0.6,
+    "y": 1,
+    "z": 2.6
+   },
+   "shoulderExcursionPctHip": 3.1,
+   "file": "ual1.glb"
+  },
+  "walk": {
+   "clip": "Walk_Loop",
+   "dur": 1.333,
+   "hipHeightCm": 91.7,
+   "clavicleSwingDeg": {
+    "R": 8.8,
+    "L": 5
+   },
+   "chestSwingDeg": 11.3,
+   "shoulderExcursionCm": {
+    "x": 1.9,
+    "y": 1.5,
+    "z": 7.1
+   },
+   "shoulderExcursionPctHip": 8.2,
+   "file": "ual1.glb"
+  },
+  "jog": {
+   "clip": "Jog_Fwd_Loop",
+   "dur": 0.933,
+   "hipHeightCm": 91.7,
+   "clavicleSwingDeg": {
+    "R": 5.1,
+    "L": 4.6
+   },
+   "chestSwingDeg": 80.3,
+   "shoulderExcursionCm": {
+    "x": 10,
+    "y": 13.6,
+    "z": 24
+   },
+   "shoulderExcursionPctHip": 32,
+   "file": "ual1.glb"
+  },
+  "walkR": {
+   "clip": "Walk_R_Loop",
+   "dur": 1.333,
+   "hipHeightCm": 91.7,
+   "clavicleSwingDeg": {
+    "R": 5,
+    "L": 8.8
+   },
+   "chestSwingDeg": 5.3,
+   "shoulderExcursionCm": {
+    "x": 3.8,
+    "y": 1.7,
+    "z": 3.5
+   },
+   "shoulderExcursionPctHip": 5.9,
+   "file": "ual2_clips.glb"
+  },
+  "walkL": {
+   "clip": "Walk_L_Loop",
+   "dur": 1.333,
+   "hipHeightCm": 91.7,
+   "clavicleSwingDeg": {
+    "R": 8.8,
+    "L": 5
+   },
+   "chestSwingDeg": 5.4,
+   "shoulderExcursionCm": {
+    "x": 2,
+    "y": 1.4,
+    "z": 5.5
+   },
+   "shoulderExcursionPctHip": 6.6,
+   "file": "ual2_clips.glb"
+  }
+ },
+ "retargeted": {
+  "idle": {
+   "clip": "Idle_Loop",
+   "dur": 2.5,
+   "hipHeightCm": 93.2,
+   "clavicleSwingDeg": {
+    "R": 2.7,
+    "L": 2.8
+   },
+   "chestSwingDeg": 4,
+   "shoulderExcursionCm": {
+    "x": 0.6,
+    "y": 0.9,
+    "z": 2.6
+   },
+   "shoulderExcursionPctHip": 3,
+   "rootRestVsKeyedDeg": 1.09,
+   "rootKeyedRangeDeg": 0
+  },
+  "walk": {
+   "clip": "Walk_Loop",
+   "dur": 1.333,
+   "hipHeightCm": 93.2,
+   "clavicleSwingDeg": {
+    "R": 8.8,
+    "L": 5
+   },
+   "chestSwingDeg": 11.3,
+   "shoulderExcursionCm": {
+    "x": 2.5,
+    "y": 1.5,
+    "z": 6.8
+   },
+   "shoulderExcursionPctHip": 7.9,
+   "rootRestVsKeyedDeg": 1.09,
+   "rootKeyedRangeDeg": 0
+  },
+  "jog": {
+   "clip": "Jog_Fwd_Loop",
+   "dur": 0.933,
+   "hipHeightCm": 93.2,
+   "clavicleSwingDeg": {
+    "R": 5.1,
+    "L": 4.5
+   },
+   "chestSwingDeg": 80.3,
+   "shoulderExcursionCm": {
+    "x": 8.6,
+    "y": 13.1,
+    "z": 23.1
+   },
+   "shoulderExcursionPctHip": 30,
+   "rootRestVsKeyedDeg": 1.09,
+   "rootKeyedRangeDeg": 0
+  },
+  "walkR": {
+   "clip": "Walk_R_Loop",
+   "dur": 1.333,
+   "hipHeightCm": 93.2,
+   "clavicleSwingDeg": {
+    "R": 5,
+    "L": 8.8
+   },
+   "chestSwingDeg": 5.3,
+   "shoulderExcursionCm": {
+    "x": 4.1,
+    "y": 1.7,
+    "z": 3.2
+   },
+   "shoulderExcursionPctHip": 5.9,
+   "rootRestVsKeyedDeg": 1.08,
+   "rootKeyedRangeDeg": 0.0303
+  },
+  "walkL": {
+   "clip": "Walk_L_Loop",
+   "dur": 1.333,
+   "hipHeightCm": 93.2,
+   "clavicleSwingDeg": {
+    "R": 8.8,
+    "L": 5
+   },
+   "chestSwingDeg": 5.4,
+   "shoulderExcursionCm": {
+    "x": 2.5,
+    "y": 1.3,
+    "z": 5.2
+   },
+   "shoulderExcursionPctHip": 6.3,
+   "rootRestVsKeyedDeg": 1.08,
+   "rootKeyedRangeDeg": 0.0303
+  }
+ }
+}

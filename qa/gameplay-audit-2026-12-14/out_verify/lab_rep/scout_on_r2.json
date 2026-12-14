@@ -1,0 +1,77 @@
+{
+ "tag": "scout_on_r2",
+ "surv": "scout",
+ "mode": "on",
+ "rep": 2,
+ "patched": 1,
+ "errs": [],
+ "results": [
+  {
+   "action": "walk",
+   "after": {
+    "slideMean": 0.9,
+    "slideP50": 0,
+    "slideP90": 3.4,
+    "plantedFrames": 187,
+    "toeMinCm": 1.7,
+    "toeMinAt": 0,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "strafe",
+   "after": {
+    "slideMean": 21.7,
+    "slideP50": 0,
+    "slideP90": 35.1,
+    "plantedFrames": 121,
+    "toeMinCm": 1.6,
+    "toeMinAt": 1.75,
+    "bigSlides": [
+     0.22,
+     0.23,
+     0.25,
+     0.27,
+     2.08,
+     2.1,
+     2.12,
+     2.13,
+     2.15,
+     2.17,
+     2.18,
+     2.33,
+     2.35,
+     2.42,
+     2.43,
+     3.53
+    ]
+   },
+   "lockReleases": 4
+  },
+  {
+   "action": "slow diagonal",
+   "after": {
+    "slideMean": 9.7,
+    "slideP50": 0,
+    "slideP90": 11.2,
+    "plantedFrames": 175,
+    "toeMinCm": 1.6,
+    "toeMinAt": 3.85,
+    "bigSlides": [
+     0.03,
+     0.27,
+     0.28,
+     2.17,
+     2.17,
+     2.18,
+     2.18,
+     2.23,
+     2.25,
+     2.35
+    ]
+   },
+   "lockReleases": 16
+  }
+ ]
+}

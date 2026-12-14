@@ -21,3 +21,13 @@ qa/unreal-test-2026-12-14/**/raw/
 qa/unreal-test-2026-12-14/**/*.mp4
 qa/unreal-test-2026-12-14/**/*.webm
 qa/unreal-test-2026-12-14/**/*.png
+
+# Gameplay audit: videos, raw sessions, stills and per-frame logs stay local; report, scripts, analyses and summaries are committed
+qa/gameplay-audit-2026-12-14/**/raw/
+qa/gameplay-audit-2026-12-14/**/*.mp4
+qa/gameplay-audit-2026-12-14/**/*.webm
+qa/gameplay-audit-2026-12-14/**/*.png
+qa/gameplay-audit-2026-12-14/**/frames.json
+qa/gameplay-audit-2026-12-14/out/ads_strafe.json
+qa/gameplay-audit-2026-12-14/out_verify/*_on_*.json
+qa/gameplay-audit-2026-12-14/out_verify/*_off_*.json

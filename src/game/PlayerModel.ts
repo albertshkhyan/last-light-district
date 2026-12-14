@@ -108,6 +108,7 @@ export class PlayerModel {
   private standT = 0;
   private strideDir = 1;
   private rest!: RestPose;
+  private mixerPose!: MixerPose;
   private bones!: Record<'hips' | 'spine' | 'spine1' | 'spine2' | 'neck' | 'head', THREE.Bone>;
   /** Hands on the weapon. */
   rig!: HandRig;
@@ -257,6 +258,8 @@ export class PlayerModel {
     for (const h of ['left', 'right'] as const) keep(this.rig.arms[h].upper.parent!);
     while (this.gestureSnap.length < this.gestureBones.length) this.gestureSnap.push(new THREE.Quaternion());
     for (const [id, g] of this.guns) g.group.scale.setScalar(t.def.weaponScale?.[id] ?? 1);
+    // the raw mixer pose of this body and these actions (the gesture's included), from its bind pose
+    this.mixerPose = new MixerPose(model, [...this.actions.values(), ...(this.gesture ? [this.gesture] : [])]);
     this.enter('ground');
     this.weights.set('idle', 1);
   }
@@ -555,7 +558,11 @@ export class PlayerModel {
     const gk = Math.min(this.gestureK, 0.995);
     this.gesture?.setEffectiveWeight(gk / (1 - gk));
     this.rest.apply();
+    // the mixer writes only the channels whose value changed: start them from its last output, not from rest
+    this.mixerPose.restore();
     this.mixer.update(dt);
+    // its new output, before the hip lift, the leg turn, the aim and the hand IK change the bones
+    this.mixerPose.capture();
     this.root.updateMatrixWorld(true);
     // ground contact: raise (or lower) the hips by the blended, measured lift of the clips playing
     let lift = 0;
@@ -639,6 +646,54 @@ export class PlayerModel {
     this.gripDebug.update(this.rig, `third person · ${this.weapon}`);
 
     if (this.flashT > 0 && (this.flashT -= dt) <= 0) gun.flash.visible = false;
+  }
+}
+
+/**
+ * The mixer's raw output, kept from one frame to the next. three.js's PropertyMixer writes a channel only when its blended
+ * value changed since its last write, but update() resets the bones to the rest pose (and lifts the hips) before the mixer
+ * runs. So a channel whose clip value holds still showed the rest pose instead of the clip (the root bone's constant key
+ * is 1.09° off rest: a whole-body twitch whenever a blend made it change), and the hips position kept last frame's lift,
+ * which then stacked (an idle hip pop of up to 6.7 cm). Restored before the mixer runs, every channel it skips is at its
+ * clip value. A channel no scheduled action drives any more (its actions stopped) is left as the mixer leaves it: rest
+ * rotation, bind position. Audit: qa/gameplay-audit-2026-12-14/REPORT.md.
+ */
+class MixerPose {
+  private readonly channels: { value: THREE.Quaternion | THREE.Vector3; raw: number[]; bind: number[]; quat: boolean; actions: THREE.AnimationAction[] }[] = [];
+
+  /** `model` must be in its bind pose (a fresh instance) and no action applied yet. */
+  constructor(model: THREE.Object3D, actions: THREE.AnimationAction[]) {
+    const byKey = new Map<string, MixerPose['channels'][number]>();
+    for (const a of actions) {
+      for (const track of a.getClip().tracks) {
+        const { nodeName, propertyName } = THREE.PropertyBinding.parseTrackName(track.name);
+        if (propertyName !== 'quaternion' && propertyName !== 'position' && propertyName !== 'scale') continue;
+        const node = THREE.PropertyBinding.findNode(model, nodeName) as THREE.Object3D | null;
+        if (!node) continue;
+        const key = `${node.uuid}.${propertyName}`;
+        let c = byKey.get(key);
+        if (!c) {
+          const value = node[propertyName as 'quaternion' | 'position' | 'scale'];
+          c = { value, raw: value.toArray(), bind: value.toArray(), quat: propertyName === 'quaternion', actions: [] };
+          byKey.set(key, c);
+        }
+        if (!c.actions.includes(a)) c.actions.push(a);
+      }
+    }
+    this.channels.push(...byKey.values());
+  }
+
+  /** Before mixer.update: each channel at the mixer's last output (after RestPose.apply). */
+  restore() {
+    for (const c of this.channels) {
+      if (c.actions.some((a) => a.isScheduled())) c.value.fromArray(c.raw);
+      else if (!c.quat) c.value.fromArray(c.bind);
+    }
+  }
+
+  /** Right after mixer.update, before anything procedural touches the bones. */
+  capture() {
+    for (const c of this.channels) c.value.toArray(c.raw);
   }
 }
 

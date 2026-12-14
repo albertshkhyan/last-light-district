@@ -1,0 +1,1028 @@
+{
+ "A_rifle_walkpace": {
+  "live": {
+   "0s idle (armed, hip)": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 16.73,
+    "hipsPosStaleFrames": 6,
+    "hipsPopCm": 6.18,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_l.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "pinky_04_leaf_l.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 2,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 32
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 240,
+    "staleFrames": 240,
+    "staleChannelsPerFrame": 12.75,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.61,
+    "topStale": [
+     "ball_leaf_l.quaternion:240",
+     "ball_leaf_r.quaternion:240",
+     "index_04_leaf_l.quaternion:240",
+     "middle_04_leaf_l.quaternion:240",
+     "pinky_04_leaf_l.quaternion:240",
+     "ring_04_leaf_l.quaternion:240"
+    ],
+    "spikes": {
+     "gunOrShoulder": 20,
+     "finalArm": 1,
+     "chestClav": 2,
+     "clipHands": 1
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 13.09,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.69,
+    "topStale": [
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_l.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "pinky_04_leaf_l.quaternion:150",
+     "ring_04_leaf_l.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 9,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "9s idle → walk": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 12.63,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.47,
+    "topStale": [
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_l.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "pinky_04_leaf_l.quaternion:150",
+     "ring_04_leaf_l.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 19,
+     "finalArm": 2,
+     "chestClav": 2,
+     "clipHands": 2
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 120,
+    "staleFrames": 120,
+    "staleChannelsPerFrame": 12.72,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.39,
+    "topStale": [
+     "ball_leaf_l.quaternion:120",
+     "ball_leaf_r.quaternion:120",
+     "index_04_leaf_l.quaternion:120",
+     "middle_04_leaf_l.quaternion:120",
+     "pinky_04_leaf_l.quaternion:120",
+     "ring_04_leaf_l.quaternion:120"
+    ],
+    "spikes": {
+     "gunOrShoulder": 12,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 90,
+    "staleFrames": 90,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.37,
+    "topStale": [
+     "root.quaternion:90",
+     "ball_leaf_l.quaternion:90",
+     "ball_leaf_r.quaternion:90",
+     "index_04_leaf_l.quaternion:90",
+     "middle_04_leaf_l.quaternion:90",
+     "pinky_04_leaf_l.quaternion:90"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 240,
+    "staleFrames": 40,
+    "staleChannelsPerFrame": 1.29,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 1.09,
+    "topStale": [
+     "root.quaternion:32",
+     "pinky_02_r.quaternion:18",
+     "ring_01_l.quaternion:17",
+     "thumb_02_r.quaternion:17",
+     "ring_02_l.quaternion:16",
+     "thumb_02_l.quaternion:15"
+    ],
+    "spikes": {
+     "gunOrShoulder": 1,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 120,
+    "staleFrames": 3,
+    "staleChannelsPerFrame": 0.16,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.02,
+    "topStale": [
+     "root.quaternion:3",
+     "thumb_01_l.quaternion:1",
+     "middle_01_l.quaternion:1",
+     "ring_01_l.quaternion:1",
+     "pinky_01_l.quaternion:1",
+     "index_01_r.quaternion:1"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 1,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   }
+  },
+  "fix": {
+   "0s idle (armed, hip)": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 16.72,
+    "hipsPosStaleFrames": 4,
+    "hipsPopCm": 0.01,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_l.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "pinky_04_leaf_l.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 240,
+    "staleFrames": 240,
+    "staleChannelsPerFrame": 12.67,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.57,
+    "topStale": [
+     "ball_leaf_l.quaternion:240",
+     "ball_leaf_r.quaternion:240",
+     "index_04_leaf_l.quaternion:240",
+     "middle_04_leaf_l.quaternion:240",
+     "pinky_04_leaf_l.quaternion:240",
+     "ring_04_leaf_l.quaternion:240"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 2,
+     "chestClav": 2,
+     "clipHands": 1
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 13.09,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.1,
+    "topStale": [
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_l.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "pinky_04_leaf_l.quaternion:150",
+     "ring_04_leaf_l.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "9s idle → walk": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 12.64,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.57,
+    "topStale": [
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_l.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "pinky_04_leaf_l.quaternion:150",
+     "ring_04_leaf_l.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 2,
+     "chestClav": 2,
+     "clipHands": 2
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 120,
+    "staleFrames": 120,
+    "staleChannelsPerFrame": 12.8,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.39,
+    "topStale": [
+     "ball_leaf_l.quaternion:120",
+     "ball_leaf_r.quaternion:120",
+     "index_04_leaf_l.quaternion:120",
+     "middle_04_leaf_l.quaternion:120",
+     "pinky_04_leaf_l.quaternion:120",
+     "ring_04_leaf_l.quaternion:120"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 91,
+    "staleFrames": 91,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.36,
+    "topStale": [
+     "root.quaternion:91",
+     "ball_leaf_l.quaternion:91",
+     "ball_leaf_r.quaternion:91",
+     "index_04_leaf_l.quaternion:91",
+     "middle_04_leaf_l.quaternion:91",
+     "pinky_04_leaf_l.quaternion:91"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 240,
+    "staleFrames": 43,
+    "staleChannelsPerFrame": 1.41,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 1.03,
+    "topStale": [
+     "root.quaternion:35",
+     "index_02_r.quaternion:19",
+     "pinky_02_r.quaternion:19",
+     "pinky_01_l.quaternion:18",
+     "ring_02_r.quaternion:18",
+     "ring_01_r.quaternion:17"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 120,
+    "staleFrames": 3,
+    "staleChannelsPerFrame": 0.17,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.03,
+    "topStale": [
+     "root.quaternion:3",
+     "middle_01_l.quaternion:1",
+     "index_01_r.quaternion:1",
+     "middle_01_r.quaternion:1",
+     "ring_01_r.quaternion:1",
+     "thumb_02_l.quaternion:1"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 2,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   }
+  }
+ },
+ "B_pistol_walkpace": {
+  "live": {
+   "0s idle (armed, hip)": {
+    "frames": 150,
+    "staleFrames": 117,
+    "staleChannelsPerFrame": 12.1,
+    "hipsPosStaleFrames": 3,
+    "hipsPopCm": 4.12,
+    "topStale": [
+     "root.quaternion:114",
+     "ball_leaf_l.quaternion:108",
+     "ball_leaf_r.quaternion:108",
+     "index_04_leaf_l.quaternion:108",
+     "middle_04_leaf_l.quaternion:108",
+     "pinky_04_leaf_l.quaternion:108"
+    ],
+    "spikes": {
+     "gunOrShoulder": 7,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 22
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 240,
+    "staleFrames": 240,
+    "staleChannelsPerFrame": 12.78,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.42,
+    "topStale": [
+     "root.quaternion:240",
+     "ball_leaf_l.quaternion:240",
+     "ball_leaf_r.quaternion:240",
+     "index_04_leaf_r.quaternion:240",
+     "middle_04_leaf_r.quaternion:240",
+     "pinky_04_leaf_r.quaternion:240"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 13.16,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.7,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "ring_04_leaf_l.quaternion:150",
+     "thumb_04_leaf_l.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "9s idle → walk": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 12.75,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.46,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_r.quaternion:150",
+     "middle_04_leaf_r.quaternion:150",
+     "pinky_04_leaf_r.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 120,
+    "staleFrames": 120,
+    "staleChannelsPerFrame": 12.77,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.37,
+    "topStale": [
+     "root.quaternion:120",
+     "ball_leaf_l.quaternion:120",
+     "ball_leaf_r.quaternion:120",
+     "index_04_leaf_r.quaternion:120",
+     "middle_04_leaf_r.quaternion:120",
+     "pinky_04_leaf_r.quaternion:120"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 90,
+    "staleFrames": 90,
+    "staleChannelsPerFrame": 12.81,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.39,
+    "topStale": [
+     "root.quaternion:90",
+     "ball_leaf_l.quaternion:90",
+     "ball_leaf_r.quaternion:90",
+     "index_04_leaf_r.quaternion:90",
+     "middle_04_leaf_r.quaternion:90",
+     "pinky_04_leaf_r.quaternion:90"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 240,
+    "staleFrames": 42,
+    "staleChannelsPerFrame": 1.2,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.84,
+    "topStale": [
+     "root.quaternion:34",
+     "ring_02_r.quaternion:20",
+     "pinky_02_r.quaternion:16",
+     "middle_01_l.quaternion:15",
+     "index_02_r.quaternion:15",
+     "ring_01_l.quaternion:14"
+    ],
+    "spikes": {
+     "gunOrShoulder": 4,
+     "finalArm": 12,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 120,
+    "staleFrames": 4,
+    "staleChannelsPerFrame": 0.45,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.37,
+    "topStale": [
+     "root.quaternion:4",
+     "index_01_l.quaternion:3",
+     "ring_01_l.quaternion:3",
+     "pinky_01_l.quaternion:3",
+     "index_01_r.quaternion:3",
+     "middle_01_r.quaternion:3"
+    ],
+    "spikes": {
+     "gunOrShoulder": 1,
+     "finalArm": 2,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   }
+  },
+  "fix": {
+   "0s idle (armed, hip)": {
+    "frames": 150,
+    "staleFrames": 119,
+    "staleChannelsPerFrame": 12.14,
+    "hipsPosStaleFrames": 6,
+    "hipsPopCm": 0.01,
+    "topStale": [
+     "root.quaternion:116",
+     "ball_leaf_l.quaternion:108",
+     "ball_leaf_r.quaternion:108",
+     "index_04_leaf_l.quaternion:108",
+     "middle_04_leaf_l.quaternion:108",
+     "pinky_04_leaf_l.quaternion:108"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 240,
+    "staleFrames": 240,
+    "staleChannelsPerFrame": 12.8,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.4,
+    "topStale": [
+     "root.quaternion:240",
+     "ball_leaf_l.quaternion:240",
+     "ball_leaf_r.quaternion:240",
+     "index_04_leaf_r.quaternion:240",
+     "middle_04_leaf_r.quaternion:240",
+     "pinky_04_leaf_r.quaternion:240"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 13.11,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.2,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "thumb_04_leaf_l.quaternion:150",
+     "index_04_leaf_r.quaternion:150",
+     "middle_04_leaf_r.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "9s idle → walk": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 12.77,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.39,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_r.quaternion:150",
+     "middle_04_leaf_r.quaternion:150",
+     "pinky_04_leaf_r.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 120,
+    "staleFrames": 120,
+    "staleChannelsPerFrame": 12.77,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.36,
+    "topStale": [
+     "root.quaternion:120",
+     "ball_leaf_l.quaternion:120",
+     "ball_leaf_r.quaternion:120",
+     "index_04_leaf_r.quaternion:120",
+     "middle_04_leaf_r.quaternion:120",
+     "pinky_04_leaf_r.quaternion:120"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 90,
+    "staleFrames": 90,
+    "staleChannelsPerFrame": 12.81,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.4,
+    "topStale": [
+     "root.quaternion:90",
+     "ball_leaf_l.quaternion:90",
+     "ball_leaf_r.quaternion:90",
+     "index_04_leaf_r.quaternion:90",
+     "middle_04_leaf_r.quaternion:90",
+     "pinky_04_leaf_r.quaternion:90"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 240,
+    "staleFrames": 45,
+    "staleChannelsPerFrame": 1.24,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.8,
+    "topStale": [
+     "root.quaternion:41",
+     "middle_01_l.quaternion:18",
+     "index_02_r.quaternion:17",
+     "ring_01_l.quaternion:16",
+     "ring_02_l.quaternion:15",
+     "ring_02_r.quaternion:15"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 12,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 120,
+    "staleFrames": 4,
+    "staleChannelsPerFrame": 0.26,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.63,
+    "topStale": [
+     "root.quaternion:4",
+     "index_01_l.quaternion:2",
+     "index_01_r.quaternion:2",
+     "middle_01_r.quaternion:2",
+     "ring_01_r.quaternion:2",
+     "pinky_01_r.quaternion:2"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 2,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   }
+  }
+ },
+ "C_rifle_keys": {
+  "live": {
+   "0s idle (armed, hip)": {
+    "frames": 150,
+    "staleFrames": 120,
+    "staleChannelsPerFrame": 12.11,
+    "hipsPosStaleFrames": 3,
+    "hipsPopCm": 6.17,
+    "topStale": [
+     "root.quaternion:115",
+     "ball_leaf_l.quaternion:108",
+     "ball_leaf_r.quaternion:108",
+     "index_04_leaf_l.quaternion:108",
+     "middle_04_leaf_l.quaternion:108",
+     "pinky_04_leaf_l.quaternion:108"
+    ],
+    "spikes": {
+     "gunOrShoulder": 6,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 24
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 240,
+    "staleFrames": 240,
+    "staleChannelsPerFrame": 12.96,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.84,
+    "topStale": [
+     "root.quaternion:240",
+     "ball_leaf_l.quaternion:240",
+     "ball_leaf_r.quaternion:240",
+     "index_04_leaf_r.quaternion:240",
+     "middle_04_leaf_r.quaternion:240",
+     "pinky_04_leaf_r.quaternion:240"
+    ],
+    "spikes": {
+     "gunOrShoulder": 1,
+     "finalArm": 3,
+     "chestClav": 0,
+     "clipHands": 1
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.26,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_l.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "pinky_04_leaf_l.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "9s idle → walk": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 12.91,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.94,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_r.quaternion:150",
+     "middle_04_leaf_r.quaternion:150",
+     "pinky_04_leaf_r.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 1,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 120,
+    "staleFrames": 120,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.69,
+    "topStale": [
+     "root.quaternion:120",
+     "ball_leaf_l.quaternion:120",
+     "ball_leaf_r.quaternion:120",
+     "index_04_leaf_l.quaternion:120",
+     "middle_04_leaf_l.quaternion:120",
+     "pinky_04_leaf_l.quaternion:120"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 90,
+    "staleFrames": 90,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.82,
+    "topStale": [
+     "root.quaternion:90",
+     "ball_leaf_l.quaternion:90",
+     "ball_leaf_r.quaternion:90",
+     "index_04_leaf_l.quaternion:90",
+     "middle_04_leaf_l.quaternion:90",
+     "pinky_04_leaf_l.quaternion:90"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 240,
+    "staleFrames": 240,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.88,
+    "topStale": [
+     "root.quaternion:240",
+     "ball_leaf_l.quaternion:240",
+     "ball_leaf_r.quaternion:240",
+     "index_04_leaf_l.quaternion:240",
+     "middle_04_leaf_l.quaternion:240",
+     "pinky_04_leaf_l.quaternion:240"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 120,
+    "staleFrames": 8,
+    "staleChannelsPerFrame": 0.87,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.91,
+    "topStale": [
+     "root.quaternion:8",
+     "ball_leaf_l.quaternion:8",
+     "ball_leaf_r.quaternion:8",
+     "index_04_leaf_l.quaternion:8",
+     "middle_04_leaf_l.quaternion:8",
+     "pinky_04_leaf_l.quaternion:8"
+    ],
+    "spikes": {
+     "gunOrShoulder": 1,
+     "finalArm": 4,
+     "chestClav": 4,
+     "clipHands": 2
+    }
+   }
+  },
+  "fix": {
+   "0s idle (armed, hip)": {
+    "frames": 150,
+    "staleFrames": 119,
+    "staleChannelsPerFrame": 12.11,
+    "hipsPosStaleFrames": 4,
+    "hipsPopCm": 0.01,
+    "topStale": [
+     "root.quaternion:116",
+     "ball_leaf_l.quaternion:108",
+     "ball_leaf_r.quaternion:108",
+     "index_04_leaf_l.quaternion:108",
+     "middle_04_leaf_l.quaternion:108",
+     "pinky_04_leaf_l.quaternion:108"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 240,
+    "staleFrames": 240,
+    "staleChannelsPerFrame": 12.97,
+    "hipsPosStaleFrames": 1,
+    "hipsPopCm": 2.78,
+    "topStale": [
+     "root.quaternion:240",
+     "ball_leaf_l.quaternion:240",
+     "ball_leaf_r.quaternion:240",
+     "index_04_leaf_r.quaternion:240",
+     "middle_04_leaf_r.quaternion:240",
+     "pinky_04_leaf_r.quaternion:240"
+    ],
+    "spikes": {
+     "gunOrShoulder": 1,
+     "finalArm": 1,
+     "chestClav": 0,
+     "clipHands": 1
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 12.98,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.41,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "middle_04_leaf_l.quaternion:150",
+     "ring_04_leaf_l.quaternion:150",
+     "index_04_leaf_r.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "9s idle → walk": {
+    "frames": 150,
+    "staleFrames": 150,
+    "staleChannelsPerFrame": 12.91,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.62,
+    "topStale": [
+     "root.quaternion:150",
+     "ball_leaf_l.quaternion:150",
+     "ball_leaf_r.quaternion:150",
+     "index_04_leaf_r.quaternion:150",
+     "middle_04_leaf_r.quaternion:150",
+     "pinky_04_leaf_r.quaternion:150"
+    ],
+    "spikes": {
+     "gunOrShoulder": 1,
+     "finalArm": 0,
+     "chestClav": 1,
+     "clipHands": 1
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 120,
+    "staleFrames": 120,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.75,
+    "topStale": [
+     "root.quaternion:120",
+     "ball_leaf_l.quaternion:120",
+     "ball_leaf_r.quaternion:120",
+     "index_04_leaf_l.quaternion:120",
+     "middle_04_leaf_l.quaternion:120",
+     "pinky_04_leaf_l.quaternion:120"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 90,
+    "staleFrames": 90,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.71,
+    "topStale": [
+     "root.quaternion:90",
+     "ball_leaf_l.quaternion:90",
+     "ball_leaf_r.quaternion:90",
+     "index_04_leaf_l.quaternion:90",
+     "middle_04_leaf_l.quaternion:90",
+     "pinky_04_leaf_l.quaternion:90"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 240,
+    "staleFrames": 240,
+    "staleChannelsPerFrame": 13,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 2.84,
+    "topStale": [
+     "root.quaternion:240",
+     "ball_leaf_l.quaternion:240",
+     "ball_leaf_r.quaternion:240",
+     "index_04_leaf_l.quaternion:240",
+     "middle_04_leaf_l.quaternion:240",
+     "pinky_04_leaf_l.quaternion:240"
+    ],
+    "spikes": {
+     "gunOrShoulder": 0,
+     "finalArm": 0,
+     "chestClav": 0,
+     "clipHands": 0
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 120,
+    "staleFrames": 7,
+    "staleChannelsPerFrame": 0.76,
+    "hipsPosStaleFrames": 0,
+    "hipsPopCm": 0.87,
+    "topStale": [
+     "root.quaternion:7",
+     "ball_leaf_l.quaternion:7",
+     "ball_leaf_r.quaternion:7",
+     "index_04_leaf_l.quaternion:7",
+     "middle_04_leaf_l.quaternion:7",
+     "pinky_04_leaf_l.quaternion:7"
+    ],
+    "spikes": {
+     "gunOrShoulder": 2,
+     "finalArm": 3,
+     "chestClav": 3,
+     "clipHands": 3
+    }
+   }
+  }
+ }
+}

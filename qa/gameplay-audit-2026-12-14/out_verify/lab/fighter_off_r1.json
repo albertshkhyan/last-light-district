@@ -1,0 +1,358 @@
+{
+ "tag": "fighter_off_r1",
+ "surv": "fighter",
+ "mode": "off",
+ "rep": 1,
+ "patched": 1,
+ "errs": [],
+ "results": [
+  {
+   "action": "idle",
+   "after": {
+    "slideMean": 0.5,
+    "slideP50": 0.4,
+    "slideP90": 0.9,
+    "plantedFrames": 360,
+    "toeMinCm": 2,
+    "toeMinAt": 2.85,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "walk",
+   "after": {
+    "slideMean": 1.1,
+    "slideP50": 0,
+    "slideP90": 3.9,
+    "plantedFrames": 182,
+    "toeMinCm": 1.9,
+    "toeMinAt": 0.28,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "jog",
+   "after": {
+    "slideMean": 0.5,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 84,
+    "toeMinCm": 1.6,
+    "toeMinAt": 2.6,
+    "bigSlides": [
+     0.3
+    ]
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "sprint",
+   "after": {
+    "slideMean": 0.1,
+    "slideP50": 0,
+    "slideP90": 0.3,
+    "plantedFrames": 13,
+    "toeMinCm": 1.6,
+    "toeMinAt": 0.1,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "backward",
+   "after": {
+    "slideMean": 3.1,
+    "slideP50": 0,
+    "slideP90": 0.1,
+    "plantedFrames": 109,
+    "toeMinCm": 1.6,
+    "toeMinAt": 1.03,
+    "bigSlides": [
+     0.73,
+     1.27,
+     1.78,
+     2.28,
+     2.8,
+     3.32
+    ]
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "strafe",
+   "after": {
+    "slideMean": 9.3,
+    "slideP50": 0,
+    "slideP90": 0.1,
+    "plantedFrames": 113,
+    "toeMinCm": 1.6,
+    "toeMinAt": 2.5,
+    "bigSlides": [
+     1.32,
+     1.82,
+     2.1,
+     2.12,
+     2.13,
+     2.15,
+     2.17,
+     2.18,
+     2.52,
+     3.5
+    ]
+   },
+   "lockReleases": 1
+  },
+  {
+   "action": "slow strafe",
+   "after": {
+    "slideMean": 9.1,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 249,
+    "toeMinCm": 1.6,
+    "toeMinAt": 0.38,
+    "bigSlides": [
+     0.23,
+     0.25,
+     0.27,
+     0.28,
+     0.3,
+     0.32,
+     0.33,
+     0.85,
+     0.88,
+     1.85,
+     1.88,
+     2.1,
+     2.12,
+     2.17,
+     2.18
+    ]
+   },
+   "lockReleases": 4
+  },
+  {
+   "action": "slow back",
+   "after": {
+    "slideMean": 1.2,
+    "slideP50": 0,
+    "slideP90": 6.7,
+    "plantedFrames": 144,
+    "toeMinCm": 1.7,
+    "toeMinAt": 0.12,
+    "bigSlides": []
+   },
+   "lockReleases": 9
+  },
+  {
+   "action": "slow diagonal",
+   "after": {
+    "slideMean": 37.6,
+    "slideP50": 0,
+    "slideP90": 114.5,
+    "plantedFrames": 182,
+    "toeMinCm": 1.6,
+    "toeMinAt": 3.07,
+    "bigSlides": [
+     0.13,
+     0.15,
+     0.17,
+     0.17,
+     0.18,
+     0.2,
+     0.22,
+     0.22,
+     0.23,
+     0.27,
+     0.28,
+     0.33,
+     0.35,
+     2.02,
+     2.1,
+     2.1,
+     2.12,
+     2.12,
+     2.15,
+     2.17,
+     2.28,
+     2.3
+    ]
+   },
+   "lockReleases": 30
+  },
+  {
+   "action": "ads backpedal",
+   "after": {
+    "slideMean": 1.2,
+    "slideP50": 0,
+    "slideP90": 4.8,
+    "plantedFrames": 128,
+    "toeMinCm": 1.8,
+    "toeMinAt": 0,
+    "bigSlides": [
+     1.27
+    ]
+   },
+   "lockReleases": 38
+  },
+  {
+   "action": "ads strafe",
+   "after": {
+    "slideMean": 2.1,
+    "slideP50": 0,
+    "slideP90": 0.1,
+    "plantedFrames": 156,
+    "toeMinCm": 1.6,
+    "toeMinAt": 2,
+    "bigSlides": [
+     0.58,
+     1.13,
+     1.7,
+     2.68,
+     3.75
+    ]
+   },
+   "lockReleases": 38
+  },
+  {
+   "action": "turning",
+   "after": {
+    "slideMean": 5.4,
+    "slideP50": 0,
+    "slideP90": 0.5,
+    "plantedFrames": 466,
+    "toeMinCm": 1.6,
+    "toeMinAt": 0.13,
+    "bigSlides": [
+     1.3,
+     1.57,
+     1.58,
+     2.88,
+     3.12,
+     3.13,
+     3.17,
+     3.18,
+     3.2,
+     3.23
+    ]
+   },
+   "lockReleases": 40
+  },
+  {
+   "action": "jump",
+   "after": {
+    "slideMean": 1,
+    "slideP50": 0,
+    "slideP90": 0.1,
+    "plantedFrames": 64,
+    "toeMinCm": 1.6,
+    "toeMinAt": 2.7,
+    "bigSlides": []
+   },
+   "lockReleases": 40
+  },
+  {
+   "action": "landing",
+   "after": {
+    "slideMean": 1.4,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 267,
+    "toeMinCm": 1.6,
+    "toeMinAt": 0.9,
+    "bigSlides": [
+     0.22,
+     0.35,
+     0.38
+    ]
+   },
+   "lockReleases": 43
+  },
+  {
+   "action": "aim",
+   "after": {
+    "slideMean": 0,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 384,
+    "toeMinCm": 2,
+    "toeMinAt": 2.13,
+    "bigSlides": []
+   },
+   "lockReleases": 43
+  },
+  {
+   "action": "shoot",
+   "after": {
+    "slideMean": 0,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 360,
+    "toeMinCm": 2,
+    "toeMinAt": 1.42,
+    "bigSlides": []
+   },
+   "lockReleases": 43
+  },
+  {
+   "action": "reload",
+   "after": {
+    "slideMean": 0,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 384,
+    "toeMinCm": 2,
+    "toeMinAt": 0.9,
+    "bigSlides": []
+   },
+   "lockReleases": 43
+  },
+  {
+   "action": "weapon switch",
+   "after": {
+    "slideMean": 0,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 432,
+    "toeMinCm": 2,
+    "toeMinAt": 2.68,
+    "bigSlides": []
+   },
+   "lockReleases": 43
+  },
+  {
+   "action": "bandage",
+   "after": {
+    "slideMean": 3.2,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 505,
+    "toeMinCm": 1.6,
+    "toeMinAt": 1.8,
+    "bigSlides": [
+     1.83,
+     1.83,
+     1.85,
+     4.03,
+     4.05
+    ]
+   },
+   "lockReleases": 47
+  },
+  {
+   "action": "death",
+   "after": {
+    "slideMean": 0,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 58,
+    "toeMinCm": 0.2,
+    "toeMinAt": 2.72,
+    "bigSlides": []
+   },
+   "lockReleases": 47
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+defender_on_transform frames 1081 patched {"restoreCalls":1,"off":false} end playing dead errors 0 
+defender_on_death frames 1081 patched {"restoreCalls":1,"off":false} end playing dead errors 0 
+defender_off_transform frames 1081 patched {"restoreCalls":1,"off":true} end playing dead errors 0 
+defender_off_death frames 1081 patched {"restoreCalls":1,"off":true} end playing dead errors 0 
+engineer_on_transform frames 1080 patched {"restoreCalls":1,"off":false} end playing dead errors 0 
+engineer_on_death frames 1081 patched {"restoreCalls":1,"off":false} end playing dead errors 0 
+engineer_off_transform frames 1081 patched {"restoreCalls":1,"off":true} end playing dead errors 0 
+engineer_off_death frames 1081 patched {"restoreCalls":1,"off":true} end playing dead errors 0 
+fighter_on_transform frames 1081 patched {"restoreCalls":1,"off":false} end playing dead errors 0 
+fighter_on_death frames 1081 patched {"restoreCalls":1,"off":false} end playing dead errors 0 
+fighter_off_transform frames 1081 patched {"restoreCalls":1,"off":true} end playing dead errors 0 
+fighter_off_death frames 1081 patched {"restoreCalls":1,"off":true} end playing dead errors 0 
+scout_on_transform frames 1081 patched {"restoreCalls":1,"off":false} end playing dead errors 0 
+scout_on_death frames 1081 patched {"restoreCalls":1,"off":false} end playing dead errors 0 
+scout_off_transform frames 1081 patched {"restoreCalls":1,"off":true} end playing dead errors 0 
+scout_off_death frames 1081 patched {"restoreCalls":1,"off":true} end playing dead errors 0 

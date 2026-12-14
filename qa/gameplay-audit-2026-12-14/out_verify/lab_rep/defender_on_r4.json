@@ -1,0 +1,72 @@
+{
+ "tag": "defender_on_r4",
+ "surv": "defender",
+ "mode": "on",
+ "rep": 4,
+ "patched": 1,
+ "errs": [],
+ "results": [
+  {
+   "action": "walk",
+   "after": {
+    "slideMean": 2.1,
+    "slideP50": 0,
+    "slideP90": 8.7,
+    "plantedFrames": 210,
+    "toeMinCm": 1.6,
+    "toeMinAt": -0.01,
+    "bigSlides": [
+     1.62,
+     1.64
+    ]
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "strafe",
+   "after": {
+    "slideMean": 21.5,
+    "slideP50": 0,
+    "slideP90": 49.5,
+    "plantedFrames": 126,
+    "toeMinCm": 1.6,
+    "toeMinAt": 1.27,
+    "bigSlides": [
+     0.22,
+     0.23,
+     0.25,
+     1.78,
+     2.1,
+     2.12,
+     2.13,
+     2.15,
+     2.17,
+     2.18,
+     2.33,
+     2.35,
+     2.38,
+     2.4
+    ]
+   },
+   "lockReleases": 5
+  },
+  {
+   "action": "slow diagonal",
+   "after": {
+    "slideMean": 3.5,
+    "slideP50": 0,
+    "slideP90": 9.5,
+    "plantedFrames": 179,
+    "toeMinCm": 1.6,
+    "toeMinAt": 3.18,
+    "bigSlides": [
+     0.05,
+     0.3,
+     2.23,
+     2.32
+    ]
+   },
+   "lockReleases": 15
+  }
+ ]
+}
