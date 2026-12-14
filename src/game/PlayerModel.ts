@@ -85,6 +85,10 @@ export class PlayerModel {
   private strideP = 0;
   /** The floor under the feet: where they are when grounded, where they left it while in the air. */
   private floorY = 0;
+  /** The ground-contact raise of the hips (m) last frame: it rises at once and eases back (see update, SINK_RELEASE). */
+  private sinkHeld = 0;
+  /** How much of sinkHeld the feet do not need this frame (m): the leg IK reaches them back down by it. */
+  private sinkSpare = 0;
   /** Turning in place: the step cycle (left swings in [0, 0.4), right in [0.5, 0.9)) and each foot's lift (m). */
   private turnP = 0;
   private stepping = false;
@@ -321,6 +325,7 @@ export class PlayerModel {
     this.anchorOn = false;
     this.feet?.reset();
     this.floorY = this.root.position.y;
+    this.sinkHeld = this.sinkSpare = 0;
     this.turning = false;
     this.actions.get('death')?.stop();
     this.actions.get('transform')?.stop();
@@ -592,8 +597,15 @@ export class PlayerModel {
     if (legIK && this.mode !== 'dead' && (s.onGround || Math.abs(this.root.position.y - this.floorY - 0.2) < 0.25)) {
       let sink = 0;
       for (const c of this.contacts) sink = Math.max(sink, c.rest - (c.bone.getWorldPosition(_v1).y + lift - this.floorY));
-      lift += sink;
-    }
+      // At once when a foot would go through the floor, but eased back down: the raise follows the deepest foot, and
+      // when that foot left for its swing it fell from ~5 cm to 0 in three frames, dropping the whole upper body once
+      // per step (on keys the walk/jog blend dips a foot 5 cm; the IK'd arms carried the jolt). While it eases
+      // back the hips stand higher than the feet need, and the leg IK reaches the feet down by the difference
+      // (sinkSpare), so they stay where the raise alone would put them: never through the floor, and not floating.
+      this.sinkHeld = sink >= this.sinkHeld ? sink : THREE.MathUtils.damp(this.sinkHeld, sink, SINK_RELEASE, dt);
+      this.sinkSpare = this.sinkHeld - sink;
+      lift += this.sinkHeld;
+    } else this.sinkHeld = this.sinkSpare = 0;
     if (Math.abs(lift) > 1e-4) {
       const h = this.bones.hips;
       h.getWorldPosition(_v1).y += lift;
@@ -619,7 +631,7 @@ export class PlayerModel {
     rotateWorld(B.spine2, _q1.setFromAxisAngle(_up, this.legYaw * s2));
     if (legIK) {
       _v3.set(-Math.sin(this.feetYaw), 0, -Math.cos(this.feetYaw));
-      this.feet.update(dt, s.onGround && (this.mode === 'ground' || this.mode === 'land'), this.root.position.y, _v3, 1, undefined, this.stepping || this.turnLift[0] + this.turnLift[1] > 1e-3 ? this.turnLift : undefined);
+      this.feet.update(dt, s.onGround && (this.mode === 'ground' || this.mode === 'land'), this.root.position.y, _v3, 1, undefined, this.stepping || this.turnLift[0] + this.turnLift[1] > 1e-3 ? this.turnLift : undefined, this.sinkSpare);
     }
     if (this.raw) { this.guns.get(this.weapon)!.group.visible = false; return; }
     // bend the spine and head with the aim pitch
@@ -693,6 +705,11 @@ const ARMED_STEADY = 0.75;
 const GUN_ANCHOR_RATE = 8;
 /** The same stages' rate while standing or changing velocity (see update): the gun follows a change of posture. */
 const GUN_ANCHOR_FOLLOW = 30;
+/**
+ * Rate (1/s) at which the ground-contact raise of the hips eases back down once the foot that needed it lifts: most of
+ * the way in about 0.2 s, against three frames before (qa/m4-rifle-arm-jitter).
+ */
+const SINK_RELEASE = 12;
 
 /**
  * Pulls a few bones toward the mean pose of the locomotion clips that are playing, by their blend weights: the clip's

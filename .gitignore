@@ -45,3 +45,8 @@ qa/m3-survivor-refit/**/*.mp4
 qa/m3-survivor-refit/**/*.webm
 qa/m3-survivor-refit/**/*.png
 qa/m3-survivor-refit/**/frames.json
+qa/m4-rifle-arm-jitter/**/raw/
+qa/m4-rifle-arm-jitter/**/*.mp4
+qa/m4-rifle-arm-jitter/**/*.png
+qa/m4-rifle-arm-jitter/**/frames.json
+qa/m4-rifle-arm-jitter/logs/
