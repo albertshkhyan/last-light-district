@@ -1,10 +1,15 @@
 import * as THREE from 'three';
-import { setWorldQuat, solveTwoBone } from '../Rig';
+import { rotateWorld, setWorldQuat, solveTwoBone } from '../Rig';
 import type { HandRigDef } from './characters';
 import { FINGERS, HANDS, type Finger, type Hand, type HandPose, type ResolvedGrip, type Socket } from './types';
 
 /** Anatomical elbow range: never locked straight, never folded past what a forearm allows. */
 export const ELBOW_FLEX: [number, number] = [6, 145];
+/**
+ * Elbow bend (degrees) below which the clavicle starts to help (HandRigDef.clavicleReach). Near straight the bend plane
+ * is poorly defined and the forearm roll flips from frame to frame (gameplay audit issue 5), so the arm keeps this much.
+ */
+export const ELBOW_COMFORT = 20;
 /** Share of the hand's twist about the forearm that the forearm takes (radius/ulna roll), so wrists never candy-wrap. */
 const FOREARM_TWIST = 0.5;
 
@@ -21,6 +26,8 @@ export interface Joint {
 interface Arm {
   hand: Hand;
   upper: THREE.Bone; lower: THREE.Bone; wrist: THREE.Bone;
+  /** The bone above the upper arm, turned toward a far socket (null: clavicle reach off). */
+  clavicle: THREE.Bone | null;
   /** Palm frame in the hand bone's space: rotation and origin (hand-local units). */
   palmQ: THREE.Quaternion; palmQInv: THREE.Quaternion; palmO: THREE.Vector3;
   /** Forearm roll axis in the forearm's space, and the hand's rest rotation relative to the forearm. */
@@ -39,6 +46,8 @@ export interface HandDiag {
   error: number;
   /** How far the target lay outside the elbow's range, metres (0 = reachable). */
   overreach: number;
+  /** How far the clavicle turned toward the socket, degrees. */
+  clavicle: number;
   elbowFlex: number;
   /** Angle between the forearm and the back of the hand, degrees. */
   wristBend: number;
@@ -64,6 +73,8 @@ export class HandRig {
   readonly diag: Record<Hand, HandDiag>;
   /** Set false to skip a hand (the editor's preview of one hand). */
   enabled: Record<Hand, boolean> = { right: true, left: true };
+  /** HandRigDef.clavicleReach, radians. */
+  private readonly clavicleMax: number;
 
   constructor(root: THREE.Object3D, def: HandRigDef) {
     root.updateMatrixWorld(true);
@@ -132,15 +143,16 @@ export class HandRig {
         });
       }
       return {
-        hand, upper, lower, wrist, palmQ, palmQInv: palmQ.clone().invert(), palmO,
+        hand, upper, lower, wrist, clavicle: def.clavicleReach && (upper.parent as THREE.Bone)?.isBone ? upper.parent as THREE.Bone : null, palmQ, palmQInv: palmQ.clone().invert(), palmO,
         twistAxis: wrist.position.clone().normalize(), wristRestInv: wrist.quaternion.clone().invert(), fingers,
       };
     };
     this.arms = { right: build('right'), left: build('left') };
+    this.clavicleMax = THREE.MathUtils.degToRad(def.clavicleReach ?? 0);
     const d = (): HandDiag => ({
       socket: new THREE.Vector3(), socketQ: new THREE.Quaternion(), palm: new THREE.Vector3(), palmQ: new THREE.Quaternion(),
       wristTarget: new THREE.Vector3(), wrist: new THREE.Vector3(), shoulder: new THREE.Vector3(), elbow: new THREE.Vector3(),
-      pole: new THREE.Vector3(), error: 0, overreach: 0, elbowFlex: 0, wristBend: 0,
+      pole: new THREE.Vector3(), error: 0, overreach: 0, clavicle: 0, elbowFlex: 0, wristBend: 0,
     });
     this.diag = { right: d(), left: d() };
   }
@@ -182,6 +194,7 @@ export class HandRig {
     _off.copy(arm.palmO).multiplyScalar(s).applyQuaternion(qh);
     _off.add(_v.set(nudge[0], nudge[1], nudge[2]).applyQuaternion(D.socketQ));
     D.wristTarget.copy(D.socket).sub(_off);
+    D.clavicle = arm.clavicle ? this.clavicleToward(arm, D.wristTarget) : 0;
 
     // elbow pole, in the body's frame from the shoulder
     arm.upper.getWorldPosition(D.shoulder);
@@ -221,6 +234,35 @@ export class HandRig {
     D.elbowFlex = THREE.MathUtils.radToDeg(Math.acos(THREE.MathUtils.clamp(_a.dot(_b), -1, 1)));
     _c.set(1, 0, 0).applyQuaternion(D.palmQ);
     D.wristBend = THREE.MathUtils.radToDeg(Math.acos(THREE.MathUtils.clamp(_b.dot(_c), -1, 1)));
+  }
+
+  /**
+   * Turns the clavicle (about its own joint, in the plane of the shoulder and the target) just far enough that the
+   * shoulder comes within ELBOW_COMFORT's reach of the wrist target, up to clavicleReach. Stateless: 0 whenever the
+   * arm reaches with a bend, and growing continuously with the distance past that. Returns the turn in degrees.
+   */
+  private clavicleToward(arm: Arm, target: THREE.Vector3) {
+    const c = arm.clavicle!;
+    c.getWorldPosition(_c);
+    arm.upper.getWorldPosition(_a);
+    arm.lower.getWorldPosition(_b);
+    const l1 = _a.distanceTo(_b), l2 = _b.distanceTo(arm.wrist.getWorldPosition(_v));
+    const bend = Math.PI - THREE.MathUtils.degToRad(ELBOW_COMFORT);
+    const reach = Math.sqrt(l1 * l1 + l2 * l2 - 2 * l1 * l2 * Math.cos(bend));
+    if (_a.distanceTo(target) <= reach) return 0;
+    // |R(t) r - p|^2 = r^2 + p^2 - 2 r p cos(phi - t), with r = shoulder and p = target from the clavicle's joint
+    const r = _a.sub(_c), p = _b.subVectors(target, _c);
+    const rl = r.length(), pl = p.length();
+    const axis = _s.crossVectors(r, p);
+    if (axis.lengthSq() < 1e-12 || rl < 1e-6) return 0;
+    axis.normalize();
+    const phi = r.angleTo(p);
+    const cos = (rl * rl + pl * pl - reach * reach) / (2 * rl * pl);
+    const t = Math.min(this.clavicleMax, cos >= 1 ? phi : phi - Math.acos(Math.max(-1, cos)));
+    if (t <= 0) return 0;
+    rotateWorld(c, _q2.setFromAxisAngle(axis, t));
+    c.updateMatrixWorld(true);
+    return THREE.MathUtils.radToDeg(t);
   }
 
   private poseFingers(arm: Arm, pose: HandPose, blendTo: HandPose | null, k: number) {

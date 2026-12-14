@@ -17,6 +17,8 @@ const PATCHES = {
   // step 3: no chest steadying, and the gun anchor following the shoulder exactly
   armed: [/\/src\/game\/PlayerModel\.ts/, [['const ARMED_STEADY = .75;', 'const ARMED_STEADY = 0;'],
     ['const GUN_ANCHOR_RATE = 8;', 'const GUN_ANCHOR_RATE = 1e6;'], ['const GUN_ANCHOR_FOLLOW = 30;', 'const GUN_ANCHOR_FOLLOW = 1e6;']]],
+  // step 4: no clavicle reach for the support hand
+  clavicle: [/\/src\/game\/survivors\.ts/, [['clavicleReach: 20', 'clavicleReach: 0']]],
 };
 const [name, outFile, surv = 'defender', weapon = 'rifle'] = process.argv.slice(2);
 const patch = PATCHES[name];

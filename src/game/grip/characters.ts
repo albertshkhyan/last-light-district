@@ -16,6 +16,12 @@ export interface HandRigDef {
    * rest bend and take it out, so a finger pose of 0 degrees means a straight finger on every character.
    */
   straightFingers?: boolean;
+  /**
+   * Largest turn (degrees) of the bone above each upper arm, the clavicle, toward a palm socket the arm would reach
+   * only with an almost straight elbow: the shoulder comes forward as a shooter's does, so the elbow keeps a bend.
+   * Third-person bodies only; first-person arms are placed from their palms and never need it. 0 or unset: off.
+   */
+  clavicleReach?: number;
 }
 
 export interface CharacterDef {
