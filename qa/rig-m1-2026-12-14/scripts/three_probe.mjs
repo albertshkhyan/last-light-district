@@ -20,7 +20,9 @@ const MAP2 = {}; ual2.scene.traverse((o) => { if (o.isBone) MAP2[o.name] = o.nam
 const clipIn = (g, n) => g.animations.find((a) => a.name.replace(/\.\d+$/, '') === n);
 const r3 = (x) => Math.round(x * 1000) / 1000;
 const out = {};
-for (const [tag, file] of [['v1', 'plaid_jacket'], ['v2', 'plaid_jacket_v2']]) {
+// BODY env: the v1 file name (default plaid_jacket, the Defender); v2 is <BODY>_v2 (M3 rolls the refit out to the others)
+const BODY = process.env.BODY ?? 'plaid_jacket';
+for (const [tag, file] of [['v1', BODY], ['v2', `${BODY}_v2`]]) {
   const g = await loadGLB(`${REPO}/public/assets/models/survivors/${file}.glb`);
   const scene = g.scene; scene.updateMatrixWorld(true);
   let sm; scene.traverse((o) => { if (o.isSkinnedMesh) sm = o; });

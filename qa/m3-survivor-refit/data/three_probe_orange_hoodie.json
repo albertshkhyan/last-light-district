@@ -1,0 +1,191 @@
+{
+ "v1": {
+  "skin": {
+   "verts": 41339,
+   "bones": 65,
+   "nonNormalised": 0,
+   "unweighted": 0,
+   "invalidIndex": 0
+  },
+  "deform": {
+   "Idle_Loop": {
+    "p999": 2.505,
+    "max": 5.409,
+    "over3_per_frame": 35
+   },
+   "Walk_Loop": {
+    "p999": 2.732,
+    "max": 6.691,
+    "over3_per_frame": 62
+   },
+   "Jog_Fwd_Loop": {
+    "p999": 3.661,
+    "max": 12.19,
+    "over3_per_frame": 161
+   },
+   "Sprint_Loop": {
+    "p999": 3.608,
+    "max": 12.146,
+    "over3_per_frame": 152
+   },
+   "Pistol_Idle_Loop": {
+    "p999": 5.769,
+    "max": 21.17,
+    "over3_per_frame": 442
+   },
+   "Pistol_Aim_Neutral": {
+    "p999": 5.778,
+    "max": 21.156,
+    "over3_per_frame": 441
+   },
+   "Pistol_Aim_Up": {
+    "p999": 6.308,
+    "max": 22.815,
+    "over3_per_frame": 525
+   },
+   "Death01": {
+    "p999": 4.095,
+    "max": 17.864,
+    "over3_per_frame": 215
+   },
+   "Idle_FoldArms_Loop": {
+    "p999": 4.576,
+    "max": 15.913,
+    "over3_per_frame": 287
+   },
+   "Walk_L_Loop": {
+    "p999": 2.882,
+    "max": 6.657,
+    "over3_per_frame": 77
+   },
+   "Bandage_Loop": {
+    "p999": 4.986,
+    "max": 15.712,
+    "over3_per_frame": 390
+   },
+   "MonsterTransformation": {
+    "p999": 3.755,
+    "max": 17.142,
+    "over3_per_frame": 174
+   }
+  },
+  "gait": {
+   "Walk_Loop": {
+    "speed": 1.015,
+    "slip": 0.388,
+    "lift": 0.003,
+    "footMin": 0.102,
+    "drift": 0
+   },
+   "Jog_Fwd_Loop": {
+    "speed": 6.119,
+    "slip": 0.042,
+    "lift": 0.001,
+    "footMin": 0.131,
+    "drift": 0
+   },
+   "Sprint_Loop": {
+    "speed": 7.519,
+    "slip": 0.712,
+    "lift": 0.003,
+    "footMin": 0.138,
+    "drift": 0
+   }
+  }
+ },
+ "v2": {
+  "skin": {
+   "verts": 41528,
+   "bones": 65,
+   "nonNormalised": 0,
+   "unweighted": 0,
+   "invalidIndex": 0
+  },
+  "deform": {
+   "Idle_Loop": {
+    "p999": 2.133,
+    "max": 5.506,
+    "over3_per_frame": 24
+   },
+   "Walk_Loop": {
+    "p999": 2.259,
+    "max": 5.506,
+    "over3_per_frame": 28
+   },
+   "Jog_Fwd_Loop": {
+    "p999": 3.096,
+    "max": 10.109,
+    "over3_per_frame": 101
+   },
+   "Sprint_Loop": {
+    "p999": 2.957,
+    "max": 10.324,
+    "over3_per_frame": 87
+   },
+   "Pistol_Idle_Loop": {
+    "p999": 3.389,
+    "max": 11.838,
+    "over3_per_frame": 119
+   },
+   "Pistol_Aim_Neutral": {
+    "p999": 3.389,
+    "max": 11.838,
+    "over3_per_frame": 119
+   },
+   "Pistol_Aim_Up": {
+    "p999": 3.366,
+    "max": 11.838,
+    "over3_per_frame": 126
+   },
+   "Death01": {
+    "p999": 3.451,
+    "max": 11.535,
+    "over3_per_frame": 139
+   },
+   "Idle_FoldArms_Loop": {
+    "p999": 2.47,
+    "max": 6.343,
+    "over3_per_frame": 41
+   },
+   "Walk_L_Loop": {
+    "p999": 2.322,
+    "max": 7.066,
+    "over3_per_frame": 30
+   },
+   "Bandage_Loop": {
+    "p999": 2.957,
+    "max": 7.278,
+    "over3_per_frame": 85
+   },
+   "MonsterTransformation": {
+    "p999": 3.399,
+    "max": 13.631,
+    "over3_per_frame": 135
+   }
+  },
+  "gait": {
+   "Walk_Loop": {
+    "speed": 1.028,
+    "slip": 0.382,
+    "lift": -0.005,
+    "footMin": 0.116,
+    "drift": 0
+   },
+   "Jog_Fwd_Loop": {
+    "speed": 6.178,
+    "slip": 0.048,
+    "lift": 0.008,
+    "footMin": 0.136,
+    "drift": 0
+   },
+   "Sprint_Loop": {
+    "speed": 5.351,
+    "slip": 0.811,
+    "lift": 0.032,
+    "footMin": 0.117,
+    "drift": 0
+   }
+  }
+ },
+ "sameBoneNamesOrderAndHierarchy": true
+}
