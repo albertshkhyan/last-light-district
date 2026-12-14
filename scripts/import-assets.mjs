@@ -35,7 +35,7 @@ const files = [
   ]),
   // survivor rig overhaul (qa/rig-m1): joints refitted onto the body and re-skinned by scripts/blender/refit_survivor.py.
   // Versioned next to the v1 files, which stay as the baseline; survivors.ts picks which one each survivor loads.
-  ...['plaid_jacket_v2'].flatMap((n) => [
+  ...['plaid_jacket_v2', 'orange_hoodie_v2', 'field_jacket_v2', 'grey_hoodie_v2'].flatMap((n) => [
     [`characters/survivors/rigged_v2/${n}.glb`, `models/survivors/${n}.glb`],
     [`characters/survivors/rigged_v2/${n}_lite.glb`, `models/survivors/${n}_lite.glb`],
   ]),

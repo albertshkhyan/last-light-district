@@ -21,8 +21,14 @@ const PATCHES = {
   clavicle: [/\/src\/game\/survivors\.ts/, [['clavicleReach: 20', 'clavicleReach: 0']]],
 };
 const [name, outFile, surv = 'defender', weapon = 'rifle'] = process.argv.slice(2);
+// M3: the shared pistol hold as it was before the refitted arms (reach 1)
+PATCHES.pistol_reach = [/\/src\/game\/grip\/grips\.json/, [['"hold":{"dir":[-0.3,-0.12,-1],"reach":0.92}', '"hold":{"dir":[-0.3,-0.12,-1],"reach":1}']]];
+// M3: <file>_v1 (e.g. grey_hoodie_v1) plays that survivor's original body instead of its refitted _v2
+for (const f of ['orange_hoodie', 'field_jacket', 'grey_hoodie']) PATCHES[`${f}_v1`] = [[/\/src\/game\/survivors\.ts/, [[`${f}_v2.glb`, `${f}.glb`], [`${f}_v2_lite.glb`, `${f}_lite.glb`]]]];
 const patch = PATCHES[name];
 if (!patch) throw new Error(`patch? ${Object.keys(PATCHES).join(', ')}`);
+/** [[served file pattern, [[exact text, replacement], ...]], ...]: one entry per served file. */
+const patches = patch[0] instanceof RegExp ? [patch] : patch;
 const S = 0.3508771929824561;
 const SEQS = {
   strafe: [[0, 'idle'], [0.8, 'walk', { stickY: S }], [3, 'walk → strafe right', { stickX: S }], [5.5, 'strafe → idle'], [6.5, 'end']],
@@ -40,9 +46,9 @@ for (const mode of ['before', 'after']) {
   const ctx = await browser.newContext({ viewport: size, recordVideo: { dir: path.join(tmp, mode), size } });
   const page = await ctx.newPage();
   const errs = []; page.on('pageerror', (e) => errs.push(e.message));
-  await page.route(patch[0], async (route) => {
+  for (const [re, pairs] of patches) await page.route(re, async (route) => {
     const r = await route.fetch(); let body = await r.text();
-    if (mode === 'before') for (const [a, b] of patch[1]) { if (!body.includes(a)) errs.push(`patch text not found: ${a}`); body = body.replace(a, b); }
+    if (mode === 'before') for (const [a, b] of pairs) { if (!body.includes(a)) errs.push(`patch text not found: ${a}`); body = body.replace(a, b); }
     await route.fulfill({ response: r, body });
   });
   const t0 = Date.now();

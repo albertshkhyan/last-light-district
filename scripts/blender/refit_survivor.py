@@ -203,9 +203,16 @@ for s in 'lr':
 # section is no guide here: at hip height it runs through the jacket hem and the belt pouches.)
 hl, hr = NEW['thigh_l'][0], NEW['thigh_r'][0]
 NEW['pelvis'][0] = np.array([0.0, (hl[1] + hr[1]) / 2 + 0.051, OLD['pelvis'][0][2]])
-# clavicles: same sternal end, pointing at the new shoulder with the old gap
+# clavicles. Default (M1, the Defender): same sternal end, pointing at the new shoulder with the old gap.
+# CLAVICLE=follow (M3): the whole clavicle moves with the shoulder, keeping its old length and direction. The game's
+# retarget gives each bone the clip's direction at the body's own length, so the shoulder lands one clavicle length
+# from the chest whatever the bind pose: a shoulder moved 8.5 cm back on a fixed sternal end lengthened the Engineer's
+# clavicle 18.9 -> 25.3 cm and spread its animated shoulders 5 cm a side (qa/m3-survivor-refit).
+CLAV_FOLLOW = os.environ.get('CLAVICLE') == 'follow'
 for s in 'lr':
-    NEW[f'clavicle_{s}'][1] = OLD[f'clavicle_{s}'][1] + (NEW[f'upperarm_{s}'][0] - OLD[f'upperarm_{s}'][0])
+    moved = NEW[f'upperarm_{s}'][0] - OLD[f'upperarm_{s}'][0]
+    NEW[f'clavicle_{s}'][1] = OLD[f'clavicle_{s}'][1] + moved
+    if CLAV_FOLLOW: NEW[f'clavicle_{s}'][0] = OLD[f'clavicle_{s}'][0] + moved
 
 # tails: a bone whose tail sat on a child's head keeps sitting on it; others keep their offset from the head
 for n, (h, t, _, _) in OLD.items():

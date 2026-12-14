@@ -161,7 +161,9 @@ export const SURVIVORS: SurvivorDef[] = [
     id: 'engineer', name: 'The Engineer', className: 'Engineer', grip: 'engineer',
     tagline: 'Keeps the last lights burning',
     bio: 'Knows every breaker, cable run and fuel line in the district. Wastes nothing: a box of rounds goes further in these hands.',
+    // V2: joints fitted to the mesh and re-skinned, as the Defender's (qa/m3-survivor-refit; v1 kept as orange_hoodie.glb)
     ...meshy('orange_hoodie'),
+    model: 'models/survivors/orange_hoodie_v2.glb', modelLite: 'models/survivors/orange_hoodie_v2_lite.glb',
     mods: { ammoPickup: 1.5, medkitHeal: 1.3 },
     passives: [
       { name: 'Scavenger', text: 'Ammo boxes give +50% ammo, medkits heal +30%.' },
@@ -188,7 +190,9 @@ export const SURVIVORS: SurvivorDef[] = [
     id: 'fighter', name: 'The Fighter', className: 'Fighter', grip: 'fighter',
     tagline: 'Never caught with an empty mag',
     bio: 'Fast hands and steady aim. Reloads before the last shell hits the ground and makes every round count.',
+    // V2: joints fitted to the mesh and re-skinned, as the Defender's (qa/m3-survivor-refit; v1 kept as field_jacket.glb)
     ...meshy('field_jacket'),
+    model: 'models/survivors/field_jacket_v2.glb', modelLite: 'models/survivors/field_jacket_v2_lite.glb',
     mods: { reloadTime: 0.75, damage: 1.1, recoil: 0.85 },
     passives: [
       { name: 'Quick Hands', text: 'Reloads 25% faster.' },
@@ -200,7 +204,9 @@ export const SURVIVORS: SurvivorDef[] = [
     id: 'scout', name: 'The Scout', className: 'Scout', grip: 'scout',
     tagline: 'First in, last caught',
     bio: 'Travels light and runs the streets nobody else will. Outpaces the runners, but cannot soak up as much punishment.',
+    // V2: joints fitted to the mesh and re-skinned, as the Defender's (qa/m3-survivor-refit; v1 kept as grey_hoodie.glb)
     ...meshy('grey_hoodie'),
+    model: 'models/survivors/grey_hoodie_v2.glb', modelLite: 'models/survivors/grey_hoodie_v2_lite.glb',
     mods: { moveSpeed: 1.12, staminaMax: 1.4, staminaRegen: 1.3, maxHealth: 0.9 },
     passives: [
       { name: 'Fleet-footed', text: '+12% movement speed.' },

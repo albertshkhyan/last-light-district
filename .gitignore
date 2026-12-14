@@ -38,3 +38,10 @@ qa/m2-armed-motion/**/*.mp4
 qa/m2-armed-motion/**/*.webm
 qa/m2-armed-motion/**/*.png
 qa/m2-armed-motion/**/frames.json
+
+# M3 survivor refit: videos, booth stills and per-frame logs stay local; report, scripts, probes and analyses are committed
+qa/m3-survivor-refit/**/raw/
+qa/m3-survivor-refit/**/*.mp4
+qa/m3-survivor-refit/**/*.webm
+qa/m3-survivor-refit/**/*.png
+qa/m3-survivor-refit/**/frames.json
