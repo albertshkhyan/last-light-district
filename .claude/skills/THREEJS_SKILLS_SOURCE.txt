@@ -1,0 +1,1 @@
+Source: https://github.com/CloudAI-X/threejs-skills @ 0e18186 (MIT), installed 2026-12-14; reviewed: Markdown only, targets three.js r186.
