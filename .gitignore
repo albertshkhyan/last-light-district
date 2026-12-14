@@ -31,3 +31,10 @@ qa/gameplay-audit-2026-12-14/**/frames.json
 qa/gameplay-audit-2026-12-14/out/ads_strafe.json
 qa/gameplay-audit-2026-12-14/out_verify/*_on_*.json
 qa/gameplay-audit-2026-12-14/out_verify/*_off_*.json
+
+# M2 armed-motion: videos, stills and per-frame logs stay local; report, scripts and lab summaries are committed
+qa/m2-armed-motion/**/raw/
+qa/m2-armed-motion/**/*.mp4
+qa/m2-armed-motion/**/*.webm
+qa/m2-armed-motion/**/*.png
+qa/m2-armed-motion/**/frames.json

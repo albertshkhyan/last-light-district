@@ -1,0 +1,69 @@
+{
+ "tag": "defender_on_r2",
+ "surv": "defender",
+ "mode": "on",
+ "rep": 2,
+ "raw": false,
+ "found": 1,
+ "errs": [],
+ "gait": {
+  "Walk_Loop": {
+   "speed": 1.045,
+   "phase": 0.958,
+   "slip": 0.382
+  },
+  "Jog_Fwd_Loop": {
+   "speed": 6.297,
+   "phase": 0.01,
+   "slip": 0.048
+  },
+  "Sprint_Loop": {
+   "speed": 9.192,
+   "phase": 0.03,
+   "slip": 0.811
+  }
+ },
+ "results": [
+  {
+   "action": "walk",
+   "after": {
+    "slideMean": 2.2,
+    "slideP50": 0,
+    "slideP90": 8.7,
+    "plantedFrames": 210,
+    "toeMinCm": 1.6,
+    "toeMinAt": -0.01,
+    "bigSlides": [
+     1.63
+    ]
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "jog",
+   "after": {
+    "slideMean": 0,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 86,
+    "toeMinCm": 1.6,
+    "toeMinAt": 2.13,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  },
+  {
+   "action": "sprint",
+   "after": {
+    "slideMean": 0,
+    "slideP50": 0,
+    "slideP90": 0,
+    "plantedFrames": 50,
+    "toeMinCm": 1.6,
+    "toeMinAt": 2.17,
+    "bigSlides": []
+   },
+   "lockReleases": 0
+  }
+ ]
+}
