@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>LLD QA · Defender v2 walk: game vs Unreal FK export</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #07080b; overflow: hidden; font: 13px/1.35 ui-monospace, Menlo, monospace; color: #d8dbe2; }
+    canvas { display: block; }
+    .lab { position: fixed; top: 10px; width: 50%; text-align: center; pointer-events: none; }
+    .lab b { color: #ffb347; }
+    .lab .m { color: #9aa3b2; font-size: 12px; }
+    #la { left: 0; } #lb { left: 50%; }
+    #hud { position: fixed; bottom: 10px; left: 0; right: 0; text-align: center; color: #9aa3b2; font-size: 12px; }
+    #split { position: fixed; top: 0; bottom: 0; left: 50%; width: 1px; background: #2a2e36; }
+  </style>
+</head>
+<body>
+  <div id="split"></div>
+  <div class="lab" id="la"></div>
+  <div class="lab" id="lb"></div>
+  <div id="hud"></div>
+  <script type="module" src="./walk-side-by-side.ts"></script>
+</body>
+</html>

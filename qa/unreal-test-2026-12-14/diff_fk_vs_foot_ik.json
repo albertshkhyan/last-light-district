@@ -1,0 +1,67 @@
+{
+ "a": "defender_v2_walk_ue.glb",
+ "b": "defender_v2_walk_ue_foot_ik.glb",
+ "changedTracks": 17,
+ "ofTracks": 195,
+ "topTracks": [
+  {
+   "track": "pelvis.position",
+   "maxAbs": 0.001149
+  },
+  {
+   "track": "thigh_r.quaternion",
+   "maxAbs": 0.0008798
+  },
+  {
+   "track": "thigh_l.quaternion",
+   "maxAbs": 0.0008086
+  },
+  {
+   "track": "Head.quaternion",
+   "maxAbs": 0.0007771
+  },
+  {
+   "track": "pelvis.quaternion",
+   "maxAbs": 0.0006914
+  },
+  {
+   "track": "calf_r.quaternion",
+   "maxAbs": 0.0004501
+  },
+  {
+   "track": "foot_r.quaternion",
+   "maxAbs": 0.0004373
+  },
+  {
+   "track": "neck_01.quaternion",
+   "maxAbs": 0.0004006
+  },
+  {
+   "track": "calf_l.quaternion",
+   "maxAbs": 0.0003268
+  },
+  {
+   "track": "foot_l.quaternion",
+   "maxAbs": 0.0002763
+  },
+  {
+   "track": "hand_r.quaternion",
+   "maxAbs": 0.0001963
+  },
+  {
+   "track": "hand_l.quaternion",
+   "maxAbs": 0.0001787
+  }
+ ],
+ "maxWorldDistance_mm": {
+  "pelvis": 1.15,
+  "thigh_l": 1.15,
+  "calf_l": 1.39,
+  "foot_l": 1.44,
+  "ball_l": 1.47,
+  "thigh_r": 1.15,
+  "calf_r": 1.53,
+  "foot_r": 1.63,
+  "ball_r": 1.66
+ }
+}

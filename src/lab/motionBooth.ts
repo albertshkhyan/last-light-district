@@ -20,6 +20,9 @@
  *   ?mode=direction&angle=90&orbit=1&path=free|circle|treadmill&base=Walk
  *   ?src=library|shipped  ?rate=1  ?view=34|side|front|back|top  ?inplace=0  ?rm=1  ?skeleton=1  ?xray=1  ?footlock=1
  *   ?anim=path/to/clips.glb       extra clips on the same skeleton (under public/assets/ or /qa/...)
+ *   ?model=defender,test:/qa/x.glb a test asset (any skinned GLB on the game's skeleton, e.g. an Unreal export) as its own
+ *                                 body, playing its own clips as they are (no retarget); &testclip=<its clip> plays that
+ *                                 clip under the requested clip's name, so it gets the same treadmill speed
  * window.__booth: seek(t) pauses at clip time t and renders; pos(bones); set({...}) changes any option; metrics() returns
  * the foot measurements per body; ready once loaded.
  */
@@ -69,6 +72,8 @@ const opt = {
   paused: false,
 };
 const ANIM = q.get('anim');
+/** A test asset's own clip that stands in for the requested clip (see ?model=test:...). */
+const TESTCLIP = q.get('testclip');
 
 // ------------------------------------------------------------------ scene
 const renderer = new THREE.WebGLRenderer({ antialias: true });
@@ -162,6 +167,10 @@ class Body {
     scene.add(this.root);
     this.mixer = new THREE.AnimationMixer(this.model);
     for (const c of gltf.animations) this.own.set(c.name.replace(/\.\d+$/, ''), c);
+    // a test asset: its chosen clip plays under the requested clip's name (the treadmill speed is looked up by name)
+    if (id.startsWith('test:') && TESTCLIP && this.own.has(TESTCLIP) && opt.clip !== TESTCLIP) {
+      const c = this.own.get(TESTCLIP)!.clone(); c.name = opt.clip; this.own.set(opt.clip, c);
+    }
     this.hips = hipHeight(gltf.scene);
     this.feet = new FootLock(this.model, ['foot_l', 'foot_r'], ['ball_l', 'ball_r'], 0, 1);
     this.helper = new THREE.SkeletonHelper(this.model);
@@ -322,6 +331,7 @@ function resolveModels(spec: string) {
     if (tok === 'survivors' || tok === 'all') out.push(...SURV.map((s) => ({ kind: 'survivor' as const, id: s.id, file: s.def.model })));
     const z = ZOMBIES.find((x) => x === tok || x.slice(3) === tok);
     if (z) out.push({ kind: 'zombie', id: z, file: `models/zombies/${z}.glb` });
+    if (tok.startsWith('test:')) { const f = tok.slice(5); out.push({ kind: 'survivor', id: `test:${f.split('/').pop()!.replace(/\.glb$/, '')}`, file: f }); continue; }
     const s = SURV.find((x) => x.id === tok || x.file === tok);
     if (s) out.push({ kind: 'survivor', id: s.id, file: s.def.model });
   }
