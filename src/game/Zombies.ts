@@ -1,6 +1,9 @@
 import * as THREE from 'three';
 import type { GLTF } from 'three/addons/loaders/GLTFLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { directionalWeights, type DirectionalSet } from './anim/DirectionalBlend';
+import { BRUTE_UAL2, ZOMBIE_EMERGE, ZOMBIE_RUN_DIRS, ZOMBIE_UAL2, ZOMBIE_WALK_DIRS } from './anim/sets';
+import { hipHeight, retargetUal2, UAL2_CAL, UAL2_FILE, ual2Speed } from './anim/Ual2';
 import { Assets } from './Assets';
 import { Audio } from './Audio';
 import { ZOMBIE_KINDS, type ZombieKind, type ZombieKindDef } from './config';
@@ -15,6 +18,17 @@ const MODEL_YAW = 0;
 const RADIUS = 0.32;
 
 type State = 'rise' | 'chase' | 'alert' | 'attack' | 'stagger' | 'dead';
+/** How a zombie enters: walking in, getting up off the ground (Rise) or clawing up out of it ('emerge'). */
+export type RiseMode = boolean | 'emerge';
+export type EmergeHandler = (z: Zombie, stage: number) => void;
+/**
+ * Zombie_Spawn's timing (fractions of the clip, from qa/ual2/AUDIT.md): the head clears the ground at 0.32 and the feet
+ * at 0.62. Beats: the ground cracks just before the hands break through, then the head, then the feet. Until `hidden`
+ * nothing shows above ground, so the body can still be turned to face the player; the clip itself turns `turn` rad.
+ */
+const EMERGE = { beats: [0.14, 0.3, 0.6], hidden: 0.2, turn: 0 };
+// (measured in the zombie lab's emerge scene: the hips end the clip ~10° off its facing, a small turn the crossfade into
+// the walk takes up, so `turn` stays 0)
 
 export interface HitResult {
   zombie: Zombie;
@@ -46,8 +60,34 @@ const ATTACKS = [
   { clip: 'Attack_Lunge_M', w: 0.32, rate: 1, hit: 0.4 },
   { clip: 'Attack_Scratch', w: 0.36, rate: 1.25, hit: 0.45 },
 ] as const;
+/**
+ * Brutes: the lunges and a heavy uppercut (UAL2 Melee_Uppercut, 1.07 s: the fist passes chin height at 0.6-0.7 of the
+ * clip, 1.0-1.1 m out; it ends with the hips back over the feet). Not their Attack_Hook: a 0.47 s jab that slides its
+ * feet 32 cm/s and ends with the hips 0.3 m ahead (qa/ual2/AUDIT.md, motion booth).
+ */
+const BRUTE_ATTACKS = [
+  { clip: 'Attack_Lunge', w: 0.3, rate: 1, hit: 0.4 },
+  { clip: 'Attack_Lunge_M', w: 0.3, rate: 1, hit: 0.4 },
+  { clip: 'Melee_Uppercut', w: 0.4, rate: 1, hit: 0.6 },
+] as const;
+type Attack = { clip: string; w: number; rate: number; hit: number };
 /** Eye height of the player above their feet, for the zombies' look target. */
 const PLAYER_EYE = 1.45;
+/**
+ * Eight-way locomotion (UAL2 side-steps and back-steps around the zombie's own forward style). Within `engage` metres of
+ * a player it can see, a zombie keeps facing them and moves in whatever direction it decides: sidestepping a neighbour
+ * (separation), stepping round one that blocks its way (flank), backing off after an attack (backoff, chance by kind),
+ * or shuffling round the player while its attack recovers (circle, chance by kind). Limping, dragging, crawling and
+ * charging zombies never do: they turn and go. Speeds off the facing are capped against the forward speed (`cap`: side,
+ * back), the loops slowing to match so the feet stay planted.
+ */
+const DIRECTIONAL = {
+  engage: 7,
+  cap: { side: 0.75, back: 0.65 },
+  backoff: { chance: { walker: 0.3, runner: 0.45, brute: 0 }, time: [0.5, 1.1] },
+  circle: { chance: { walker: 0.35, runner: 0.6, brute: 0 }, pace: 0.6 },
+  flank: { ahead: 2.2, lateral: 0.6, hold: 0.7, strength: 0.9 },
+} as const;
 
 type BoneKey = 'head' | 'neck' | 'pelvis' | 'spine' | 'calfL' | 'calfR' | 'thighL' | 'thighR' | 'footL' | 'footR'
   | 'upperarmL' | 'upperarmR' | 'lowerarmL' | 'lowerarmR' | 'handL' | 'handR';
@@ -82,6 +122,10 @@ export class Zombie {
   private los = false;
   private losT = 0;
   private groanT = 0;
+  /** The rise one-shot playing: Rise (a get-up from lying down) or ZOMBIE_EMERGE (clawing up out of the ground). */
+  private riseClip = 'Rise';
+  /** Emerge beats passed so far (see EMERGE). */
+  private emergeStage = 0;
   private knock = new THREE.Vector3();
   readonly vel = new THREE.Vector3();
   readonly steer = new THREE.Vector3();
@@ -97,6 +141,26 @@ export class Zombie {
   injury: Injury = 'healthy';
   moveLabel = '';
   private base: BaseClip | null = 'Walk';
+  /** Eight-way set around the base loop (null without the UAL2 clips, or for a crawler), and its current blend. */
+  private dirSet: DirectionalSet | null = null;
+  private dirW = new Map<string, number>();
+  /** Every loop the locomotion may show (the base and, with a set, its UAL2 steps), cached at restyle. */
+  private locoLoops: string[] = [];
+  private dirPerLoop = 1;
+  private legYaw = 0;
+  private travelYaw = 0;
+  /** Ground velocity actually covered (after collisions and the horde's pushes), smoothed: what the legs show. */
+  private readonly gv = new THREE.Vector3();
+  private readonly lastPos = new THREE.Vector3();
+  /** Forward speed over the base loop's own pace (the variant's cadence and the wave's speed-up). */
+  private cadence = 1;
+  /** AI: something is in the way toward the player (set by the manager), the side to step round it, and for how long. */
+  blocked = false;
+  private flankT = 0;
+  private flankSide = 1;
+  private backT = 0;
+  private circler = false;
+  private circleSide = 1;
   /** Shared stride phase (left foot down at 0), advanced by the ground speed over the measured stride. */
   private strideP = 0;
   private yawPrev = 0;
@@ -105,7 +169,8 @@ export class Zombie {
   private animAcc = 0;
   private time = 0;
 
-  constructor(readonly modelName: string, gltf: GLTF, private gait: Map<string, Gait>) {
+  constructor(readonly modelName: string, gltf: GLTF, private gait: Map<string, Gait>,
+    extra: Map<string, THREE.AnimationClip> = new Map(), private hips = 0.92) {
     this.model = SkeletonUtils.clone(gltf.scene);
     this.model.rotation.y = MODEL_YAW;
     this.model.traverse((o) => {
@@ -119,6 +184,7 @@ export class Zombie {
     this.root.add(this.model);
     this.mixer = new THREE.AnimationMixer(this.model);
     for (const clip of gltf.animations) this.actions.set(clip.name, this.mixer.clipAction(clip));
+    for (const [name, clip] of extra) if (!this.actions.has(name)) this.actions.set(name, this.mixer.clipAction(clip));
     const find = (n: string) => {
       const b = this.model.getObjectByName(n);
       if (!b) throw new Error(`bone ${n} missing in ${modelName}`);
@@ -141,7 +207,7 @@ export class Zombie {
    * Bring this zombie into play. Everything about how it moves comes from `profile` (drawn from a seed), so the same
    * seed gives the same zombie: speed, size, facing, posture, stride and its locomotion style.
    */
-  spawn(def: ZombieKindDef, pos: THREE.Vector3, rise: boolean, healthMult: number, speedMult: number, profile: ZombieProfile) {
+  spawn(def: ZombieKindDef, pos: THREE.Vector3, rise: RiseMode, healthMult: number, speedMult: number, profile: ZombieProfile) {
     this.def = def;
     this.profile = profile;
     const r = rng(hash(profile.seed, 3));
@@ -176,12 +242,26 @@ export class Zombie {
       const natural = (g.cycle / loop.getClip().duration) * this.root.scale.x * profile.stride;
       this.speed = natural * THREE.MathUtils.lerp(c0, c1, rng(hash(profile.seed, 5))()) * (1 + (speedMult - 1) * 0.5);
     }
+    this.cadence = g && loop && g.cycle > 0.05 ? this.speed / ((g.cycle / loop.getClip().duration) * this.root.scale.x * profile.stride) : 1;
+    const ar = rng(hash(profile.seed, 41));
+    this.circler = ar() < DIRECTIONAL.circle.chance[def.kind];
+    this.circleSide = ar() < 0.5 ? 1 : -1;
+    this.blocked = false; this.flankT = this.backT = 0;
+    this.legYaw = this.travelYaw = 0;
+    this.gv.set(0, 0, 0);
+    this.lastPos.copy(pos);
     this.mixer.stopAllAction();
     for (const a of this.actions.values()) a.setEffectiveWeight(0);
     this.targets.clear();
+    this.riseClip = rise === 'emerge' && this.actions.has(ZOMBIE_EMERGE) ? ZOMBIE_EMERGE : 'Rise';
+    this.emergeStage = 0;
     if (rise) {
       this.setState('rise');
-      this.play('Rise', { loop: false, fade: 0 });
+      this.play(this.riseClip, { loop: false, fade: 0 });
+      // pose it now: a far zombie's first animation step can be a few frames away (LOD), and until then it would show
+      // its last pose standing above the ground
+      this.blend(0);
+      this.mixer.update(0);
     } else {
       this.setState('chase');
       this.playMove(true);
@@ -207,6 +287,50 @@ export class Zombie {
     this.moveLabel = st.label;
     this.motion.setStyle(st.style, instant);
     this.motion.setCrawl(st.base === null, instant);
+    // the eight-way set: the base loop forward, UAL2 for the rest (runners back off with the walking set)
+    const dirs = st.base === 'Run' || st.base === 'Sprint' ? ZOMBIE_RUN_DIRS : ZOMBIE_WALK_DIRS;
+    const set: DirectionalSet | null = st.base && this.actions.has(st.base) ? { F: st.base } : null;
+    if (set) for (const [k, n] of Object.entries(dirs) as [keyof DirectionalSet, string][]) if (this.actions.has(n)) set[k] = n;
+    // a limp or a dragged leg keeps its own forward loop and turns to go (the UAL2 steps are two good legs)
+    this.dirSet = set && set.L && set.R && !/Limp|Drag/.test(st.base ?? '') ? set : null;
+    this.locoLoops = this.dirSet ? [...new Set(Object.values(this.dirSet) as string[])] : st.base ? [st.base] : [];
+  }
+
+  /** Something is in the way, `lateral` m to the left (< 0: right): step round it on the far side, keeping to one side. */
+  flankAround(lateral: number) {
+    if (!this.blocked && this.flankT <= 0) this.flankSide = Math.abs(lateral) < 0.08 ? (this.profile.seed & 1 ? 1 : -1) : lateral > 0 ? -1 : 1;
+    this.blocked = true;
+  }
+
+  /** Can turn its legs away from its facing: on its feet with both legs working, not charging. */
+  private get canStrafe() {
+    const S = this.motion.style;
+    return this.dirSet !== null && !this.crawling && S.limp < 0.15 && S.drag < 0.15 && this.charge <= 0;
+  }
+
+  /** Distance a loop's feet cover per loop on this body (m): the base loop measured, UAL2 from its calibration. */
+  private readonly cycleOf = (n: string) => {
+    const a = this.actions.get(n);
+    if (!a) return 0;
+    if (n === this.base) {
+      const g = this.gait.get(n);
+      return (g && g.cycle > 0.05 ? g.cycle : this.def.clipSpeed * a.getClip().duration) * this.root.scale.x * this.profile.stride;
+    }
+    return ual2Speed(n, this.hips, this.root.scale.x) * a.getClip().duration;
+  };
+
+  /**
+   * The eight-way blend for travel at `theta` (rad from the facing, + = left) into `out`: its hips turn, the distance
+   * one loop covers along the travel, the loops' own pace there (loops/s), and the fastest it may go that way (m/s).
+   */
+  private directional(theta: number, out: Map<string, number>) {
+    const r = directionalWeights(theta, this.dirSet!, out, this.cycleOf);
+    let rate = 0;
+    for (const [n, w] of out) rate += w / this.actions.get(n)!.getClip().duration;
+    const a = Math.abs(Math.atan2(Math.sin(theta), Math.cos(theta)));
+    const C = DIRECTIONAL.cap;
+    const cap = a <= Math.PI / 2 ? 1 - (1 - C.side) * (a / (Math.PI / 2)) : C.side - (C.side - C.back) * ((a - Math.PI / 2) / (Math.PI / 2));
+    return { legYaw: r.legYaw, perLoop: r.speed, max: Math.min(this.cadence * rate * r.speed, this.speed * cap) };
   }
 
   get crawling() { return this.base === null; }
@@ -232,22 +356,29 @@ export class Zombie {
    * ground speed, so a zombie that stops stands instead of walking in place. A crawler lies on top of Idle.
    */
   private playMove(instant = false) {
-    const loop = this.base ? this.actions.get(this.base) : null;
     const idle = this.actions.get('Idle');
     this.targets.clear();
-    if (loop) { loop.timeScale = 0; loop.setLoop(THREE.LoopRepeat, Infinity); if (!loop.isRunning()) loop.play(); }
     if (idle) { idle.timeScale = 1; idle.setLoop(THREE.LoopRepeat, Infinity); if (!idle.isRunning()) idle.play(); }
     this.fadeRate = instant ? Infinity : 3 / 0.3;
+    if (!this.dirSet || !this.dirW.size) { this.dirW.clear(); if (this.base) this.dirW.set(this.base, 1); }
     this.updateLocoTargets();
   }
 
+  /** Locomotion loops (clocks driven by the stride phase) weighted by the eight-way blend, and Idle by the speed. */
   private updateLocoTargets() {
-    const loop = this.base ? this.actions.get(this.base) : null;
     const idle = this.actions.get('Idle');
-    const k = this.base ? THREE.MathUtils.clamp(Math.hypot(this.vel.x, this.vel.z) / 0.5, 0, 1) : 0;
+    const k = this.base ? THREE.MathUtils.clamp(Math.hypot(this.gv.x, this.gv.z) / 0.5, 0, 1) : 0;
     this.targets.clear();
-    if (loop) this.targets.set(loop, idle ? k : 1);
-    if (idle) this.targets.set(idle, loop ? 1 - k : 1);
+    let any = false;
+    for (const [n, w] of this.dirW) {
+      const a = this.actions.get(n);
+      if (!a) continue;
+      // (isRunning() is always false here: the loops' clocks are driven by hand at timeScale 0)
+      if (!a.isScheduled()) { a.timeScale = 0; a.setLoop(THREE.LoopRepeat, Infinity); a.setEffectiveWeight(0); a.play(); }
+      this.targets.set(a, (idle ? k : 1) * w);
+      any = true;
+    }
+    if (idle) this.targets.set(idle, any ? 1 - k : 1);
   }
 
   /** Move every action's weight toward its target and keep the total at 1 (no blending toward the bind pose). */
@@ -394,29 +525,56 @@ export class Zombie {
     if (this.animAcc < LOD_STEP[this.lod]) return;
     const step = this.animAcc;
     this.animAcc = 0;
-    const ground = Math.hypot(this.vel.x, this.vel.z);
+    const ground = Math.hypot(this.gv.x, this.gv.z);
     const locomoting = this.state === 'chase';
+    // the eight-way blend follows where the body actually goes relative to where it faces (held while nearly still)
+    let legYaw = 0;
+    if (locomoting && this.dirSet) {
+      if (ground > 0.08) {
+        const t = Math.atan2(this.gv.x, this.gv.z) - this.root.rotation.y;
+        this.travelYaw = Math.atan2(Math.sin(t), Math.cos(t));
+      }
+      const d = this.directional(this.travelYaw, this.dirW);
+      legYaw = d.legYaw;
+      this.dirPerLoop = d.perLoop;
+    } else if (locomoting) {
+      this.dirW.clear();
+      if (this.base) this.dirW.set(this.base, 1);
+      this.dirPerLoop = this.base ? this.cycleOf(this.base) : 1;
+    }
+    this.legYaw = THREE.MathUtils.damp(this.legYaw, legYaw, 10, step);
     if (locomoting) this.updateLocoTargets();
     this.blend(step);
-    const loop = this.base ? this.actions.get(this.base) : null;
-    if (loop && loop.getEffectiveWeight() > 0) {
-      const g = this.gait.get(this.base!);
-      const cycle = (g && g.cycle > 0.05 ? g.cycle : this.def.clipSpeed * loop.getClip().duration) * this.root.scale.x * this.profile.stride;
-      if (locomoting) this.strideP = fract(this.strideP + (ground / cycle) * step);
-      loop.time = this.motion.clipPhase(this.strideP, g?.phase ?? 0) * loop.getClip().duration;
+    if (locomoting && this.dirPerLoop > 0.05) this.strideP = fract(this.strideP + (ground / this.dirPerLoop) * step);
+    // every locomotion loop still showing keeps to the shared stride (the base loop with the limp's timing)
+    let fwd = 1;
+    for (const n of this.locoLoops) {
+      const a = this.actions.get(n);
+      if (!a || a.getEffectiveWeight() <= 0) continue;
+      const ph = n === this.base ? this.motion.clipPhase(this.strideP, this.gait.get(n)?.phase ?? 0) : fract(this.strideP + (UAL2_CAL[n]?.phase ?? 0));
+      a.time = ph * a.getClip().duration;
     }
+    if (locomoting && this.base) fwd = this.dirW.get(this.base) ?? 0;
     this.mixer.update(step);
     if (this.state !== 'dead') {
       this.applyFlinch(step);
       this.motion.apply(step, {
         phase: this.strideP, speed: ground, turn: this.turnRate, lod: this.lod,
         grounded: this.state === 'chase' || this.state === 'attack' || this.state === 'alert',
+        legYaw: this.legYaw, forward: fwd,
       });
     }
   }
 
-  update(dt: number, target: THREE.Vector3, level: Level, onAttack: (z: Zombie) => void, audio: Audio) {
+  update(dt: number, target: THREE.Vector3, level: Level, onAttack: (z: Zombie) => void, audio: Audio, onEmerge: EmergeHandler = () => {}) {
     this.time += dt;
+    // ground covered since last frame, every push included
+    if (dt > 0) {
+      _w.subVectors(this.root.position, this.lastPos).setY(0).divideScalar(dt);
+      if (_w.lengthSq() > 100) _w.set(0, 0, 0); // a teleport (spawn, despawn), not movement
+      this.gv.lerp(_w, 1 - Math.exp(-10 * dt));
+    }
+    this.lastPos.copy(this.root.position);
     this.animate(dt);
     this.stateT += dt;
     const pos = this.root.position;
@@ -462,7 +620,20 @@ export class Zombie {
         return;
       }
       case 'rise': {
-        const len = this.actions.get('Rise')!.getClip().duration;
+        const len = this.actions.get(this.riseClip)!.getClip().duration;
+        if (this.riseClip === ZOMBIE_EMERGE) {
+          const k = this.stateT / len;
+          // still underground: turn to come up facing the player (unseen); once on its feet, keep turning to them
+          if (k < EMERGE.hidden) this.root.rotation.y = Math.atan2(toT.x, toT.z) - EMERGE.turn;
+          else if (k > EMERGE.beats[2]) this.face(toT, dt, 3, TURN_RATE[this.def.kind] * 0.6);
+          while (this.emergeStage < 3 && k >= EMERGE.beats[this.emergeStage]) {
+            onEmerge(this, this.emergeStage);
+            if (this.emergeStage === 1 && dist < 30) {
+              audio.play(['z_undead_1', 'z_undead_2', 'z_undead_3', 'z_undead_4'], { at: pos.clone().setY(0.6), volume: 0.9, pitchVar: 0.1, refDistance: 4 });
+            }
+            this.emergeStage++;
+          }
+        }
         if (this.stateT >= len * 0.95) { this.setState('chase'); this.playMove(); }
         return;
       }
@@ -489,7 +660,14 @@ export class Zombie {
           const reach = this.crawling ? 1.0 : this.def.attackRange * this.root.scale.x + 0.6;
           if (dist < reach) onAttack(this);
         }
-        if (this.stateT >= this.attackLen) { this.motion.lunge = 0; this.setState('chase'); this.playMove(); }
+        if (this.stateT >= this.attackLen) {
+          this.motion.lunge = 0;
+          // some step back after a swing, still facing the player (never brutes)
+          const B = DIRECTIONAL.backoff;
+          if (this.canStrafe && Math.random() < B.chance[this.def.kind]) this.backT = THREE.MathUtils.lerp(B.time[0], B.time[1], Math.random());
+          this.setState('chase');
+          this.playMove();
+        }
         return;
       }
       case 'chase': {
@@ -521,8 +699,9 @@ export class Zombie {
           if (this.crawling) { this.attackLen = 0.9; this.attackHit = 0.45; } // a lunge and a grab from the ground (procedural)
           else {
             // lunge-grab-bite (either side) or a scratch; models without the keyed clips fall back to the scratch
-            let r = Math.random(), a: typeof ATTACKS[number] = ATTACKS[ATTACKS.length - 1];
-            for (const c of ATTACKS) { if ((r -= c.w) < 0) { a = c; break; } }
+            const set: readonly Attack[] = this.def.kind === 'brute' && this.actions.has(BRUTE_ATTACKS[2].clip) ? BRUTE_ATTACKS : ATTACKS;
+            let r = Math.random(), a: Attack = ATTACKS[ATTACKS.length - 1];
+            for (const c of set) { if ((r -= c.w) < 0) { a = c; break; } }
             if (!this.actions.has(a.clip)) a = ATTACKS[ATTACKS.length - 1];
             const rate = a.rate * (this.def.kind === 'runner' ? 1.12 : this.def.kind === 'brute' ? 0.9 : 1);
             this.attackLen = this.play(a.clip, { loop: false, fade: 0.12, timeScale: rate });
@@ -538,22 +717,43 @@ export class Zombie {
         // staggering zombies weave along their path (a slow, seeded wobble, not per-frame noise)
         const weave = this.motion.style.weave;
         if (weave > 1e-3 && dist > 2) desired.applyAxisAngle(_up, weave * Math.sin(this.time * 0.9 + this.profile.seed % 7));
-        desired.addScaledVector(this.steer, 1.2);
-        if (desired.lengthSq() > 1e-6) desired.normalize();
-        const stop = dist < reach * 0.8;
-        // slower while turning hard, stumbling, or hurt; crawlers drag themselves along
-        const heading = Math.atan2(desired.x, desired.z) - this.root.rotation.y;
-        const turnSlow = Math.max(0.35, Math.cos(Math.atan2(Math.sin(heading), Math.cos(heading))));
-        const pace = this.motion.style.pace * (1 - this.motion.stumbleSlow) * turnSlow;
-        // after a scream: the charge, a burst of speed that wears off
+        // engaged: close to a player it can see, it keeps facing them and its feet go where it decides (eight-way)
         this.charge = Math.max(0, this.charge - dt);
+        this.backT -= dt;
+        this.flankT = this.blocked ? DIRECTIONAL.flank.hold : this.flankT - dt;
+        const engaged = this.canStrafe && this.los && dist < DIRECTIONAL.engage && dist > 0.3;
+        let stop = dist < reach * 0.8, intent = 1;
+        if (engaged) {
+          const toward = _n.copy(toT).divideScalar(dist), left = _l1.set(toward.z, 0, -toward.x);
+          if (this.backT > 0) {
+            // backing off after a swing
+            desired.copy(toward).negate();
+            stop = false;
+          } else if (this.circler && this.attackCd > 0.25 && dist < reach * 1.8) {
+            // waiting for the next swing: shuffle round the player, holding the distance
+            desired.copy(left).multiplyScalar(this.circleSide).addScaledVector(toward, THREE.MathUtils.clamp((dist - reach * 0.95) * 2, -1, 1));
+            stop = false;
+            intent = DIRECTIONAL.circle.pace;
+          } else if (this.flankT > 0) {
+            // a neighbour in the way: step round it
+            desired.addScaledVector(left, this.flankSide * DIRECTIONAL.flank.strength);
+          }
+          desired.addScaledVector(this.steer, 1.2);
+        } else desired.addScaledVector(this.steer, 1.2);
+        if (desired.lengthSq() > 1e-6) desired.normalize();
+        // slower while turning hard (or, engaged, going off the facing), stumbling, or hurt; crawlers drag themselves along
+        const heading = Math.atan2(desired.x, desired.z) - this.root.rotation.y;
+        const off = Math.atan2(Math.sin(heading), Math.cos(heading));
+        const pace = this.motion.style.pace * (1 - this.motion.stumbleSlow) * (engaged ? intent : Math.max(0.35, Math.cos(off)));
+        // after a scream: the charge, a burst of speed that wears off
         const boost = 1 + ALERT.boost[this.def.kind] * Math.min(1, this.charge);
-        const sp = stop ? 0 : this.crawling ? 0.45 * this.root.scale.x * pace : this.speed * pace * boost;
+        const fast = engaged ? this.directional(off, _dirW).max : this.speed;
+        const sp = stop ? 0 : this.crawling ? 0.45 * this.root.scale.x * pace : fast * pace * boost;
         this.vel.lerp(desired.multiplyScalar(sp), 1 - Math.exp(-(this.crawling ? 6 : ACCEL[this.def.kind]) * dt));
         pos.addScaledVector(this.vel, dt);
         level.collide(pos, RADIUS);
         const rate = this.crawling ? TURN_RATE.crawl : TURN_RATE[this.def.kind];
-        this.face(this.vel.lengthSq() > 0.04 && !stop ? this.vel : toT, dt, 6, rate);
+        this.face(engaged || this.vel.lengthSq() <= 0.04 || stop ? toT : this.vel, dt, 6, rate);
         return;
       }
     }
@@ -573,7 +773,9 @@ export class Zombie {
   get info() {
     return {
       model: this.modelName, variant: this.profile.variant, move: this.moveLabel, injury: this.injury, lod: this.lod,
-      speed: +Math.hypot(this.vel.x, this.vel.z).toFixed(2), state: this.state, ...this.motion.debug, footLockReleases: this.motion.feet.releases,
+      speed: +Math.hypot(this.vel.x, this.vel.z).toFixed(2), state: this.state, ...this.motion.debug,
+      ground: +Math.hypot(this.gv.x, this.gv.z).toFixed(2), travel: Math.round(THREE.MathUtils.radToDeg(this.travelYaw)), legYaw: Math.round(THREE.MathUtils.radToDeg(this.legYaw)),
+      loops: Object.fromEntries([...this.dirW].map(([n, w]) => [n, +w.toFixed(2)])), footLockReleases: this.motion.feet.releases,
       plantedShare: this.motion.feet.steps ? +(this.motion.feet.plantedSteps / this.motion.feet.steps).toFixed(2) : 0,
     };
   }
@@ -585,6 +787,10 @@ export class ZombieManager {
   private templates = new Map<string, GLTF>();
   /** Measured locomotion loops per model (Walk*, Run, Sprint): stride length and left-foot phase, for speed sync. */
   private gaits = new Map<string, Map<string, Gait>>();
+  /** UAL2 loops retargeted onto each model (eight-way locomotion), and its hips height (their speed scale). */
+  private extras = new Map<string, Map<string, THREE.AnimationClip>>();
+  private hips = new Map<string, number>();
+  private ual2: Promise<GLTF | null> | null = null;
   /** Spawn counter: the seed of each zombie's profile, so a run's zombies are the same every time. */
   private spawnCount = 0;
   /** Seed base (change for a different but still reproducible horde). */
@@ -593,6 +799,8 @@ export class ZombieManager {
   forceVariant: VariantId | null = null;
   private navT = 0;
   onAttack: (z: Zombie) => void = () => {};
+  /** An emerging zombie reached beat `stage` of EMERGE (0 ground cracks, 1 hands and head break out, 2 feet clear). */
+  onEmerge: EmergeHandler = () => {};
 
   constructor(private assets: Assets, private level: Level, private audio: Audio) {}
 
@@ -606,6 +814,12 @@ export class ZombieManager {
         const g = measureGait(gltf.scene, clip, ['foot_l', 'foot_r'], 'pelvis', ['ball_l', 'ball_r']);
         if (g) gait.set(clip.name, g);
       }
+      // the shared UAL2 clip file: without it zombies only walk forward, as before
+      this.ual2 ??= this.assets.gltf(UAL2_FILE).catch((e) => { console.warn('UAL2 clips unavailable', e); return null; });
+      const src = await this.ual2;
+      const brute = (ZOMBIE_KINDS.brute.models as readonly string[]).includes(n);
+      this.extras.set(n, src ? retargetUal2(src, gltf.scene, brute ? [...ZOMBIE_UAL2, ...BRUTE_UAL2] : ZOMBIE_UAL2) : new Map());
+      this.hips.set(n, hipHeight(gltf.scene));
       this.gaits.set(n, gait);
       this.templates.set(n, gltf);
     }));
@@ -627,7 +841,7 @@ export class ZombieManager {
     return c;
   }
 
-  spawn(kind: ZombieKind, pos: THREE.Vector3, rise: boolean, healthMult: number, speedMult: number, opts: { model?: string; variant?: VariantId } = {}) {
+  spawn(kind: ZombieKind, pos: THREE.Vector3, rise: RiseMode, healthMult: number, speedMult: number, opts: { model?: string; variant?: VariantId } = {}) {
     const def = ZOMBIE_KINDS[kind];
     const ready = def.models.filter((m) => this.templates.has(m));
     if (!ready.length) return null;
@@ -635,7 +849,7 @@ export class ZombieManager {
     const name = opts.model && this.templates.has(opts.model) ? opts.model : ready[rng(seed)() * ready.length | 0];
     let z = this.zombies.find((q) => !q.active && q.modelName === name);
     if (!z) {
-      z = new Zombie(name, this.templates.get(name)!, this.gaits.get(name)!);
+      z = new Zombie(name, this.templates.get(name)!, this.gaits.get(name)!, this.extras.get(name), this.hips.get(name));
       this.zombies.push(z);
       this.root.add(z.root);
     }
@@ -652,22 +866,26 @@ export class ZombieManager {
     }
     // separation so the horde doesn't collapse into a single point
     const live = this.zombies.filter((z) => z.alive);
-    for (const z of live) z.steer.set(0, 0, 0);
+    for (const z of live) { z.steer.set(0, 0, 0); z.blocked = false; }
+    const F = DIRECTIONAL.flank;
     for (let i = 0; i < live.length; i++) {
       for (let j = i + 1; j < live.length; j++) {
         const a = live[i], b = live[j];
         const dx = a.position.x - b.position.x, dz = a.position.z - b.position.z;
         const d2 = dx * dx + dz * dz;
+        // in the way: one stands between the other and the player (it may step round; see Zombie.update)
+        if (d2 < F.ahead * F.ahead) { blocks(a, b, target); blocks(b, a, target); }
         const min = 0.8;
         if (d2 > min * min || d2 < 1e-6) continue;
         const d = Math.sqrt(d2), k = (min - d) / min;
         a.steer.x += (dx / d) * k; a.steer.z += (dz / d) * k;
         b.steer.x -= (dx / d) * k; b.steer.z -= (dz / d) * k;
-        // hard push so they never overlap
+        // hard push so they never overlap (one still coming up out of the ground is rooted: the other gives way)
         const push = (min * 0.6 - d) * 0.5;
         if (push > 0) {
-          a.position.x += (dx / d) * push; a.position.z += (dz / d) * push;
-          b.position.x -= (dx / d) * push; b.position.z -= (dz / d) * push;
+          const ra = a.state === 'rise', rb = b.state === 'rise', ka = ra === rb ? 1 : ra ? 0 : 2, kb = 2 - ka;
+          a.position.x += (dx / d) * push * ka; a.position.z += (dz / d) * push * ka;
+          b.position.x -= (dx / d) * push * kb; b.position.z -= (dz / d) * push * kb;
         }
       }
     }
@@ -675,7 +893,7 @@ export class ZombieManager {
       if (!z.active) continue;
       const d2 = z.position.distanceToSquared(viewer);
       z.lod = d2 < ZOMBIE_LOD.near ** 2 ? 0 : d2 < ZOMBIE_LOD.medium ** 2 ? 1 : 2;
-      z.update(dt, target, this.level, this.onAttack, this.audio);
+      z.update(dt, target, this.level, this.onAttack, this.audio, this.onEmerge);
     }
   }
 
@@ -693,12 +911,24 @@ export class ZombieManager {
   }
 }
 
+/** Is `b` in `a`'s way to the target (ahead, close to the line)? Picks the side to step round it the first time. */
+function blocks(a: Zombie, b: Zombie, target: THREE.Vector3) {
+  const tx = target.x - a.position.x, tz = target.z - a.position.z, tl = Math.hypot(tx, tz);
+  if (tl < 1.2) return;
+  const bx = b.position.x - a.position.x, bz = b.position.z - a.position.z;
+  // lateral > 0: b is to a's left (+X when facing +Z is the left in this game's convention)
+  const ahead = (bx * tx + bz * tz) / tl, lateral = (bx * tz - bz * tx) / tl;
+  if (ahead < 0.2 || ahead > Math.min(DIRECTIONAL.flank.ahead, tl - 0.3) || Math.abs(lateral) > DIRECTIONAL.flank.lateral) return;
+  a.flankAround(lateral);
+}
+
 // ---------------------------------------------------------------- geometry helpers
 const _a = new THREE.Vector3(), _h = new THREE.Vector3(), _n = new THREE.Vector3(), _hc = new THREE.Vector3();
 const _l1 = new THREE.Vector3(), _l2 = new THREE.Vector3(), _t = new THREE.Vector3(), _d = new THREE.Vector3();
 const _w = new THREE.Vector3(), _u = new THREE.Vector3(), _up = new THREE.Vector3(0, 1, 0);
 const fract = (x: number) => x - Math.floor(x);
 const _q = new THREE.Quaternion(), _pq = new THREE.Quaternion();
+const _dirW = new Map<string, number>();
 
 function raySphere(ray: THREE.Ray, c: THREE.Vector3, r: number): number | null {
   const oc = _w.copy(ray.origin).sub(c);

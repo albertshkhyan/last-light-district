@@ -112,6 +112,8 @@ export class Effects {
   private blastLight: THREE.PointLight;
   private blastLightT = 0;
   private scorches: DecalPool;
+  /** Broken earth where a zombie clawed its way up. */
+  private earth: DecalPool;
 
   constructor(assets: Assets) {
     const circle = assets.texture('vfx/glow.png', { srgb: true });
@@ -159,6 +161,37 @@ export class Effects {
       map: assets.texture('vfx/splat0.png', { srgb: true }), color: 0x000000, transparent: true, opacity: 0.8, depthWrite: false,
       polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
     })], [2.6, 3.4]);
+    const soil = (tex: string) => new THREE.MeshStandardMaterial({
+      map: assets.texture(tex, { srgb: true }), color: 0x2a1d12, transparent: true, opacity: 0.9, depthWrite: false, roughness: 1,
+      polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4,
+    });
+    this.earth = new DecalPool(this.root, 12, [soil('vfx/splat1.png'), soil('vfx/splat0.png')], [0.9, 1.3]);
+  }
+
+  /**
+   * A zombie clawing up out of the ground at `at`, beat `stage`: 0 the ground cracks, 1 hands and head break out
+   * (a burst of clods and dust), 2 the feet pull free.
+   */
+  emerge(at: THREE.Vector3, stage: number) {
+    const S = [
+      { patch: 0.6, clods: 8, up: [0.8, 1.8], out: 0.5, dust: 3 },
+      { patch: 1, clods: 26, up: [2, 4], out: 1.4, dust: 9 },
+      { patch: 0, clods: 10, up: [0.8, 2], out: 1.0, dust: 6 },
+    ][stage];
+    if (!S) return;
+    if (S.patch) this.earth.place(new THREE.Vector3(at.x, 0, at.z), _up, S.patch);
+    const c = new THREE.Color();
+    for (let i = 0; i < S.clods; i++) {
+      const a = Math.random() * Math.PI * 2, r = Math.random() * 0.35, out = S.out * (0.4 + Math.random() * 0.6);
+      _v.set(Math.cos(a) * out, S.up[0] + Math.random() * (S.up[1] - S.up[0]), Math.sin(a) * out);
+      const k = 0.7 + Math.random() * 0.6;
+      this.blood.emit(_p.set(at.x + Math.cos(a) * r, 0.05 + Math.random() * 0.1, at.z + Math.sin(a) * r), _v, 1.2 + Math.random() * 0.9, c.setRGB(0.2 * k, 0.14 * k, 0.09 * k));
+    }
+    for (let i = 0; i < S.dust; i++) {
+      const a = Math.random() * Math.PI * 2;
+      _v.set(Math.cos(a) * (0.3 + Math.random() * 0.6), 0.3 + Math.random() * 0.6, Math.sin(a) * (0.3 + Math.random() * 0.6));
+      this.smoke.emit(_p.set(at.x + Math.cos(a) * 0.3, 0.15 + Math.random() * 0.3, at.z + Math.sin(a) * 0.3), _v, 1.4 + Math.random() * 1.2, c.setRGB(0.2, 0.17, 0.13));
+    }
   }
 
   /** Fireball, flash, sparks, smoke and a scorch mark. */
@@ -251,6 +284,7 @@ export class Effects {
     this.bloodDecals.clear();
     this.holes.clear();
     this.scorches.clear();
+    this.earth.clear();
   }
 
   update(dt: number) {
@@ -284,3 +318,5 @@ export class Effects {
 }
 
 const _up = new THREE.Vector3(0, 1, 0);
+const _v = new THREE.Vector3();
+const _p = new THREE.Vector3();

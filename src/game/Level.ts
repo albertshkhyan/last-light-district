@@ -34,6 +34,8 @@ export class Level {
   readonly explosives: Explosive[] = [];
   readonly nav: NavGrid;
   readonly edgeSpawns: THREE.Vector3[] = [];
+  /** Broken ground (the rubble piles): where zombies claw up out of the earth. */
+  readonly emergeSpots: THREE.Vector3[] = [];
   readonly playerSpawn = new THREE.Vector3(0, 0, 4);
   private lights: StreetLight[] = [];
   private fire?: { light: THREE.PointLight; sprite: THREE.Sprite; embers: THREE.Points; t: number };
@@ -328,6 +330,7 @@ export class Level {
     for (const [n, x, z] of clutter) {
       const axisRot = Math.abs(x) > Math.abs(z) ? Math.PI / 2 : 0;
       place(n, x, z, n === 'concrete_barrier' ? axisRot + rand(-0.3, 0.3) : undefined);
+      if (n === 'rubble') this.emergeSpots.push(new THREE.Vector3(x, 0, z));
     }
     for (let i = 0; i < 22; i++) {
       const along = rand(-ARENA, ARENA), side = (Math.random() < 0.5 ? -1 : 1) * rand(ROAD + 1.5, BLOCK - 0.4);
@@ -380,6 +383,25 @@ export class Level {
       }
       pos.needsUpdate = true;
     }
+  }
+
+  /**
+   * A spot beside a rubble pile, at least `minDist` from `from` and walkable, for a zombie clawing up out of the broken
+   * ground; null when every pile is too close.
+   */
+  emergePoint(from: THREE.Vector3, minDist: number): THREE.Vector3 | null {
+    const spots = this.emergeSpots.filter((s) => s.distanceTo(from) > minDist + 2.5);
+    for (let i = spots.length - 1; i > 0; i--) { const j = (Math.random() * (i + 1)) | 0; [spots[i], spots[j]] = [spots[j], spots[i]]; }
+    for (const s of spots) {
+      for (let k = 0; k < 10; k++) {
+        const a = Math.random() * Math.PI * 2, r = rand(1.3, 2.2);
+        const p = new THREE.Vector3(s.x + Math.cos(a) * r, 0, s.z + Math.sin(a) * r);
+        if (Math.abs(p.x) > ARENA - 2 || Math.abs(p.z) > ARENA - 2 || p.distanceTo(from) < minDist) continue;
+        if (!this.nav.walkable(p.x, p.z) || this.collide(p.clone(), 0.45)) continue;
+        return p;
+      }
+    }
+    return null;
   }
 
   /** Pick a free spot inside the arena at least `minDist` from `from` (for zombies rising from the ground). */

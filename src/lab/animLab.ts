@@ -113,7 +113,7 @@ const cams = rows.map(() => VIEWS.map(() => new THREE.PerspectiveCamera(35, 1, 0
 // ---------------------------------------------------------------- scripted input
 const st = {
   pos: new THREE.Vector3(), yaw: 0, pitch: 0, vel: new THREE.Vector3(), vy: 0, onGround: true, sprinting: false, alive: true,
-  reloadK: 0, switchK: 0, weapon: 'pistol' as WeaponId,
+  reloadK: 0, switchK: 0, weapon: 'pistol' as WeaponId, bandaging: false,
 };
 let want = { fwd: 0, right: 0 };
 
@@ -126,6 +126,12 @@ const ACTS: Act[] = [
   { name: 'sprint', dur: 3.5, tick() { want = { fwd: 7, right: 0 }; st.sprinting = true; } },
   { name: 'backward', dur: 3.5, tick() { want = { fwd: -3, right: 0 }; } },
   { name: 'strafe', dur: 4, tick(t) { want = { fwd: 0, right: t < 2 ? 3.5 : -3.5 }; } },
+  // walking pace and aiming down sights (0.55 x 4.2 m/s): the UAL2 side-steps and backpedal (PlayerModel DIR_CADENCE)
+  { name: 'slow strafe', dur: 4, tick(t) { want = { fwd: 0, right: t < 2 ? 1.0 : -1.0 }; } },
+  { name: 'slow back', dur: 3.5, tick() { want = { fwd: -1.3, right: 0 }; } },
+  { name: 'slow diagonal', dur: 4, tick(t) { want = t < 2 ? { fwd: 0.8, right: 0.8 } : { fwd: -0.8, right: -0.8 }; } },
+  { name: 'ads backpedal', dur: 3.5, tick() { want = { fwd: -2.3, right: 0 }; } },
+  { name: 'ads strafe', dur: 4, tick(t) { want = { fwd: 0, right: t < 2 ? 2.3 : -2.3 }; } },
   {
     name: 'turning', dur: 4.5, tick(t) {
       want = { fwd: 0, right: 0 };
@@ -166,15 +172,24 @@ const ACTS: Act[] = [
       one(1.8, 'shotgun');
     },
   },
+  {
+    // a medkit: bandaging standing, then walking on (the legs keep their loop), a shot that brings the gun back up,
+    // and the gesture returning until the heal is done
+    name: 'bandage', dur: 5.5, weapon: 'rifle', tick(t, dt) {
+      want = t > 1.6 && t < 3.8 ? { fwd: 1.2, right: 0 } : { fwd: 0, right: 0 };
+      st.bandaging = t > 0.3 && t < 4.6;
+      if (t >= 2.8 && t - dt < 2.8) bodies.forEach((b) => b.shot(WEAPONS[st.weapon]));
+    },
+  },
   { name: 'death', dur: 3.5, tick(t) { want = { fwd: 0, right: 0 }; if (t > 0.5) st.alive = false; } },
 ];
 const only = q.get('actions')?.split(',');
 const playlist = only ? ACTS.filter((a) => only.includes(a.name)) : ACTS;
 
 // ---------------------------------------------------------------- foot measurements
-interface FootStats { slides: number[]; toeMin: number; toeMinT: number; prev: Map<string, THREE.Vector3> }
+interface FootStats { slides: number[]; big: number[]; toeMin: number; toeMinT: number; prev: Map<string, THREE.Vector3> }
 const slideLog: { body: number; act?: string; t: number; side: string; pivot: string; v: number; loco: unknown }[] = [];
-const fresh = (): FootStats => ({ slides: [], toeMin: Infinity, toeMinT: 0, prev: new Map() });
+const fresh = (): FootStats => ({ slides: [], big: [], toeMin: Infinity, toeMinT: 0, prev: new Map() });
 let stats = [fresh(), fresh()];
 /** Standing heights of the ankles and balls of the feet, per body (read from the bind pose). */
 const restH: { ankle: number; toe: number }[] = [];
@@ -198,6 +213,7 @@ function measure(i: number, dt: number) {
     if (pivot && prev && st.onGround && st.alive && dt > 0) {
       const v = _t.copy(p).sub(prev).setY(0).length() / dt;
       S.slides.push(v);
+      if (v > 0.25) S.big.push(+actT.toFixed(2));
       if (v > 0.3 && slideLog.length < 400) slideLog.push({ body: i, act: playlist[actI]?.name, t: +actT.toFixed(2), side, pivot, v: +v.toFixed(2), loco: bodies[i] instanceof PlayerModel ? (bodies[i] as PlayerModel).locoState : '' });
     }
     for (const k of [...S.prev.keys()]) if (k.startsWith(`${side}:`)) S.prev.delete(k);
@@ -213,6 +229,8 @@ function slideSummary(S: FootStats) {
     slideMean: cm(v.length ? v.reduce((a, b) => a + b, 0) / v.length : undefined),
     slideP50: cm(v[Math.floor(v.length / 2)]), slideP90: cm(v[Math.floor(v.length * 0.9)]),
     plantedFrames: v.length, toeMinCm: cm(S.toeMin), toeMinAt: +S.toeMinT.toFixed(2),
+    /** When in the action a planted foot slid faster than 25 cm/s (s). */
+    bigSlides: S.big,
   };
 }
 
@@ -237,7 +255,7 @@ addEventListener('resize', () => { renderer.setSize(innerWidth, innerHeight); la
 let actI = 0, actT = 0, finished = false;
 function startAct() {
   const a = playlist[actI];
-  st.yaw = 0; st.pitch = 0; st.sprinting = false; st.reloadK = 0; st.switchK = 0;
+  st.yaw = 0; st.pitch = 0; st.sprinting = false; st.reloadK = 0; st.switchK = 0; st.bandaging = false;
   st.weapon = a.weapon ?? 'pistol';
   if (!st.alive) { st.alive = true; bodies.forEach((b) => b.reset()); }
   stats = [fresh(), fresh()];
@@ -267,6 +285,7 @@ function step(dt: number) {
     b.update(dt, {
       position: st.pos, yaw: st.yaw, pitch: st.pitch, velocity: st.vel, onGround: st.onGround, sprinting: st.sprinting,
       alive: st.alive, reloadK: st.reloadK, switchK: i === 0 ? 0 : st.switchK, // the old body had no switch dip
+      bandaging: i === 0 ? false : st.bandaging,
     });
     measure(i, dt);
   }
@@ -329,8 +348,9 @@ async function main() {
   const beforeDef: SurvivorDef = {
     ...survivor,
     id: `${survivor.id}-before`,
-    model: survivor.model.replace('models/survivors/', '../qa/before-models/'),
-    modelLite: survivor.model.replace('models/survivors/', '../qa/before-models/'),
+    // (a refitted body, e.g. plaid_jacket_v2, is compared with the original file it was made from)
+    model: survivor.model.replace('models/survivors/', '../qa/before-models/').replace(/_v\d+\.glb$/, '.glb'),
+    modelLite: survivor.model.replace('models/survivors/', '../qa/before-models/').replace(/_v\d+\.glb$/, '.glb'),
     skeleton: { ...survivor.skeleton, twist: undefined },
   };
   await Promise.all([
@@ -355,7 +375,7 @@ async function main() {
   };
   startAct();
   (window as unknown as { __lab: unknown }).__lab = {
-    get finished() { return finished; }, get action() { return playlist[actI]?.name; }, results, gait, trace, slideLog,
+    get finished() { return finished; }, get action() { return playlist[actI]?.name; }, get t() { return actT; }, results, gait, trace, slideLog,
     get loco() { return bodies[1].locoState; },
   };
   let last = performance.now();

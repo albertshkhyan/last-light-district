@@ -1,4 +1,7 @@
 import * as THREE from 'three';
+import { directionalWeights, type DirectionalSet } from './anim/DirectionalBlend';
+import { SURVIVOR_BANDAGE, SURVIVOR_TURN, SURVIVOR_WALK_DIRS } from './anim/sets';
+import { UAL2_CAL, ual2Speed } from './anim/Ual2';
 import { Assets } from './Assets';
 import { WEAPONS, WEAPON_ORDER, type WeaponDef, type WeaponId } from './config';
 import { FootLock } from './FootLock';
@@ -10,10 +13,31 @@ import { GripDebug } from './grip/GripDebug';
 import { HandRig } from './grip/HandRig';
 import { grips } from './grip/profiles';
 
-type ClipKey = 'idle' | 'walk' | 'jog' | 'sprint' | 'jumpStart' | 'jump' | 'jumpLand' | 'death';
-const CLIP_KEYS: ClipKey[] = ['idle', 'walk', 'jog', 'sprint', 'jumpStart', 'jump', 'jumpLand', 'death'];
+type ClipKey = 'idle' | 'walk' | 'jog' | 'sprint' | 'jumpStart' | 'jump' | 'jumpLand' | 'death' | 'transform' | 'zombieIdle' | DirKey;
 type Stride = 'walk' | 'jog' | 'sprint';
 const STRIDES: Stride[] = ['walk', 'jog', 'sprint'];
+/**
+ * Real side-steps and backpedal (UAL2 Walk_L / Walk_R / Walk_Bwd around the UAL1 walk; the diagonals are the walk with
+ * the hips turned up to 45°, which is what UAL2's diagonal clips are). They are walking clips: they take over while
+ * the ground speed needs less than DIR_CADENCE[0] times their own pace (slow moves, backing off while aiming: Walk_Bwd
+ * at 2.3 m/s is 1.8x) and hand back to the stride loops turned toward the travel above DIR_CADENCE[1]. Either one or
+ * the other plays, with a short crossfade: the two step in opposite directions when backpedalling, so a lasting mix
+ * would slide. The choice is made on the speed the body is heading for (the velocity plus its trend), so a quick start
+ * or a reversal at running speed never switches to the walk on the way through. The directional loops keep their own
+ * stride phase (walkF is its own copy of the walk loop), set from the stride loops' when it takes over.
+ * There are no jogging side-steps in UAL2.
+ */
+type DirKey = 'walkF' | 'walkL' | 'walkR' | 'walkB';
+const DIR_KEYS: DirKey[] = ['walkF', 'walkL', 'walkR', 'walkB'];
+const DIR_CLIP: Record<Exclude<DirKey, 'walkF'>, string> = { walkL: SURVIVOR_WALK_DIRS.L!, walkR: SURVIVOR_WALK_DIRS.R!, walkB: SURVIVOR_WALK_DIRS.B! };
+const DIR_SET: DirectionalSet = { F: 'walkF', L: 'walkL', R: 'walkR', B: 'walkB' };
+/** The ground acceleration rate of Player (1/s) the trend is read with: wish ≈ velocity + acceleration / rate. */
+const WISH_RATE = 12;
+const DIR_SETTLE = 0.1;
+const DIR_CADENCE = [1.95, 2.2] as const;
+const CLIP_KEYS: ClipKey[] = ['idle', 'walk', 'jog', 'sprint', 'jumpStart', 'jump', 'jumpLand', 'death', 'transform', 'zombieIdle', ...DIR_KEYS];
+/** The UAL2 clips behind the game-over keys (see SURVIVOR_TURN). */
+const TURN_CLIP: Partial<Record<ClipKey, string>> = { transform: SURVIVOR_TURN.transform, zombieIdle: SURVIVOR_TURN.after };
 /** Fallback ground speeds (m/s) if a loop could not be measured on the skeleton. */
 const FALLBACK_SPEED: Record<Stride, number> = { walk: 1.4, jog: 3.4, sprint: 6.2 };
 /** Below this the body stands; above it the stride loops take over. */
@@ -46,7 +70,17 @@ export class PlayerModel {
   /** Current blend weight of each action (they always sum to 1). */
   protected weights = new Map<ClipKey, number>();
   /** Measured stride loops: ground speed, distance per loop, left-foot-down phase. */
-  private gait = new Map<Stride, { speed: number; cycle: number; phase: number }>();
+  private gait = new Map<Stride | DirKey, { speed: number; cycle: number; phase: number }>();
+  /** Share of the directional walk in the blend (0: stride loops turned toward the travel), eased; and the choice. */
+  private dirK = 0;
+  private dirOn = false;
+  private dirP = 0;
+  /** How long the walk has qualified (it takes over after DIR_SETTLE s, so the first frames of a start decide nothing). */
+  private dirOnT = 0;
+  private readonly prevVel = new THREE.Vector3();
+  private readonly accel = new THREE.Vector3();
+  private readonly dirW = new Map<string, number>();
+  private readonly dirCycle = (k: string) => this.gait.get(k as Stride | DirKey)?.cycle ?? 0;
   /** Shared stride phase (0..1, left foot down at 0) that every stride loop follows, so blends never cross feet. */
   private strideP = 0;
   /** The floor under the feet: where they are when grounded, where they left it while in the air. */
@@ -92,6 +126,22 @@ export class PlayerModel {
   private sprintK = 0;
   private torso = 0;
   private flashT = 0;
+  /**
+   * Upper-body gesture (bandaging): its action holds only the chest-up tracks, so the legs keep walking under it. `k`
+   * is its share, eased; while it shows the gun is put away and the arms and head blend from the grip back to the clip
+   * (`gestureBones`, their clip pose kept in `gestureSnap` before the aim and hand IK run). A shot takes the gun back.
+   */
+  private gesture: THREE.AnimationAction | null = null;
+  private gestureK = 0;
+  private gestureHold = 0;
+  private gestureBones: THREE.Bone[] = [];
+  private readonly gestureSnap: THREE.Quaternion[] = [];
+  /**
+   * Killed by the horde: turn into one of them (MonsterTransformation, then the zombie idle) instead of falling.
+   * Game clears it for a death that is not a bite (a blast); reset() sets it again.
+   */
+  transformOnDeath = true;
+  private dying: 'death' | 'transform' = 'death';
   /** The survivor in use; its id is the grips.json character key. */
   survivor: SurvivorDef | null = null;
   private gunsLoaded = false;
@@ -153,20 +203,23 @@ export class PlayerModel {
     this.actions.clear();
     this.weights.clear();
     this.gait.clear();
+    const clipName = (key: ClipKey) => key === 'walkF' ? t.def.animations.walk : TURN_CLIP[key]
+      ?? ((DIR_KEYS as string[]).includes(key) ? DIR_CLIP[key as Exclude<DirKey, 'walkF'>] : t.def.animations[key as Exclude<ClipKey, DirKey | 'transform' | 'zombieIdle'>]);
     for (const key of CLIP_KEYS) {
-      const clip = t.clips.get(t.def.animations[key]);
+      let clip = t.clips.get(clipName(key));
       if (!clip) continue;
+      if (key === 'walkF') clip = clip.clone(); // its own action, on the directional walk's phase
       const a = this.mixer.clipAction(clip);
-      if (key === 'death' || key === 'jumpStart' || key === 'jumpLand') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
+      if (key === 'death' || key === 'transform' || key === 'jumpStart' || key === 'jumpLand') { a.setLoop(THREE.LoopOnce, 1); a.clampWhenFinished = true; }
       // the stride loops are driven by the shared phase, not by the mixer's clock
-      if ((STRIDES as string[]).includes(key)) a.timeScale = 0;
+      if ((STRIDES as string[]).includes(key) || (DIR_KEYS as string[]).includes(key)) a.timeScale = 0;
       a.setEffectiveWeight(0).play();
       this.actions.set(key, a);
       this.weights.set(key, 0);
     }
     this.lift.clear();
     for (const key of CLIP_KEYS) {
-      const name = t.def.animations[key];
+      const name = clipName(key);
       const l = t.lift.get(name);
       if (l !== undefined) this.lift.set(key, l);
     }
@@ -176,6 +229,33 @@ export class PlayerModel {
       const speed = g && g.speed > 0.2 ? g.speed : FALLBACK_SPEED[key];
       this.gait.set(key, { speed, cycle: speed * (clip?.duration ?? 1), phase: g?.phase ?? 0 });
     }
+    // the UAL2 steps: speed from the root-motion calibration scaled to this body, phase from the same
+    if (this.gait.has('walk')) this.gait.set('walkF', { ...this.gait.get('walk')! });
+    for (const key of DIR_KEYS) {
+      if (key === 'walkF') continue;
+      const clip = t.clips.get(DIR_CLIP[key]);
+      if (!clip) continue;
+      const speed = ual2Speed(clip.name, t.hips, t.def.scale);
+      this.gait.set(key, { speed, cycle: speed * clip.duration, phase: UAL2_CAL[clip.name]?.phase ?? 0 });
+    }
+    this.dirK = 0;
+    // the bandaging gesture: chest-up tracks only (spine1 and every bone under it)
+    const upper = new Set<string>();
+    this.bones.spine1.traverse((o) => upper.add(o.name));
+    const band = t.clips.get(SURVIVOR_BANDAGE);
+    this.gesture = null;
+    this.gestureK = 0;
+    if (band) {
+      const tracks = band.tracks.filter((tr) => tr.name.endsWith('.quaternion') && upper.has(tr.name.slice(0, tr.name.lastIndexOf('.'))));
+      this.gesture = this.mixer.clipAction(new THREE.AnimationClip(`${band.name}_upper`, band.duration, tracks));
+      this.gesture.setEffectiveWeight(0).play();
+    }
+    // the bones it gives back to the clip over the aim and the grip: neck, head and both arms from the collarbone down
+    this.gestureBones = [];
+    const keep = (o: THREE.Object3D) => o.traverse((c) => { if ((c as THREE.Bone).isBone) this.gestureBones.push(c as THREE.Bone); });
+    keep(this.bones.neck);
+    for (const h of ['left', 'right'] as const) keep(this.rig.arms[h].upper.parent!);
+    while (this.gestureSnap.length < this.gestureBones.length) this.gestureSnap.push(new THREE.Quaternion());
     for (const [id, g] of this.guns) g.group.scale.setScalar(t.def.weaponScale?.[id] ?? 1);
     this.enter('ground');
     this.weights.set('idle', 1);
@@ -193,7 +273,8 @@ export class PlayerModel {
   protected enter(mode: Mode) {
     this.mode = mode;
     this.modeT = 0;
-    const once: Partial<Record<Mode, ClipKey>> = { takeoff: 'jumpStart', land: 'jumpLand', dead: 'death' };
+    if (mode === 'dead') this.dying = this.transformOnDeath && this.actions.has('transform') && this.actions.has('zombieIdle') ? 'transform' : 'death';
+    const once: Partial<Record<Mode, ClipKey>> = { takeoff: 'jumpStart', land: 'jumpLand', dead: this.dying };
     const key = once[mode];
     if (key) this.actions.get(key)?.reset().play();
   }
@@ -210,6 +291,7 @@ export class PlayerModel {
 
   /** Fired a shot: recoil and a muzzle flash on the third-person gun. */
   shot(def: WeaponDef) {
+    this.gestureHold = GESTURE_HOLD;
     this.kick = Math.min(1, this.kick + (def.pellets > 1 ? 1 : 0.5));
     const g = this.guns.get(this.weapon);
     if (!g) return;
@@ -229,6 +311,8 @@ export class PlayerModel {
     this.floorY = this.root.position.y;
     this.turning = false;
     this.actions.get('death')?.stop();
+    this.actions.get('transform')?.stop();
+    this.transformOnDeath = true;
     for (const k of this.weights.keys()) this.weights.set(k, k === 'idle' ? 1 : 0);
     this.enter('ground');
   }
@@ -244,6 +328,11 @@ export class PlayerModel {
     const rightV = s.velocity.x * Math.cos(s.yaw) - s.velocity.z * Math.sin(s.yaw);
     const v = Math.hypot(fwdV, rightV);
     this.modeT += dt;
+    // where the velocity is heading (Player eases it toward the input at a fixed rate)
+    if (dt > 0) this.accel.lerp(_v2.subVectors(s.velocity, this.prevVel).setY(0).divideScalar(dt), 1 - Math.exp(-20 * dt));
+    this.prevVel.copy(s.velocity);
+    const wx = s.velocity.x + this.accel.x / WISH_RATE, wz = s.velocity.z + this.accel.z / WISH_RATE;
+    const wishF = -(wx * Math.sin(s.yaw) + wz * Math.cos(s.yaw)), wishR = wx * Math.cos(s.yaw) - wz * Math.sin(s.yaw);
 
     // state
     if (!s.alive) { if (this.mode !== 'dead') this.enter('dead'); }
@@ -288,12 +377,17 @@ export class PlayerModel {
       if (back) ang = angB;
       this.strideDir = back ? -1 : 1;
       // the hips turn at most LEG_YAW_RATE so a sharp change of direction is stepped through, not twisted over planted feet
-      const want = THREE.MathUtils.damp(this.legYaw, THREE.MathUtils.clamp(ang, -LEG_YAW_MAX, LEG_YAW_MAX), 10, dt);
+      // (toward the stride loops' angle, or the directional walk's, by its share)
+      const dir = this.directional(fwdV, rightV, wishF, wishR, s.sprinting, dt);
+      const goal = THREE.MathUtils.lerp(THREE.MathUtils.clamp(ang, -LEG_YAW_MAX, LEG_YAW_MAX), dir, this.dirK);
+      const want = THREE.MathUtils.damp(this.legYaw, goal, 10, dt);
       this.legYaw += THREE.MathUtils.clamp(want - this.legYaw, -LEG_YAW_RATE * dt, LEG_YAW_RATE * dt);
       this.feetYaw = s.yaw - this.legYaw;
       this.turning = false;
       this.standT = 0;
     } else if (this.mode === 'ground' || this.mode === 'land') {
+      // slowing through a stop or a reversal: the directional walk's weights still follow the way the body moves
+      if (this.mode === 'ground' && v > 0.05) this.directional(fwdV, rightV, wishF, wishR, s.sprinting, dt);
       this.standT += dt;
       const rel = wrapAngle(s.yaw - this.feetYaw);
       if (!this.turning && (Math.abs(rel) > TURN_LIMIT || (this.standT > 1.2 && Math.abs(rel) > 0.35))) {
@@ -311,6 +405,9 @@ export class PlayerModel {
       this.legYaw = THREE.MathUtils.damp(this.legYaw, 0, 6, dt);
       this.feetYaw = s.yaw - this.legYaw;
     }
+
+    // off the ground the stride loops take over; standing (a stop, a reversal) keeps the choice made while moving
+    if (this.mode !== 'ground') { this.dirOn = false; this.dirOnT = 0; this.dirK = THREE.MathUtils.damp(this.dirK, 0, 12, dt); if (this.dirK < 0.01) this.dirK = 0; }
 
     // turn steps: the idle pose does not step, so while turning in place each foot is lifted and carried in turn;
     // a step in progress finishes after the turn ends
@@ -334,7 +431,13 @@ export class PlayerModel {
     // stepping around in place: a short, low-weight stride
     const vStride = this.turning && standing ? 0.6 : v;
     switch (this.mode) {
-      case 'dead': target.set('death', 1); rate = 8; break;
+      case 'dead': {
+        if (this.dying === 'death') { target.set('death', 1); rate = 8; break; }
+        // the turn, then standing as one of them: a slow crossfade (the two poses are ~32° apart, audit)
+        const len = this.actions.get('transform')!.getClip().duration;
+        if (this.modeT < len * TURN_HANDOFF) { target.set('transform', 1); rate = 8; } else { target.set('zombieIdle', 1); rate = 3; }
+        break;
+      }
       case 'takeoff': target.set('jumpStart', 1); rate = 22; break;
       case 'air': target.set('jump', 1); rate = 12; break;
       case 'land': {
@@ -347,44 +450,110 @@ export class PlayerModel {
         rate = 25;
         break;
       }
-      default: this.strideWeights(vStride, s.sprinting, target); rate = this.modeT < 0.25 ? 14 : 10;
+      default: {
+        this.strideWeights(vStride, s.sprinting, target);
+        rate = this.modeT < 0.25 ? 14 : 10;
+        if (this.dirK > 1e-3) {
+          // the directional walk's share: its loops by the eight-way weights, with idle below their own pace
+          const m = THREE.MathUtils.clamp(vStride / Math.max(0.1, this.dirSpeed), 0, 1);
+          for (const k of CLIP_KEYS) target.set(k, target.get(k)! * (1 - this.dirK));
+          target.set('idle', target.get('idle')! + this.dirK * (1 - m));
+          for (const [k, w] of this.dirW) target.set(k as ClipKey, target.get(k as ClipKey)! + this.dirK * m * w);
+        }
+      }
     }
     let sum = 0;
     for (const k of CLIP_KEYS) {
       if (!this.actions.has(k)) continue;
-      const w = THREE.MathUtils.damp(this.weights.get(k) ?? 0, target.get(k)!, rate, dt);
+      // the directional walk's loops follow the travel direction closely: a lagging side-step would step the old way
+      const w = THREE.MathUtils.damp(this.weights.get(k) ?? 0, target.get(k)!, (DIR_KEYS as string[]).includes(k) ? Math.max(rate, 25) : rate, dt);
       this.weights.set(k, w);
       sum += w;
     }
     for (const [k, a] of this.actions) a.setEffectiveWeight(sum > 1e-6 ? this.weights.get(k)! / sum : k === 'idle' ? 1 : 0);
 
-    // shared stride phase
+    // stride phases: the stride loops' (by their blended cycle; backward when backpedalling) and the directional
+    // walk's (by its distance per loop along the travel; always forward, Walk_Bwd steps back by itself)
     let wsum = 0, cyc = 0;
     for (const k of STRIDES) { const w = this.weights.get(k) ?? 0; wsum += w; cyc += w * this.gait.get(k)!.cycle; }
     if (wsum > 1e-4) this.strideP = fract(this.strideP + this.strideDir * vStride / (cyc / wsum) * dt);
+    if (this.dirWeightSum() > 1e-4) this.dirP = fract(this.dirP + vStride / this.dirPerLoop * dt);
     for (const k of STRIDES) {
       const a = this.actions.get(k);
       if (a) a.time = fract(this.strideP + this.gait.get(k)!.phase) * a.getClip().duration;
     }
+    for (const k of DIR_KEYS) {
+      const a = this.actions.get(k), g = this.gait.get(k);
+      if (a && g) a.time = fract(this.dirP + g.phase) * a.getClip().duration;
+    }
+  }
+
+  /** Directional walk at the walking end: its pace and distance per loop along the travel, set by directional(). */
+  private dirSpeed = 1;
+  private dirPerLoop = 1;
+  private dirWeightSum() { let s = 0; for (const k of DIR_KEYS) s += this.weights.get(k) ?? 0; return s; }
+
+  /**
+   * The directional walk for travel (fwdV, rightV) at speed v: updates its share (dirK) from the pace the clips would
+   * need, its weights, and returns its leg turn (rad, + = right, this class's convention).
+   */
+  private directional(fwdV: number, rightV: number, wishF: number, wishR: number, sprinting: boolean, dt: number) {
+    let want = 0, legYaw = 0;
+    if (DIR_KEYS.every((k) => this.actions.has(k))) {
+      // the choice: the pace the walk would need at the speed and direction the body is heading for
+      const pace = (f: number, r: number, out: Map<string, number>) => {
+        const res = directionalWeights(-Math.atan2(r, f), DIR_SET, out, this.dirCycle); // + = left there
+        let rate = 0;
+        for (const [k, w] of out) rate += w / this.actions.get(k as ClipKey)!.getClip().duration;
+        return { res, perLoop: Math.max(0.05, res.speed), speed: rate * Math.max(0.05, res.speed) };
+      };
+      const wish = pace(wishF, wishR, _wishW);
+      const fits = !sprinting && Math.hypot(wishF, wishR) / Math.max(0.05, wish.speed) < DIR_CADENCE[this.dirOn ? 1 : 0];
+      this.dirOnT = fits ? this.dirOnT + dt : 0;
+      const on = fits && (this.dirOn || this.dirOnT >= DIR_SETTLE);
+      // taking over: start on the stride loops' phase, so the forward walk (the same clip) carries on unbroken
+      if (on && !this.dirOn && this.dirK < 0.05) this.dirP = this.strideP;
+      if (!on && this.dirOn && this.dirK > 0.95) this.strideP = this.dirP;
+      this.dirOn = on;
+      want = on ? 1 : 0;
+      // the pose: the actual travel
+      const now = pace(fwdV, rightV, this.dirW);
+      this.dirPerLoop = now.perLoop;
+      this.dirSpeed = now.speed;
+      legYaw = -now.res.legYaw;
+    } else this.dirOn = false;
+    // in quickly; out faster still (the stride loops take over turning the legs toward the travel, and a long mix of
+    // the two would step two ways at once)
+    this.dirK = THREE.MathUtils.damp(this.dirK, want, want > this.dirK ? 16 : 30, dt);
+    if (Math.abs(this.dirK - want) < 0.01) this.dirK = want;
+    if (this.dirK < 1e-3) this.dirW.clear();
+    return legYaw;
   }
 
   /** Debug and QA: the blend and stride state. */
   get locoState() {
     return {
-      mode: this.mode, turning: this.turning, lockReleases: this.lockReleases, legYaw: this.legYaw, strideP: this.strideP,
-      weights: Object.fromEntries(this.weights), gait: Object.fromEntries(this.gait),
+      mode: this.mode, turning: this.turning, lockReleases: this.lockReleases, legYaw: this.legYaw, strideP: this.strideP, dirK: this.dirK,
+      weights: Object.fromEntries(this.weights), gait: Object.fromEntries(this.gait), gesture: +this.gestureK.toFixed(2),
     };
   }
 
   update(dt: number, s: {
     position: THREE.Vector3; yaw: number; pitch: number; velocity: THREE.Vector3; onGround: boolean; sprinting: boolean; alive: boolean;
-    reloadK: number; switchK?: number;
+    reloadK: number; switchK?: number; bandaging?: boolean;
   }) {
     if (!this.loaded || !this.model) return;
     this.root.position.copy(s.position);
     this.root.rotation.y = s.yaw;
 
     this.locomotion(dt, s);
+    // the gesture's share k is its weight against the locomotion's 1 on the chest-up bones: w = k / (1 - k)
+    this.gestureHold = Math.max(0, this.gestureHold - dt);
+    const wantG = s.bandaging && this.gestureHold <= 0 && (this.mode === 'ground' || this.mode === 'land') && !this.raw ? 1 : 0;
+    this.gestureK = THREE.MathUtils.damp(this.gestureK, wantG, GESTURE_RATE, dt);
+    if (this.gestureK < 0.005) this.gestureK = 0;
+    const gk = Math.min(this.gestureK, 0.995);
+    this.gesture?.setEffectiveWeight(gk / (1 - gk));
     this.rest.apply();
     this.mixer.update(dt);
     this.root.updateMatrixWorld(true);
@@ -410,7 +579,9 @@ export class PlayerModel {
       h.updateMatrixWorld(true);
     }
     if (this.mode === 'dead') { this.guns.get(this.weapon)!.group.visible = false; return; }
-    this.guns.get(this.weapon)!.group.visible = true;
+    // the gun goes away while the hands bandage
+    this.guns.get(this.weapon)!.group.visible = gk < GESTURE_GUN;
+    if (gk > 0) for (let i = 0; i < this.gestureBones.length; i++) this.gestureSnap[i].copy(this.gestureBones[i].quaternion);
 
     const B = this.bones;
     // legs follow the movement direction, the torso stays on the aim
@@ -429,12 +600,12 @@ export class PlayerModel {
     // bend the spine and head with the aim pitch
     _right.set(1, 0, 0).applyQuaternion(this.root.quaternion);
     for (const [bone, k] of [[B.spine1, 0.25], [B.spine2, 0.25], [B.neck, 0.2], [B.head, 0.2]] as const) {
-      rotateWorld(bone, _q1.setFromAxisAngle(_right, s.pitch * k));
+      rotateWorld(bone, _q1.setFromAxisAngle(_right, s.pitch * k * (1 - gk)));
     }
 
     // bladed stance for long guns: the chest turns toward the shooting side, the head stays on the aim
     const grip0 = grips.resolve(this.gripId, this.weapon);
-    this.torso = THREE.MathUtils.damp(this.torso, THREE.MathUtils.degToRad(grip0.hold.torso ?? 0), 8, dt);
+    this.torso = THREE.MathUtils.damp(this.torso, THREE.MathUtils.degToRad(grip0.hold.torso ?? 0) * (1 - gk), 8, dt);
     if (Math.abs(this.torso) > 1e-4) {
       _q1.setFromAxisAngle(_up, -this.torso * 0.5);
       rotateWorld(B.spine1, _q1);
@@ -462,16 +633,26 @@ export class PlayerModel {
     // recoil shoves the gun back along its bore; the hands ride it
     g.position.add(_v4.set(0, 0, this.kick * 0.05).applyQuaternion(g.quaternion));
     g.updateMatrixWorld(true);
-    this.rig.pose({ weapon: g, grip, body: this.root.quaternion, reload: s.reloadK });
+    if (gk < 0.995) this.rig.pose({ weapon: g, grip, body: this.root.quaternion, reload: s.reloadK });
+    // the gesture's share of the arms and head: back from the aim and the grip toward its own pose
+    if (gk > 0) for (let i = 0; i < this.gestureBones.length; i++) this.gestureBones[i].quaternion.slerp(this.gestureSnap[i], gk);
     this.gripDebug.update(this.rig, `third person · ${this.weapon}`);
 
     if (this.flashT > 0 && (this.flashT -= dt) <= 0) gun.flash.visible = false;
   }
 }
 
+/** Gesture crossfade rate (1/s; 0.25 s to most of the way, the audit's idle-to-bandage blend), the share above which
+ * the gun is put away, and how long a shot keeps the gun up before a bandaging gesture comes back (s). */
+const GESTURE_RATE = 9;
+/** Share of MonsterTransformation played before the zombie idle takes over (its last frames return to a human idle). */
+const TURN_HANDOFF = 0.82;
+const GESTURE_GUN = 0.35;
+const GESTURE_HOLD = 0.8;
 /** Where in Jump_Start the take-off begins (the clip opens with a crouch the game's instant jump has no time for). */
 const TAKEOFF_AT = 0.35;
 const _target = new Map<ClipKey, number>();
+const _wishW = new Map<string, number>();
 const fract = (x: number) => x - Math.floor(x);
 const wrapAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const _up = new THREE.Vector3(0, 1, 0);

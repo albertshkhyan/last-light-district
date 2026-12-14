@@ -33,6 +33,12 @@ const files = [
     [`characters/survivors/rigged/${n}_lite.glb`, `models/survivors/${n}_lite.glb`],
     [`characters/survivors/rigged/portraits/${n}.png`, `ui/survivors/${n}.webp`, 'portrait'],
   ]),
+  // survivor rig overhaul (qa/rig-m1): joints refitted onto the body and re-skinned by scripts/blender/refit_survivor.py.
+  // Versioned next to the v1 files, which stay as the baseline; survivors.ts picks which one each survivor loads.
+  ...['plaid_jacket_v2'].flatMap((n) => [
+    [`characters/survivors/rigged_v2/${n}.glb`, `models/survivors/${n}.glb`],
+    [`characters/survivors/rigged_v2/${n}_lite.glb`, `models/survivors/${n}_lite.glb`],
+  ]),
   ['characters/survivors/rigged/ual2_select.glb', 'models/player/ual2_select.glb'],
   ['props/polyhaven_cc0/portable_generator.glb', 'models/props/generator.glb'],
   ['props/polyhaven_cc0/plastic_jerrycan.glb', 'models/props/jerrycan.glb'],

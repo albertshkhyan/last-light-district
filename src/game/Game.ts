@@ -20,7 +20,7 @@ import { SurvivorAssets } from './SurvivorAssets';
 import { loadSelectedSurvivor, resolveMods, saveSelectedSurvivor, type Modifiers, type SurvivorDef } from './survivors';
 import { Tutorial } from './Tutorial';
 import { Weapons } from './Weapons';
-import { Zombie, ZombieManager, type HitRegion } from './Zombies';
+import { Zombie, ZombieManager, type HitRegion, type RiseMode } from './Zombies';
 
 type State = 'loading' | 'menu' | 'select' | 'playing' | 'paused' | 'gameover';
 
@@ -279,6 +279,7 @@ export class Game {
     };
     this.weapons.onSwitch = (def) => this.hud.toast(def.name, 0.9);
     this.zombies.onAttack = (z) => this.zombieHitsPlayer(z);
+    this.zombies.onEmerge = (z, stage) => this.effects.emerge(z.position, stage);
     this.player.onStep = () => this.audio.play(STEPS, { volume: this.player.sprinting ? 0.35 : 0.22, pitchVar: 0.08 });
   }
 
@@ -638,10 +639,12 @@ export class Game {
   private spawnOne(kind: ZombieKind): boolean {
     const pp = this.player.position;
     let pos: THREE.Vector3 | null = null;
-    let rise = false;
+    let rise: RiseMode = false;
     if (Math.random() < 0.35 && kind !== 'brute') {
-      pos = this.level.randomOpenPoint(pp, 16);
-      rise = !!pos;
+      // clawing up out of the broken ground by a rubble pile, else getting up off the street
+      pos = this.level.emergePoint(pp, 16);
+      rise = pos ? 'emerge' : false;
+      if (!pos) { pos = this.level.randomOpenPoint(pp, 16); rise = !!pos; }
     }
     if (!pos) {
       const far = this.level.edgeSpawns.filter((s) => s.distanceTo(pp) > 18);
@@ -735,7 +738,7 @@ export class Game {
       this.hud.flashDamage();
       this.audio.play(['hurt_1', 'hurt_2', 'hurt_3'], { volume: 0.6 });
       this.player.velocity.addScaledVector(this.player.position.clone().sub(at).setY(0).normalize(), 7 * k);
-      if (!this.player.alive) this.gameOver();
+      if (!this.player.alive) { this.body.transformOnDeath = false; this.gameOver(); }
     }
     // nearby barrels go up a moment later
     for (const o of this.level.explosives) {
@@ -855,7 +858,7 @@ export class Game {
     for (const kind of this.pickups.update(dt, this.player.position)) {
       this.audio.play('pickup', { volume: 0.7 });
       if (kind === 'ammo') { this.weapons.addAmmo(this.mods.ammoPickup); this.hud.toast('+ Ammo'); }
-      else { this.player.heal(35 * this.mods.medkitHeal); this.hud.toast('+ Health'); }
+      else { this.player.bandage(35 * this.mods.medkitHeal); this.hud.toast('+ Health'); }
     }
 
     // low-health heartbeat
@@ -878,7 +881,7 @@ export class Game {
     this.body.setWeapon(w.current);
     this.body.update(dt, {
       position: p.position, yaw: p.yaw, pitch: p.pitch, velocity: p.velocity, onGround: p.onGround, sprinting: p.sprinting,
-      alive: p.alive, reloadK: w.reloadK, switchK: w.switchK,
+      alive: p.alive, reloadK: w.reloadK, switchK: w.switchK, bandaging: p.bandaging,
     });
   }
 

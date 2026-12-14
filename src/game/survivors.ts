@@ -60,6 +60,8 @@ export interface SkeletonDef {
   toes: [string, string];
   /** Roll references for the retarget (see retargetClips): target bone -> [joint a, joint b, weight]. */
   twist?: Record<string, [string, string, number?]>;
+  /** Aim points for the retarget (see retargetClips): target bone -> joints whose mean it points at, instead of its first child. */
+  aim?: Record<string, string[]>;
 }
 
 /** UAL clip names a survivor plays. Locomotion and death come from UAL1 (models/player/ual1.glb). */
@@ -137,6 +139,9 @@ export const UAL_SKELETON: SkeletonDef = {
       ...Object.values(UAL_FINGER).flatMap((f) => [1, 2, 3].map((j) => [`${f}_0${j}_${s}`, ref])),
     ];
   })),
+  // A hand's first mapped child is the thumb: aimed at it, every clip turned the hand ~30 degrees (palm and wrist).
+  // The middle knuckle is the hand's long axis (third metacarpal); the knuckle line above still sets its roll.
+  aim: { hand_l: ['middle_01_l'], hand_r: ['middle_01_r'] },
 };
 
 const UAL_ANIMS: AnimationSet = {
@@ -167,7 +172,10 @@ export const SURVIVORS: SurvivorDef[] = [
     id: 'defender', name: 'The Defender', className: 'Defender', grip: 'defender',
     tagline: 'Holds the line when it breaks',
     bio: 'Stands between the horde and everyone else. Heavier on the feet, but takes a beating that would drop anyone else.',
+    // V2: the same body and 65-bone skeleton with its joints fitted to the mesh and re-skinned
+    // (scripts/blender/refit_survivor.py; v1 kept as plaid_jacket.glb). The portrait is unchanged.
     ...meshy('plaid_jacket'),
+    model: 'models/survivors/plaid_jacket_v2.glb', modelLite: 'models/survivors/plaid_jacket_v2_lite.glb',
     mods: { maxHealth: 1.3, damageTaken: 0.85, moveSpeed: 0.95 },
     passives: [
       { name: 'Hardened', text: '+30% maximum health.' },

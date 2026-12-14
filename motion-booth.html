@@ -4,14 +4,30 @@
   <meta charset="UTF-8" />
   <title>Motion booth · Last Light District (dev)</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #07080b; overflow: hidden; font: 13px/1.3 ui-monospace, Menlo, monospace; color: #e8e8e8; }
+    html, body { margin: 0; height: 100%; background: #07080b; overflow: hidden; font: 12px/1.3 ui-monospace, Menlo, monospace; color: #e8e8e8; }
     canvas { display: block; }
-    #cap { position: fixed; left: 14px; top: 10px; text-shadow: 0 1px 2px #000; }
+    #cap { position: fixed; left: 14px; top: 10px; right: 300px; text-shadow: 0 1px 2px #000; pointer-events: none; }
     #cap b { color: #ffb36b; }
+    #panel { position: fixed; right: 0; top: 0; bottom: 0; width: 280px; overflow-y: auto; padding: 8px 10px; box-sizing: border-box;
+      background: rgba(12, 14, 18, 0.88); border-left: 1px solid #262a31; }
+    #panel label { display: flex; align-items: center; gap: 6px; margin: 4px 0; }
+    #panel select, #panel input[type=number] { flex: 1; min-width: 0; background: #1a1d23; color: #e8e8e8; border: 1px solid #333842; font: inherit; }
+    #panel input[type=range] { flex: 1; min-width: 0; }
+    #panel fieldset { border: 1px solid #2a2e36; margin: 8px 0; padding: 4px 8px; }
+    #panel legend { color: #ffb36b; }
+    #panel button { background: #262a32; color: #e8e8e8; border: 1px solid #3a3f4a; font: inherit; cursor: pointer; }
+    #readout { position: fixed; left: 14px; bottom: 10px; right: 300px; max-height: 40vh; overflow-y: auto; text-shadow: 0 1px 2px #000; }
+    #readout table { border-collapse: collapse; background: rgba(7, 8, 11, 0.6); }
+    #readout td, #readout th { padding: 1px 8px; text-align: left; white-space: nowrap; }
+    #readout th { color: #9aa3b2; font-weight: normal; }
+    #readout .bad { color: #ff6b5f; }
+    #readout .m { color: #7d8594; margin-top: 3px; }
   </style>
 </head>
 <body>
   <div id="cap"></div>
+  <div id="panel"></div>
+  <div id="readout"></div>
   <script type="module" src="/src/lab/motionBooth.ts"></script>
 </body>
 </html>

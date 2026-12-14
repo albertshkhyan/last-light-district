@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
+import { SURVIVOR_UAL2 } from './anim/sets';
+import { hipHeight, retargetUal2, UAL2_FILE } from './anim/Ual2';
 import type { Assets } from './Assets';
 import { measureGait, measureLift, type Gait } from './Gait';
 import { retargetClips } from './Rig';
@@ -17,6 +19,8 @@ export interface SurvivorTemplate {
   gait: Map<string, Gait>;
   /** Hips lift (m) per clip name that puts its lowest foot on the ground (see Gait.sampleGait). */
   lift: Map<string, number>;
+  /** Hips height in the bind pose (m, before the survivor's scale): the scale of its UAL2 loop speeds. */
+  hips: number;
   /** Approximate GPU bytes of its textures (for the QA report). */
   textureBytes: number;
 }
@@ -99,13 +103,16 @@ export class SurvivorAssets {
       const target = SkeletonUtils.clone(scene);
       const baked = retargetClips({
         source: src.scene, sourceRefClip: ref, clips: pick, target,
-        map: def.skeleton.retarget, hips: def.skeleton.hips, arms: def.skeleton.arms, twist: def.skeleton.twist,
+        map: def.skeleton.retarget, hips: def.skeleton.hips, arms: def.skeleton.arms, twist: def.skeleton.twist, aim: def.skeleton.aim,
       });
       for (let i = 0; i < baked.length; i++) {
         baked[i].name = pick[i].name.replace(/\.\d+$/, '');
         clips.set(baked[i].name, baked[i]);
       }
     }
+    // UAL2 side-steps and backpedal from the shared clip file (without it the legs turn toward the travel, as before)
+    const ual2 = await this.assets.gltf(UAL2_FILE).catch(() => null);
+    if (ual2) for (const [n, c] of retargetUal2(ual2, scene, SURVIVOR_UAL2, def.skeleton.twist, def.skeleton.aim)) clips.set(n, c);
     const missing = [...want].filter((n) => !clips.has(n));
     if (missing.length) console.warn(`survivor ${def.id}: clips not found`, missing);
     // measure the loops on this body: its legs set the stride, so the speeds differ per survivor
@@ -116,11 +123,11 @@ export class SurvivorAssets {
       const g = clip && measureGait(scene, clip, K.feet, K.hips[0], K.toes);
       if (g) { gait.set(clip.name, g); lift.set(clip.name, g.lift); }
     }
-    for (const key of ['idle', 'jumpLand'] as const) {
-      const clip = clips.get(def.animations[key]);
+    for (const name of [def.animations.idle, def.animations.jumpLand, ...SURVIVOR_UAL2]) {
+      const clip = clips.get(name);
       if (clip) lift.set(clip.name, measureLift(scene, clip, K.feet, K.hips[0], K.toes));
     }
-    return { def, scene, clips, gait, lift, textureBytes };
+    return { def, scene, clips, gait, lift, hips: hipHeight(scene, K.hips[0]), textureBytes };
   }
 
   /** A posable copy of the survivor, scaled and turned so its -Z faces forward, inside a group at the feet. */

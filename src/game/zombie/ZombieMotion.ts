@@ -11,11 +11,16 @@
  *   twitches  short jerks of the head, shoulders and arms on a schedule drawn from the zombie's seed
  *   feet      foot locking (no sliding), near and medium distance only
  *
+ * Moving in a direction other than the facing (eight-way locomotion, see anim/DirectionalBlend.ts): the legs and pelvis
+ * turn by `legYaw` under a torso that keeps facing, and the leg terms (stride, drag, the knee pole of the foot lock)
+ * work in the legs' frame, the torso, arms and look in the body's.
+ *
  * Every rotation is applied in world space about the body's own axes and kept inside joint limits (the clamps below),
  * and every random choice comes from the zombie's seed, so a zombie moves the same way every time it is seen.
  * Nothing is re-randomised per frame: the "noise" is a deterministic function of the seed and the clock.
  */
 import * as THREE from 'three';
+import { applyLegYaw } from '../anim/DirectionalBlend';
 import { FootLock } from '../FootLock';
 import { rotateWorld, setWorldQuat, solveTwoBone } from '../Rig';
 import { hash, NEUTRAL, rng, type Style, type ZombieProfile } from './variation';
@@ -42,6 +47,9 @@ export interface MotionInput {
   lod: 0 | 1 | 2;
   /** On its feet and walking or standing (foot locking applies). */
   grounded: boolean;
+  /** Eight-way locomotion: hips turn of the legs (rad, + = left) and the forward loop's share of the blend (default 1). */
+  legYaw?: number;
+  forward?: number;
 }
 
 export class ZombieMotion {
@@ -149,6 +157,12 @@ export class ZombieMotion {
     const L = _L.crossVectors(U, F).normalize();
     const p = i.phase, tau = Math.PI * 2;
     const far = i.lod === 2;
+    // the legs' frame: turned by the directional blend's hips turn (the same as the body's when walking forward)
+    const legYaw = this.crawl < 0.5 ? i.legYaw ?? 0 : 0;
+    if (Math.abs(legYaw) > 1e-4) applyLegYaw(this.b.pelvis, [this.b.spine_01, this.b.spine_02, this.b.spine_03], legYaw);
+    const Fl = _Fl.copy(F).applyAxisAngle(U, legYaw), Ll = _Ll.crossVectors(U, Fl).normalize();
+    // stride and drag shape a forward walk: they fade out as side-steps and back-steps take over
+    const fw = i.forward ?? 1;
 
     if (this.crawl < 0.999 && !far) {
       // ---------------------------------------------------------- hips
@@ -162,7 +176,7 @@ export class ZombieMotion {
       roll += side * S.limp * D(7) * hurtSwing;
       roll += this.stumbleSide * S.sway * 1.5 * stumble;
       roll = clamp(roll, -LIMIT.pelvisRoll, LIMIT.pelvisRoll);
-      if (Math.abs(roll) > 1e-4) rotateWorld(this.b.pelvis, _q.setFromAxisAngle(F, roll));
+      if (Math.abs(roll) > 1e-4) rotateWorld(this.b.pelvis, _q.setFromAxisAngle(Fl, roll));
 
       // ---------------------------------------------------------- legs
       for (const s of [1, -1]) {
@@ -170,19 +184,19 @@ export class ZombieMotion {
         const foot = s > 0 ? this.b.foot_l : this.b.foot_r;
         // stride length: scale the thigh's swing about straight down (the cadence is scaled to match)
         const dThigh = dir(thigh, calf, _v1);
-        const swing = Math.atan2(dThigh.dot(F), -dThigh.dot(U));
-        let pitch = -swing * (P.stride - 1);
+        const swing = Math.atan2(dThigh.dot(Fl), -dThigh.dot(U));
+        let pitch = -swing * (P.stride - 1) * fw;
         // the dragged leg: barely lifted in its swing, knee straight, toes down and scraping
-        const own = s === S.dragSide ? S.drag : 0;
+        const own = s === S.dragSide ? S.drag * fw : 0;
         const legSwing = bump(fract(p + (s > 0 ? 0 : 0.5)), 0.5, 1);
         if (own > 0) pitch += own * D(18) * legSwing;
-        if (Math.abs(pitch) > 1e-4) rotateWorld(thigh, _q.setFromAxisAngle(L, clamp(pitch, -LIMIT.thigh, LIMIT.thigh)));
+        if (Math.abs(pitch) > 1e-4) rotateWorld(thigh, _q.setFromAxisAngle(Ll, clamp(pitch, -LIMIT.thigh, LIMIT.thigh)));
         // a limping knee stays stiff; a dragged one nearly straight
         const stiff = (s === side ? S.limp * 0.55 : 0) + own * 0.75 * legSwing;
         if (stiff > 0.01) unbend(thigh, calf, foot, 1 - Math.min(0.9, stiff));
-        if (own > 0) rotateWorld(foot, _q.setFromAxisAngle(L, own * LIMIT.foot * legSwing));
+        if (own > 0) rotateWorld(foot, _q.setFromAxisAngle(Ll, own * LIMIT.foot * legSwing));
         // heavy: feet a little wider apart
-        if (S.heavy > 0.01) rotateWorld(thigh, _q.setFromAxisAngle(F, -s * S.heavy * D(5)));
+        if (S.heavy > 0.01) rotateWorld(thigh, _q.setFromAxisAngle(Fl, -s * S.heavy * D(5)));
       }
 
       // ---------------------------------------------------------- torso
@@ -215,7 +229,7 @@ export class ZombieMotion {
     }
 
     if (this.crawl > 0.001) this.crawlPose(dt, i, F, L, U);
-    else if (i.lod < 2) this.feet.update(dt, i.grounded, this.root.position.y, F, this.root.scale.x, i.speed);
+    else if (i.lod < 2) this.feet.update(dt, i.grounded, this.root.position.y, Fl, this.root.scale.x, i.speed);
   }
 
   /**
@@ -407,7 +421,7 @@ function bump(x: number, a: number, b: number) {
 }
 const fract = (x: number) => x - Math.floor(x);
 
-const _U = new THREE.Vector3(), _F = new THREE.Vector3(), _L = new THREE.Vector3();
+const _U = new THREE.Vector3(), _F = new THREE.Vector3(), _L = new THREE.Vector3(), _Fl = new THREE.Vector3(), _Ll = new THREE.Vector3();
 const _v1 = new THREE.Vector3(), _v2 = new THREE.Vector3(), _v3 = new THREE.Vector3(), _v4 = new THREE.Vector3(), _v5 = new THREE.Vector3();
 const _p = new THREE.Vector3(), _look = new THREE.Vector3();
 const _q = new THREE.Quaternion(), _id = new THREE.Quaternion(), _t = new THREE.Quaternion(), _target = new THREE.Quaternion();

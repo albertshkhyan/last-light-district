@@ -9,6 +9,11 @@
  *   crowd   24 zombies of every kind walking at the camera on an endless floor, turning every few seconds
  *   injury  a row of zombies taking scripted hits: limp, dragged foot, crawl, broken arm, critical, knock-down
  *   lod     zombies from 5 m to 60 m, labelled with their animation level of detail, with update timings
+ *   engage  a player strafing on a slow circle and ten zombies closing in from all sides: eight-way locomotion (facing
+ *           the player while side-stepping a neighbour, stepping round one in the way, backing off after a swing,
+ *           shuffling round while the next swing recovers). Labels: travel angle from the facing, leg turn, main loop.
+ *   emerge  eight zombies coming up round the player one after another: left the old get-up (Rise), right clawing up
+ *           out of the ground (Zombie_Spawn) with the cracked earth, clods and dust, facing the player as they come out.
  * Other: ?seed=1 (a different, still reproducible horde), ?labels=0, ?variant=limp_l (force one style).
  */
 import * as THREE from 'three';
@@ -16,14 +21,15 @@ import { Assets } from '../game/Assets';
 import type { Audio } from '../game/Audio';
 import { ZOMBIE_KINDS, type ZombieKind } from '../game/config';
 import type { Level } from '../game/Level';
+import { Effects } from '../game/Effects';
 import { type HitRegion, type Zombie, ZombieManager } from '../game/Zombies';
 import type { VariantId } from '../game/zombie/variation';
 import { ZombieManager as BeforeManager } from './ZombiesBefore';
 
 const q = new URLSearchParams(location.search);
-const SCENE = (q.get('scene') ?? 'crowd') as 'crowd' | 'injury' | 'lod';
+const SCENE = (q.get('scene') ?? 'crowd') as 'crowd' | 'injury' | 'lod' | 'engage' | 'emerge';
 const LABELS = q.get('labels') !== '0';
-const DURATION = Number(q.get('duration') ?? (SCENE === 'injury' ? 22 : SCENE === 'lod' ? 14 : 24));
+const DURATION = Number(q.get('duration') ?? (SCENE === 'injury' ? 22 : SCENE === 'lod' || SCENE === 'emerge' ? 14 : 24));
 
 // a level with no walls: the zombies walk on open ground
 const level = {
@@ -61,6 +67,12 @@ function makeScene() {
   return scene;
 }
 const scenes = [makeScene(), makeScene()];
+/** The player stand-in (engage scene). */
+const players = scenes.map((sc) => {
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry(0.3, 1.1, 4, 12), new THREE.MeshStandardMaterial({ color: 0x3f8cff, roughness: 0.6 }));
+  m.castShadow = true; m.visible = SCENE === 'engage' || SCENE === 'emerge'; sc.add(m);
+  return m;
+});
 const cameras = [0, 1].map(() => new THREE.PerspectiveCamera(SCENE === 'lod' ? 40 : 38, 1, 0.1, 200));
 const camera = cameras[1];
 /** Where each side's crowd is (median position): its camera follows it. */
@@ -73,6 +85,16 @@ after.seed = Number(q.get('seed') ?? 1);
 after.forceVariant = (q.get('variant') as VariantId) || null;
 scenes[0].add(before.root);
 scenes[1].add(after.root);
+/** Emerge scene: the game's effects on the right, and every beat logged (time, slot, stage). */
+const fx = new Effects(assets);
+scenes[1].add(fx.root);
+const emerges: { t: number; slot: number; stage: number; k: number }[] = [];
+after.onEmerge = (z, stage) => {
+  fx.emerge(z.position, stage);
+  const slot = slots.findIndex((s) => s.a === z);
+  emerges.push({ t: +t.toFixed(2), slot, stage, k: +((t - slot * EMERGE_GAP) / 2.83).toFixed(2) });
+};
+const EMERGE_GAP = 0.6;
 
 interface Slot { kind: ZombieKind; model: string; pos: THREE.Vector3; b?: { position: THREE.Vector3 }; a?: Zombie }
 const slots: Slot[] = [];
@@ -88,19 +110,33 @@ function layout() {
   } else if (SCENE === 'injury') {
     const list: [ZombieKind, string][] = [['walker', W[0]], ['walker', W[1]], ['walker', W[2]], ['walker', W[3]], ['runner', R[0]], ['walker', W[4]]];
     list.forEach(([kind, model], i) => slots.push({ kind, model, pos: new THREE.Vector3((i - 2.5) * 2.0, 0, 9) }));
+  } else if (SCENE === 'engage') {
+    const list: [ZombieKind, string][] = [
+      ...W.slice(0, 6).map((m) => ['walker', m] as [ZombieKind, string]), ['runner', R[0]], ['runner', R[1 % R.length]], ['brute', B[0]], ['walker', W[6 % W.length]],
+    ];
+    list.forEach(([kind, model], i) => {
+      const a = (i / list.length) * Math.PI * 2;
+      slots.push({ kind, model, pos: new THREE.Vector3(Math.sin(a) * 9, 0, Math.cos(a) * 9) });
+    });
+  } else if (SCENE === 'emerge') {
+    const list: [ZombieKind, string][] = [...W.slice(0, 6).map((m) => ['walker', m] as [ZombieKind, string]), ['runner', R[0]], ['runner', R[1 % R.length]]];
+    list.forEach(([kind, model], i) => {
+      const a = (i / list.length) * Math.PI * 2 + 0.3;
+      slots.push({ kind, model, pos: new THREE.Vector3(Math.sin(a) * 7, 0, Math.cos(a) * 7) });
+    });
   } else {
     [5, 10, 16, 24, 34, 46, 60].forEach((d, i) => slots.push({ kind: 'walker', model: W[i % W.length], pos: new THREE.Vector3((i % 2 ? 1 : -1) * 1.2, 0, d) }));
   }
 }
 
 /** Old spawn picks a random model: make its "random" pick the slot's model, so both sides show the same bodies. */
-function spawnBefore(s: Slot) {
+function spawnBefore(s: Slot, rise = false) {
   const ready = ZOMBIE_KINDS[s.kind].models;
   const idx = ready.indexOf(s.model);
   const rnd = Math.random;
   let first = true;
   Math.random = () => { if (first) { first = false; return (idx + 0.5) / ready.length; } return rnd(); };
-  try { return before.spawn(s.kind, s.pos.clone(), false, SCENE === 'injury' ? 50 : 1, 1); } finally { Math.random = rnd; }
+  try { return before.spawn(s.kind, s.pos.clone(), rise, SCENE === 'injury' ? 50 : 1, 1); } finally { Math.random = rnd; }
 }
 
 // ---------------------------------------------------------------- scripted hits (injury scene)
@@ -179,6 +215,15 @@ function step(dt: number) {
   const phase = Math.floor(t / 6) % 4;
   if (SCENE === 'crowd') target.set(phase === 1 ? -1000 : phase === 3 ? 1000 : 0, 0, -800);
   else if (SCENE === 'injury') target.set(0, 0, -1000);
+  else if (SCENE === 'engage') target.set(Math.sin(t * 0.45) * 2.2, 0, Math.cos(t * 0.45) * 2.2); // strafing, ~1 m/s
+  else if (SCENE === 'emerge') {
+    target.set(0, 0, 0);
+    slots.forEach((s, i) => {
+      if (s.a || t < i * EMERGE_GAP) return;
+      s.b = spawnBefore(s, true) ?? undefined;
+      s.a = after.spawn(s.kind, s.pos.clone(), 'emerge', 1, 1, { model: s.model }) ?? undefined;
+    });
+  }
   else target.set(0, 0, -1000);
   if (SCENE === 'injury') scriptedHits(t, dt);
   let t0 = performance.now();
@@ -187,10 +232,12 @@ function step(dt: number) {
   t0 = performance.now();
   after.update(dt, target, viewer);
   timing.after += performance.now() - t0;
+  fx.update(dt);
   timing.n++;
   median(slots.flatMap((s) => (s.b ? [s.b.position] : [])), centre[0]);
   median(slots.flatMap((s) => (s.a ? [s.a.position] : [])), centre[1]);
-  for (const s of slots) { if (s.b) regroup(s.b.position, centre[0]); if (s.a && regroup(s.a.position, centre[1])) s.a.motion.feet.reset(); }
+  if (SCENE === 'engage' || SCENE === 'emerge') { centre[0].set(0, 0, 0); centre[1].set(0, 0, 0); for (const m of players) m.position.copy(target).setY(0.85); }
+  else for (const s of slots) { if (s.b) regroup(s.b.position, centre[0]); if (s.a && regroup(s.a.position, centre[1])) s.a.motion.feet.reset(); }
   if (SCENE === 'lod') {
     // keep them at their distances, walking on the spot of an endless treadmill
     for (const s of slots) { if (s.a) s.a.position.z = s.pos.z; if (s.b) s.b.position.z = s.pos.z; }
@@ -206,6 +253,8 @@ function render() {
     cam.updateProjectionMatrix();
     if (SCENE === 'crowd') { cam.position.set(c.x + 7, 4.2, c.z - 11); cam.lookAt(c.x, 0.6, c.z); }
     else if (SCENE === 'injury') { cam.position.set(c.x + 3.5, 2.6, c.z - 7.5); cam.lookAt(c.x, 0.7, c.z); }
+    else if (SCENE === 'engage') { cam.position.set(5.5, 7.5, -9); cam.lookAt(0, 0.4, 0); }
+    else if (SCENE === 'emerge') { cam.position.set(3, 11, -17); cam.lookAt(0, 0.2, 0.5); }
     else { cam.position.set(0, 1.7, -2); cam.lookAt(0, 1.2, 20); }
   }
   viewer.copy(camera.position);
@@ -234,7 +283,11 @@ function render() {
     d.style.left = `${W + (_p.x * 0.5 + 0.5) * W}px`;
     d.style.top = `${(-_p.y * 0.5 + 0.5) * H}px`;
     const info = z.info;
-    d.innerHTML = `<i>${info.move}</i><br>${info.injury} · <u>LOD ${['near', 'mid', 'far'][info.lod]}</u>`;
+    if (SCENE === 'engage') {
+      const main = Object.entries(info.loops).sort((x, y) => y[1] - x[1])[0]?.[0] ?? '';
+      d.innerHTML = `<i>${info.state}</i> · ${info.travel}°<br>legs ${info.legYaw}° · ${main.replace(/^Zombie_|_Loop$/g, '')}`;
+    } else if (SCENE === 'emerge') d.innerHTML = `<i>${info.state}</i>`;
+    else d.innerHTML = `<i>${info.move}</i><br>${info.injury} · <u>LOD ${['near', 'mid', 'far'][info.lod]}</u>`;
   });
 }
 
@@ -242,13 +295,15 @@ async function main() {
   layout();
   const models = [...new Set(slots.map((s) => s.model))];
   await Promise.all([before.load(models), after.load(models)]);
-  for (const s of slots) {
+  for (const s of SCENE === 'emerge' ? [] : slots) {
     s.b = spawnBefore(s) ?? undefined;
     s.a = after.spawn(s.kind, s.pos.clone(), false, SCENE === 'injury' ? 50 : 1, 1, { model: s.model }) ?? undefined;
   }
   (window as unknown as { __zlab: unknown }).__zlab = {
-    get finished() { return finished; }, get t() { return t; }, timing, notes,
+    get finished() { return finished; }, get t() { return t; }, timing, notes, emerges,
     info: () => slots.map((s) => s.a?.info),
+    /** The game's zombies themselves (QA probes). */
+    zombies: () => slots.map((s) => s.a),
     gaits: () => Object.fromEntries([...(after as unknown as { gaits: Map<string, Map<string, { speed: number; cycle: number }>> }).gaits]
       .map(([m, g]) => [m, Object.fromEntries([...g].map(([k, v]) => [k, { speed: +v.speed.toFixed(2), cycle: +v.cycle.toFixed(2) }]))])),
   };

@@ -1,0 +1,54 @@
+{
+ "defender:1": [
+  {
+   "action": "walk",
+   "before": 57,
+   "after": 29.2,
+   "p50": 3.6,
+   "p90": 110.5,
+   "n": 258
+  },
+  {
+   "action": "jog",
+   "before": 306.2,
+   "after": 72.9,
+   "p50": 48.4,
+   "p90": 135.5,
+   "n": 87
+  },
+  {
+   "action": "sprint",
+   "before": 220.6,
+   "after": 182.4,
+   "p50": 114.8,
+   "p90": 364.9,
+   "n": 6
+  }
+ ],
+ "defender:0": [
+  {
+   "action": "walk",
+   "before": 58.7,
+   "after": 2.1,
+   "p50": 0,
+   "p90": 7.5,
+   "n": 206
+  },
+  {
+   "action": "jog",
+   "before": 316.6,
+   "after": 0.1,
+   "p50": 0,
+   "p90": 0,
+   "n": 85
+  },
+  {
+   "action": "sprint",
+   "before": 220.6,
+   "after": 0,
+   "p50": 0,
+   "p90": 0,
+   "n": 5
+  }
+ ]
+}

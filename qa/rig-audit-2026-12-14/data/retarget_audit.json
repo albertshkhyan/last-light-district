@@ -1,0 +1,7821 @@
+{
+ "mannequin": {
+  "rest": {
+   "headJointY": 1.569,
+   "hipsY": 0.917,
+   "upperarm": 0.274,
+   "forearm": 0.273,
+   "hand": 0.122,
+   "thigh": 0.4,
+   "shin": 0.429,
+   "foot": 0.173,
+   "shoulderW": 0.384,
+   "hipW": 0.178,
+   "clavicle": 0.221,
+   "torso": 0.572,
+   "neck": 0.083,
+   "ankleY": 0.104,
+   "kneeY": 0.532,
+   "upper_fore": 1.007,
+   "thigh_shin": 0.932
+  }
+ },
+ "survivors": {
+  "engineer": {
+   "file": "orange_hoodie",
+   "skin": {
+    "verts": 41339,
+    "bones": 65,
+    "inverseBindMaxErr": 1.000295,
+    "nonNormalised": 0,
+    "unweighted": 0,
+    "influenceHistogram": [
+     0,
+     14279,
+     11377,
+     4233,
+     11450
+    ],
+    "pelvisWorldScale": 1,
+    "rootWorldScale": 1,
+    "meshQuat": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "symmetry": {
+    "worst": "upperarm",
+    "mm": 17.5
+   },
+   "proportions": {
+    "headJointY": 1.608,
+    "hipsY": 0.931,
+    "upperarm": 0.226,
+    "forearm": 0.224,
+    "hand": 0.211,
+    "thigh": 0.407,
+    "shin": 0.436,
+    "foot": 0.174,
+    "shoulderW": 0.37,
+    "hipW": 0.287,
+    "clavicle": 0.188,
+    "torso": 0.587,
+    "neck": 0.093,
+    "ankleY": 0.105,
+    "kneeY": 0.54,
+    "upper_fore": 1.007,
+    "thigh_shin": 0.932
+   },
+   "bindArmDropDeg": 47.7,
+   "bindElbowFlexDeg": 2.4,
+   "bindKneeFlexDeg": 4.1,
+   "firstChildRule": {
+    "survivorUAL1Map": {
+     "pelvis": "spine_01",
+     "spine_03": "neck_01",
+     "hand_l": "thumb_01_l",
+     "hand_r": "thumb_01_r",
+     "Head": "(none: bind orientation kept)",
+     "ball_l": "(none: bind orientation kept)",
+     "index_03_l": "(none: bind orientation kept)"
+    },
+    "ual2Map": {
+     "pelvis": "spine_01",
+     "spine_03": "neck_01",
+     "hand_l": "index_01_l",
+     "hand_r": "index_01_r",
+     "Head": "(none: bind orientation kept)",
+     "ball_l": "ball_leaf_l",
+     "index_03_l": "index_04_leaf_l"
+    }
+   },
+   "fidelity": {
+    "UAL1:A_TPose": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.6,
+      "max": 28.6
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 26.9,
+      "max": 27.1
+     }
+    },
+    "UAL1:Idle_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.6,
+      "max": 28.6
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 26.9,
+      "max": 27.1
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.6,
+      "max": 28.6
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 26.9,
+      "max": 27.1
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.6,
+      "max": 28.6
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 26.9,
+      "max": 27.1
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.6,
+      "max": 28.6
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 26.9,
+      "max": 27.1
+     }
+    },
+    "UAL1:Death01": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.6,
+      "max": 28.6
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 26.9,
+      "max": 27.1
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.6,
+      "max": 28.6
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 26.9,
+      "max": 27.1
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.6,
+      "max": 28.6
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 26.9,
+      "max": 27.1
+     }
+    },
+    "UAL2:A_TPose": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7.3,
+      "max": 7.7
+     },
+     "bone:hand_l": {
+      "mean": 6.9,
+      "max": 6.9
+     },
+     "bone:hand_r": {
+      "mean": 7.7,
+      "max": 7.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 2.7,
+      "max": 2.9
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7.3,
+      "max": 7.7
+     },
+     "bone:hand_l": {
+      "mean": 6.9,
+      "max": 6.9
+     },
+     "bone:hand_r": {
+      "mean": 7.7,
+      "max": 7.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 2.7,
+      "max": 2.9
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7.3,
+      "max": 7.7
+     },
+     "bone:hand_l": {
+      "mean": 6.9,
+      "max": 6.9
+     },
+     "bone:hand_r": {
+      "mean": 7.7,
+      "max": 7.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 2.7,
+      "max": 2.9
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7.3,
+      "max": 7.7
+     },
+     "bone:hand_l": {
+      "mean": 6.9,
+      "max": 6.9
+     },
+     "bone:hand_r": {
+      "mean": 7.7,
+      "max": 7.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 2.7,
+      "max": 2.9
+     }
+    },
+    "UAL2:Idle_FoldArms_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7.3,
+      "max": 7.7
+     },
+     "bone:hand_l": {
+      "mean": 6.9,
+      "max": 6.9
+     },
+     "bone:hand_r": {
+      "mean": 7.7,
+      "max": 7.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 2.7,
+      "max": 2.9
+     }
+    },
+    "UAL2:Walk_Fwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7.3,
+      "max": 7.7
+     },
+     "bone:hand_l": {
+      "mean": 6.9,
+      "max": 6.9
+     },
+     "bone:hand_r": {
+      "mean": 7.7,
+      "max": 7.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 2.7,
+      "max": 2.9
+     }
+    }
+   }
+  },
+  "defender": {
+   "file": "plaid_jacket",
+   "skin": {
+    "verts": 36366,
+    "bones": 65,
+    "inverseBindMaxErr": 0.999603,
+    "nonNormalised": 0,
+    "unweighted": 0,
+    "influenceHistogram": [
+     0,
+     7462,
+     10266,
+     4270,
+     14368
+    ],
+    "pelvisWorldScale": 1,
+    "rootWorldScale": 1,
+    "meshQuat": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "symmetry": {
+    "worst": "pinky_04_leaf",
+    "mm": 22.1
+   },
+   "proportions": {
+    "headJointY": 1.625,
+    "hipsY": 0.947,
+    "upperarm": 0.231,
+    "forearm": 0.23,
+    "hand": 0.219,
+    "thigh": 0.414,
+    "shin": 0.445,
+    "foot": 0.175,
+    "shoulderW": 0.374,
+    "hipW": 0.247,
+    "clavicle": 0.174,
+    "torso": 0.593,
+    "neck": 0.088,
+    "ankleY": 0.107,
+    "kneeY": 0.549,
+    "upper_fore": 1.007,
+    "thigh_shin": 0.932
+   },
+   "bindArmDropDeg": 48.4,
+   "bindElbowFlexDeg": 2.3,
+   "bindKneeFlexDeg": 4.1,
+   "firstChildRule": {
+    "survivorUAL1Map": {
+     "pelvis": "spine_01",
+     "spine_03": "neck_01",
+     "hand_l": "thumb_01_l",
+     "hand_r": "thumb_01_r",
+     "Head": "(none: bind orientation kept)",
+     "ball_l": "(none: bind orientation kept)",
+     "index_03_l": "(none: bind orientation kept)"
+    },
+    "ual2Map": {
+     "pelvis": "spine_01",
+     "spine_03": "neck_01",
+     "hand_l": "index_01_l",
+     "hand_r": "index_01_r",
+     "Head": "(none: bind orientation kept)",
+     "ball_l": "ball_leaf_l",
+     "index_03_l": "index_04_leaf_l"
+    }
+   },
+   "fidelity": {
+    "UAL1:A_TPose": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29.9,
+      "max": 30.6
+     },
+     "bone:hand_l": {
+      "mean": 29.1,
+      "max": 29.1
+     },
+     "bone:hand_r": {
+      "mean": 30.6,
+      "max": 30.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 29.4,
+      "max": 30.1
+     }
+    },
+    "UAL1:Idle_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29.9,
+      "max": 30.6
+     },
+     "bone:hand_l": {
+      "mean": 29.1,
+      "max": 29.1
+     },
+     "bone:hand_r": {
+      "mean": 30.6,
+      "max": 30.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 29.4,
+      "max": 30.1
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29.9,
+      "max": 30.6
+     },
+     "bone:hand_l": {
+      "mean": 29.1,
+      "max": 29.1
+     },
+     "bone:hand_r": {
+      "mean": 30.6,
+      "max": 30.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 29.4,
+      "max": 30.1
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29.9,
+      "max": 30.6
+     },
+     "bone:hand_l": {
+      "mean": 29.1,
+      "max": 29.1
+     },
+     "bone:hand_r": {
+      "mean": 30.6,
+      "max": 30.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 29.4,
+      "max": 30.1
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29.9,
+      "max": 30.6
+     },
+     "bone:hand_l": {
+      "mean": 29.1,
+      "max": 29.1
+     },
+     "bone:hand_r": {
+      "mean": 30.6,
+      "max": 30.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 29.4,
+      "max": 30.1
+     }
+    },
+    "UAL1:Death01": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29.9,
+      "max": 30.6
+     },
+     "bone:hand_l": {
+      "mean": 29.1,
+      "max": 29.1
+     },
+     "bone:hand_r": {
+      "mean": 30.6,
+      "max": 30.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 29.4,
+      "max": 30.1
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29.9,
+      "max": 30.6
+     },
+     "bone:hand_l": {
+      "mean": 29.1,
+      "max": 29.1
+     },
+     "bone:hand_r": {
+      "mean": 30.6,
+      "max": 30.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 29.4,
+      "max": 30.1
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 29.9,
+      "max": 30.6
+     },
+     "bone:hand_l": {
+      "mean": 29.1,
+      "max": 29.1
+     },
+     "bone:hand_r": {
+      "mean": 30.6,
+      "max": 30.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 29.4,
+      "max": 30.1
+     }
+    },
+    "UAL2:A_TPose": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5.6,
+      "max": 6.1
+     },
+     "bone:hand_l": {
+      "mean": 6.1,
+      "max": 6.1
+     },
+     "bone:hand_r": {
+      "mean": 5.1,
+      "max": 5.1
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.8,
+      "max": 3.4
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5.6,
+      "max": 6.1
+     },
+     "bone:hand_l": {
+      "mean": 6.1,
+      "max": 6.1
+     },
+     "bone:hand_r": {
+      "mean": 5.1,
+      "max": 5.1
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.8,
+      "max": 3.4
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5.6,
+      "max": 6.1
+     },
+     "bone:hand_l": {
+      "mean": 6.1,
+      "max": 6.1
+     },
+     "bone:hand_r": {
+      "mean": 5.1,
+      "max": 5.1
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.8,
+      "max": 3.4
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5.6,
+      "max": 6.1
+     },
+     "bone:hand_l": {
+      "mean": 6.1,
+      "max": 6.1
+     },
+     "bone:hand_r": {
+      "mean": 5.1,
+      "max": 5.1
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.8,
+      "max": 3.4
+     }
+    },
+    "UAL2:Idle_FoldArms_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5.6,
+      "max": 6.1
+     },
+     "bone:hand_l": {
+      "mean": 6.1,
+      "max": 6.1
+     },
+     "bone:hand_r": {
+      "mean": 5.1,
+      "max": 5.1
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.8,
+      "max": 3.4
+     }
+    },
+    "UAL2:Walk_Fwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5.6,
+      "max": 6.1
+     },
+     "bone:hand_l": {
+      "mean": 6.1,
+      "max": 6.1
+     },
+     "bone:hand_r": {
+      "mean": 5.1,
+      "max": 5.1
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.8,
+      "max": 3.4
+     }
+    }
+   }
+  },
+  "fighter": {
+   "file": "field_jacket",
+   "skin": {
+    "verts": 38110,
+    "bones": 65,
+    "inverseBindMaxErr": 0.999997,
+    "nonNormalised": 0,
+    "unweighted": 0,
+    "influenceHistogram": [
+     0,
+     8580,
+     15667,
+     2578,
+     11285
+    ],
+    "pelvisWorldScale": 1,
+    "rootWorldScale": 1,
+    "meshQuat": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "symmetry": {
+    "worst": "ring_01",
+    "mm": 8.3
+   },
+   "proportions": {
+    "headJointY": 1.654,
+    "hipsY": 0.975,
+    "upperarm": 0.255,
+    "forearm": 0.253,
+    "hand": 0.198,
+    "thigh": 0.426,
+    "shin": 0.457,
+    "foot": 0.176,
+    "shoulderW": 0.369,
+    "hipW": 0.287,
+    "clavicle": 0.186,
+    "torso": 0.603,
+    "neck": 0.079,
+    "ankleY": 0.11,
+    "kneeY": 0.566,
+    "upper_fore": 1.007,
+    "thigh_shin": 0.932
+   },
+   "bindArmDropDeg": 53.5,
+   "bindElbowFlexDeg": 2.1,
+   "bindKneeFlexDeg": 3.9,
+   "firstChildRule": {
+    "survivorUAL1Map": {
+     "pelvis": "spine_01",
+     "spine_03": "neck_01",
+     "hand_l": "thumb_01_l",
+     "hand_r": "thumb_01_r",
+     "Head": "(none: bind orientation kept)",
+     "ball_l": "(none: bind orientation kept)",
+     "index_03_l": "(none: bind orientation kept)"
+    },
+    "ual2Map": {
+     "pelvis": "spine_01",
+     "spine_03": "neck_01",
+     "hand_l": "index_01_l",
+     "hand_r": "index_01_r",
+     "Head": "(none: bind orientation kept)",
+     "ball_l": "ball_leaf_l",
+     "index_03_l": "index_04_leaf_l"
+    }
+   },
+   "fidelity": {
+    "UAL1:A_TPose": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 30.4,
+      "max": 31.7
+     },
+     "bone:hand_l": {
+      "mean": 31.7,
+      "max": 31.7
+     },
+     "bone:hand_r": {
+      "mean": 29,
+      "max": 29
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.4,
+      "max": 30
+     }
+    },
+    "UAL1:Idle_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 30.4,
+      "max": 31.7
+     },
+     "bone:hand_l": {
+      "mean": 31.7,
+      "max": 31.7
+     },
+     "bone:hand_r": {
+      "mean": 29,
+      "max": 29
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.4,
+      "max": 30
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 30.4,
+      "max": 31.7
+     },
+     "bone:hand_l": {
+      "mean": 31.7,
+      "max": 31.7
+     },
+     "bone:hand_r": {
+      "mean": 29,
+      "max": 29
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.4,
+      "max": 30
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 30.4,
+      "max": 31.7
+     },
+     "bone:hand_l": {
+      "mean": 31.7,
+      "max": 31.7
+     },
+     "bone:hand_r": {
+      "mean": 29,
+      "max": 29
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.4,
+      "max": 30
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 30.4,
+      "max": 31.7
+     },
+     "bone:hand_l": {
+      "mean": 31.7,
+      "max": 31.7
+     },
+     "bone:hand_r": {
+      "mean": 29,
+      "max": 29
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.4,
+      "max": 30
+     }
+    },
+    "UAL1:Death01": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 30.4,
+      "max": 31.7
+     },
+     "bone:hand_l": {
+      "mean": 31.7,
+      "max": 31.7
+     },
+     "bone:hand_r": {
+      "mean": 29,
+      "max": 29
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.4,
+      "max": 30
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 30.4,
+      "max": 31.7
+     },
+     "bone:hand_l": {
+      "mean": 31.7,
+      "max": 31.7
+     },
+     "bone:hand_r": {
+      "mean": 29,
+      "max": 29
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.4,
+      "max": 30
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 30.4,
+      "max": 31.7
+     },
+     "bone:hand_l": {
+      "mean": 31.7,
+      "max": 31.7
+     },
+     "bone:hand_r": {
+      "mean": 29,
+      "max": 29
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.4,
+      "max": 30
+     }
+    },
+    "UAL2:A_TPose": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7,
+      "max": 7.3
+     },
+     "bone:hand_l": {
+      "mean": 7.3,
+      "max": 7.3
+     },
+     "bone:hand_r": {
+      "mean": 6.7,
+      "max": 6.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 0.5,
+      "max": 0.7
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7,
+      "max": 7.3
+     },
+     "bone:hand_l": {
+      "mean": 7.3,
+      "max": 7.3
+     },
+     "bone:hand_r": {
+      "mean": 6.7,
+      "max": 6.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 0.5,
+      "max": 0.7
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7,
+      "max": 7.3
+     },
+     "bone:hand_l": {
+      "mean": 7.3,
+      "max": 7.3
+     },
+     "bone:hand_r": {
+      "mean": 6.7,
+      "max": 6.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 0.5,
+      "max": 0.7
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7,
+      "max": 7.3
+     },
+     "bone:hand_l": {
+      "mean": 7.3,
+      "max": 7.3
+     },
+     "bone:hand_r": {
+      "mean": 6.7,
+      "max": 6.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 0.5,
+      "max": 0.7
+     }
+    },
+    "UAL2:Idle_FoldArms_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7,
+      "max": 7.3
+     },
+     "bone:hand_l": {
+      "mean": 7.3,
+      "max": 7.3
+     },
+     "bone:hand_r": {
+      "mean": 6.7,
+      "max": 6.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 0.5,
+      "max": 0.7
+     }
+    },
+    "UAL2:Walk_Fwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 7,
+      "max": 7.3
+     },
+     "bone:hand_l": {
+      "mean": 7.3,
+      "max": 7.3
+     },
+     "bone:hand_r": {
+      "mean": 6.7,
+      "max": 6.7
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 0.5,
+      "max": 0.7
+     }
+    }
+   }
+  },
+  "scout": {
+   "file": "grey_hoodie",
+   "skin": {
+    "verts": 37035,
+    "bones": 65,
+    "inverseBindMaxErr": 1.000074,
+    "nonNormalised": 0,
+    "unweighted": 0,
+    "influenceHistogram": [
+     0,
+     10645,
+     10768,
+     3431,
+     12191
+    ],
+    "pelvisWorldScale": 1,
+    "rootWorldScale": 1,
+    "meshQuat": [
+     0,
+     0,
+     0,
+     1
+    ]
+   },
+   "symmetry": {
+    "worst": "upperarm",
+    "mm": 7.5
+   },
+   "proportions": {
+    "headJointY": 1.645,
+    "hipsY": 0.966,
+    "upperarm": 0.239,
+    "forearm": 0.238,
+    "hand": 0.222,
+    "thigh": 0.422,
+    "shin": 0.453,
+    "foot": 0.176,
+    "shoulderW": 0.352,
+    "hipW": 0.307,
+    "clavicle": 0.163,
+    "torso": 0.6,
+    "neck": 0.082,
+    "ankleY": 0.109,
+    "kneeY": 0.56,
+    "upper_fore": 1.007,
+    "thigh_shin": 0.932
+   },
+   "bindArmDropDeg": 52.8,
+   "bindElbowFlexDeg": 2.3,
+   "bindKneeFlexDeg": 4,
+   "firstChildRule": {
+    "survivorUAL1Map": {
+     "pelvis": "spine_01",
+     "spine_03": "neck_01",
+     "hand_l": "thumb_01_l",
+     "hand_r": "thumb_01_r",
+     "Head": "(none: bind orientation kept)",
+     "ball_l": "(none: bind orientation kept)",
+     "index_03_l": "(none: bind orientation kept)"
+    },
+    "ual2Map": {
+     "pelvis": "spine_01",
+     "spine_03": "neck_01",
+     "hand_l": "index_01_l",
+     "hand_r": "index_01_r",
+     "Head": "(none: bind orientation kept)",
+     "ball_l": "ball_leaf_l",
+     "index_03_l": "index_04_leaf_l"
+    }
+   },
+   "fidelity": {
+    "UAL1:A_TPose": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 28.8,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.3,
+      "max": 28.3
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.8,
+      "max": 29.3
+     }
+    },
+    "UAL1:Idle_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 28.8,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.3,
+      "max": 28.3
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.8,
+      "max": 29.3
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 28.8,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.3,
+      "max": 28.3
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.8,
+      "max": 29.3
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 28.8,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.3,
+      "max": 28.3
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.8,
+      "max": 29.3
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 28.8,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.3,
+      "max": 28.3
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.8,
+      "max": 29.3
+     }
+    },
+    "UAL1:Death01": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 28.8,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.3,
+      "max": 28.3
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.8,
+      "max": 29.3
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 28.8,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.3,
+      "max": 28.3
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.8,
+      "max": 29.3
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 28.8,
+      "max": 29.3
+     },
+     "bone:hand_l": {
+      "mean": 28.3,
+      "max": 28.3
+     },
+     "bone:hand_r": {
+      "mean": 29.3,
+      "max": 29.3
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 28.8,
+      "max": 29.3
+     }
+    },
+    "UAL2:A_TPose": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5,
+      "max": 5.6
+     },
+     "bone:hand_l": {
+      "mean": 4.5,
+      "max": 4.5
+     },
+     "bone:hand_r": {
+      "mean": 5.6,
+      "max": 5.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.5,
+      "max": 1.7
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5,
+      "max": 5.6
+     },
+     "bone:hand_l": {
+      "mean": 4.5,
+      "max": 4.5
+     },
+     "bone:hand_r": {
+      "mean": 5.6,
+      "max": 5.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.5,
+      "max": 1.7
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5,
+      "max": 5.6
+     },
+     "bone:hand_l": {
+      "mean": 4.5,
+      "max": 4.5
+     },
+     "bone:hand_r": {
+      "mean": 5.6,
+      "max": 5.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.5,
+      "max": 1.7
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5,
+      "max": 5.6
+     },
+     "bone:hand_l": {
+      "mean": 4.5,
+      "max": 4.5
+     },
+     "bone:hand_r": {
+      "mean": 5.6,
+      "max": 5.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.5,
+      "max": 1.7
+     }
+    },
+    "UAL2:Idle_FoldArms_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5,
+      "max": 5.6
+     },
+     "bone:hand_l": {
+      "mean": 4.5,
+      "max": 4.5
+     },
+     "bone:hand_r": {
+      "mean": 5.6,
+      "max": 5.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.5,
+      "max": 1.7
+     }
+    },
+    "UAL2:Walk_Fwd_Loop": {
+     "spine": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:pelvis": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_02": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:spine_03": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:neck_01": {
+      "mean": 0,
+      "max": 0
+     },
+     "clav_arm": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:clavicle_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:upperarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:lowerarm_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "hand": {
+      "mean": 5,
+      "max": 5.6
+     },
+     "bone:hand_l": {
+      "mean": 4.5,
+      "max": 4.5
+     },
+     "bone:hand_r": {
+      "mean": 5.6,
+      "max": 5.6
+     },
+     "leg": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thigh_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:calf_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:foot_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "finger": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_l": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:index_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:middle_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_01_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "bone:thumb_02_r": {
+      "mean": 0,
+      "max": 0
+     },
+     "palmNormal": {
+      "mean": 1.5,
+      "max": 1.7
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,4906 @@
+{
+ "survivors": {
+  "plaid_jacket.glb": {
+   "baseline": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.6
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 29.9,
+      "p95": 30.6,
+      "max": 30.7
+     },
+     "palm": {
+      "mean": 29.4,
+      "p95": 30.1,
+      "max": 30.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 5.6,
+      "p95": 6.1,
+      "max": 6.1
+     },
+     "palm": {
+      "mean": 1.8,
+      "p95": 3.4,
+      "max": 3.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 5.6,
+      "p95": 6.1,
+      "max": 6.1
+     },
+     "palm": {
+      "mean": 1.8,
+      "p95": 3.4,
+      "max": 3.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 5.6,
+      "p95": 6.1,
+      "max": 6.1
+     },
+     "palm": {
+      "mean": 1.8,
+      "p95": 3.4,
+      "max": 3.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 5.6,
+      "p95": 6.1,
+      "max": 6.1
+     },
+     "palm": {
+      "mean": 1.8,
+      "p95": 3.4,
+      "max": 3.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 5.6,
+      "p95": 6.1,
+      "max": 6.1
+     },
+     "palm": {
+      "mean": 1.8,
+      "p95": 3.4,
+      "max": 3.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   },
+   "middle01": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0.1
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   },
+   "knuckles4": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 1.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 1.9,
+      "max": 2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "palm": {
+      "mean": 1.2,
+      "p95": 2,
+      "max": 2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   }
+  },
+  "orange_hoodie.glb": {
+   "baseline": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 29,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 26.9,
+      "p95": 27.1,
+      "max": 27.1
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 7.3,
+      "p95": 7.7,
+      "max": 7.7
+     },
+     "palm": {
+      "mean": 2.7,
+      "p95": 2.9,
+      "max": 2.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 7.3,
+      "p95": 7.7,
+      "max": 7.7
+     },
+     "palm": {
+      "mean": 2.7,
+      "p95": 2.9,
+      "max": 2.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 7.3,
+      "p95": 7.7,
+      "max": 7.7
+     },
+     "palm": {
+      "mean": 2.7,
+      "p95": 2.9,
+      "max": 2.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 7.3,
+      "p95": 7.7,
+      "max": 7.7
+     },
+     "palm": {
+      "mean": 2.7,
+      "p95": 2.9,
+      "max": 2.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 7.3,
+      "p95": 7.7,
+      "max": 7.7
+     },
+     "palm": {
+      "mean": 2.7,
+      "p95": 2.9,
+      "max": 2.9
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   },
+   "middle01": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0.1
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   },
+   "knuckles4": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "palm": {
+      "mean": 1.6,
+      "p95": 1.8,
+      "max": 1.8
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   }
+  },
+  "field_jacket.glb": {
+   "baseline": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 30.4,
+      "p95": 31.7,
+      "max": 31.7
+     },
+     "palm": {
+      "mean": 28.4,
+      "p95": 30,
+      "max": 30
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 7,
+      "p95": 7.3,
+      "max": 7.3
+     },
+     "palm": {
+      "mean": 0.5,
+      "p95": 0.7,
+      "max": 0.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 7,
+      "p95": 7.3,
+      "max": 7.3
+     },
+     "palm": {
+      "mean": 0.5,
+      "p95": 0.7,
+      "max": 0.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 7,
+      "p95": 7.3,
+      "max": 7.3
+     },
+     "palm": {
+      "mean": 0.5,
+      "p95": 0.7,
+      "max": 0.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 7,
+      "p95": 7.3,
+      "max": 7.3
+     },
+     "palm": {
+      "mean": 0.5,
+      "p95": 0.7,
+      "max": 0.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 7,
+      "p95": 7.3,
+      "max": 7.3
+     },
+     "palm": {
+      "mean": 0.5,
+      "p95": 0.7,
+      "max": 0.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   },
+   "middle01": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0.1
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   },
+   "knuckles4": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.4,
+      "max": 1.4
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.3,
+      "max": 1.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.3,
+      "max": 1.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.3,
+      "max": 1.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.3,
+      "max": 1.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 1.2,
+      "p95": 1.5,
+      "max": 1.5
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.3,
+      "max": 1.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   }
+  },
+  "grey_hoodie.glb": {
+   "baseline": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "palm": {
+      "mean": 28.8,
+      "p95": 29.3,
+      "max": 29.3
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 5,
+      "p95": 5.6,
+      "max": 5.6
+     },
+     "palm": {
+      "mean": 1.5,
+      "p95": 1.7,
+      "max": 1.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 5,
+      "p95": 5.6,
+      "max": 5.6
+     },
+     "palm": {
+      "mean": 1.5,
+      "p95": 1.7,
+      "max": 1.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 5,
+      "p95": 5.6,
+      "max": 5.6
+     },
+     "palm": {
+      "mean": 1.5,
+      "p95": 1.7,
+      "max": 1.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 5,
+      "p95": 5.6,
+      "max": 5.6
+     },
+     "palm": {
+      "mean": 1.5,
+      "p95": 1.7,
+      "max": 1.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 5,
+      "p95": 5.6,
+      "max": 5.6
+     },
+     "palm": {
+      "mean": 1.5,
+      "p95": 1.7,
+      "max": 1.7
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   },
+   "middle01": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0.1
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "palm": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   },
+   "knuckles4": {
+    "UAL1:Idle_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Walk_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Jog_Fwd_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Sprint_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Death01": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Idle_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Aim_Neutral": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL1:Pistol_Shoot": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Idle_FoldArms_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "SELECT:Yes": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.4
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0.1,
+      "max": 0.2
+     }
+    },
+    "UAL2:Walk_L_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Walk_Bwd_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Bandage_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:MonsterTransformation": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    },
+    "UAL2:Zombie_Idle_Loop": {
+     "handDir": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "palm": {
+      "mean": 1,
+      "p95": 1.2,
+      "max": 1.2
+     },
+     "fingerDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "thumbDir": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     },
+     "curl": {
+      "mean": 0,
+      "p95": 0,
+      "max": 0
+     }
+    }
+   }
+  }
+ },
+ "zombieRegression": {
+  "model": "07_hoodie.glb",
+  "clips": [
+   "Zombie_Walk_L_Loop",
+   "Zombie_Run_L_Loop",
+   "Zombie_Spawn"
+  ],
+  "values": 39450,
+  "maxAbsDiff": 0
+ }
+}

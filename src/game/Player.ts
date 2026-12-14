@@ -4,6 +4,9 @@ import { Input } from './Input';
 import { Level } from './Level';
 import { BASE_MODS, type Modifiers } from './survivors';
 
+/** How long a medkit's bandaging takes (s): three loops of the survivors' Bandage_Loop. */
+export const BANDAGE_TIME = 2;
+
 export class Player {
   /** Feet position; yaw lives here. */
   readonly body = new THREE.Object3D();
@@ -69,6 +72,7 @@ export class Player {
     this.recoilPitch = this.recoilYaw = 0;
     this.vy = 0;
     this.health = this.maxHealth;
+    this.healLeft = 0;
     this.stamina = this.staminaMax;
     this.sinceHurt = 99;
     this.shake = 0;
@@ -91,6 +95,16 @@ export class Player {
   }
 
   heal(amount: number) { this.health = Math.min(this.maxHealth, this.health + amount); }
+
+  /** Health still to come from bandaging, and how fast it comes (per s). */
+  private healLeft = 0;
+  private healRate = 0;
+  /** A medkit: `amount` health over `time` s while the survivor bandages the wound (stacks with one under way). */
+  bandage(amount: number, time = BANDAGE_TIME) {
+    this.healLeft = Math.min(this.maxHealth, this.healLeft + amount);
+    this.healRate = this.healLeft / time;
+  }
+  get bandaging() { return this.healLeft > 0; }
 
   /** `look` is this frame's camera turn in radians (Input.look, plus aim assist). */
   update(dt: number, input: Input, level: Level, look: { yaw: number; pitch: number }) {
@@ -142,6 +156,11 @@ export class Player {
     // health regen
     this.sinceHurt += dt;
     if (this.alive && this.sinceHurt > PLAYER.regenDelay && this.health < this.maxHealth) this.heal(PLAYER.regenRate * dt);
+    if (this.healLeft > 0) {
+      const h = this.alive && this.health < this.maxHealth ? Math.min(this.healLeft, this.healRate * dt) : this.healLeft;
+      this.heal(h);
+      this.healLeft -= h;
+    }
 
     this.shake = Math.max(0, this.shake - dt * 2.5);
     this.applyRotation();

@@ -96,6 +96,12 @@ export function retargetClips(opts: {
    * only part of the way (a forearm takes about half of the hand's pronation, as the radius does).
    */
   twist?: Record<string, [string, string, number?]>;
+  /**
+   * Aim points, per target bone: joints (named the same on both skeletons) whose mean position the bone is turned to
+   * point at, in place of its first mapped child. Without it a bone with several children aims at whichever comes first
+   * in the map: for a hand that can be the thumb, which turns every hand pose by ~30 degrees (see survivors.ts).
+   */
+  aim?: Record<string, string[]>;
 }): THREE.AnimationClip[] {
   const { source, target, map } = opts;
   const fps = opts.fps ?? 30;
@@ -135,13 +141,24 @@ export function retargetClips(opts: {
   const sRef = new Map<THREE.Object3D, THREE.Quaternion>();
   const tRef = new Map<THREE.Object3D, THREE.Quaternion>();
   const ws = (o: THREE.Object3D) => o.getWorldPosition(new THREE.Vector3());
+  const mean = (list: THREE.Object3D[]) => list.reduce((acc, o) => acc.add(ws(o)), new THREE.Vector3()).divideScalar(list.length);
+  /** The points a pair's bones point at, on the source and the target: its aim joints if given, else its first mapped child. */
+  const aimOf = (p: { t: THREE.Object3D; s: THREE.Object3D }): [THREE.Vector3, THREE.Vector3] | null => {
+    const names = opts.aim?.[p.t.name];
+    if (names?.length) {
+      const ss = names.map((n) => sBones.get(n)), ts = names.map((n) => tBones.get(n));
+      if (ss.every(Boolean) && ts.every(Boolean)) return [mean(ss as THREE.Object3D[]), mean(ts as THREE.Object3D[])];
+    }
+    const child = pairs.find((c) => c.t.parent === p.t);
+    return child ? [ws(child.s), ws(child.t)] : null;
+  };
   for (const p of pairs) {
     sRef.set(p.s, p.s.getWorldQuaternion(new THREE.Quaternion()).invert());
     const tw = p.t.getWorldQuaternion(new THREE.Quaternion());
-    const child = pairs.find((c) => c.t.parent === p.t);
-    if (child) {
-      const sDir = ws(child.s).sub(ws(p.s)).normalize();
-      const tDir = ws(child.t).sub(ws(p.t)).normalize();
+    const aim = aimOf(p);
+    if (aim) {
+      const sDir = aim[0].sub(ws(p.s)).normalize();
+      const tDir = aim[1].sub(ws(p.t)).normalize();
       const align = new THREE.Quaternion().setFromUnitVectors(tDir, sDir);
       tw.premultiply(align);
       const ref = opts.twist?.[p.t.name];

@@ -1,4 +1,5 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { createReadStream, existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { resolve } from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 
@@ -34,9 +35,33 @@ function gripSave(): Plugin {
   };
 }
 
+/**
+ * Dev server only: the motion booth previews every Universal Animation Library 2 clip straight from the asset library
+ * (source assets never ship; the game loads only public/assets/models/anim/ual2_clips.glb). GET /__ual2lib/UAL2.glb or
+ * /__ual2lib/UAL2_RM.glb. The folder can be moved with LLD_UAL2_LIB.
+ */
+function ual2Library(): Plugin {
+  const dir = process.env.LLD_UAL2_LIB
+    ?? resolve(homedir(), 'Downloads/last-light-district-assets/library/animations/quaternius_universal-animation-library-2-source_cc0');
+  const files = new Set(['UAL2.glb', 'UAL2_RM.glb']);
+  return {
+    name: 'ual2-library',
+    apply: 'serve',
+    configureServer(server) {
+      server.middlewares.use('/__ual2lib/', (req, res) => {
+        const name = (req.url ?? '').replace(/^\/+|\?.*$/g, '');
+        const file = resolve(dir, name);
+        if (!files.has(name) || !existsSync(file)) { res.statusCode = 404; res.end(`not in the UAL2 library: ${name}`); return; }
+        res.setHeader('content-type', 'model/gltf-binary');
+        createReadStream(file).pipe(res);
+      });
+    },
+  };
+}
+
 export default defineConfig({
   base: './',
   server: { port: 5173, open: false },
   build: { target: 'es2022', chunkSizeWarningLimit: 1500 },
-  plugins: [gripSave()],
+  plugins: [gripSave(), ual2Library()],
 });

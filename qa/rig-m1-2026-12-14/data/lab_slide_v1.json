@@ -1,0 +1,80 @@
+{
+ "fighter:1": [
+  {
+   "action": "walk",
+   "before": 55,
+   "after": 29.4,
+   "p50": 4.3,
+   "p90": 110.9,
+   "n": 251
+  },
+  {
+   "action": "jog",
+   "before": 333.7,
+   "after": 57.3,
+   "p50": 44.4,
+   "p90": 130.6,
+   "n": 83
+  },
+  {
+   "action": "sprint",
+   "before": 228.8,
+   "after": 124.2,
+   "p50": 96,
+   "p90": 366.8,
+   "n": 7
+  }
+ ],
+ "defender:1": [
+  {
+   "action": "walk",
+   "before": 58.6,
+   "after": 29.2,
+   "p50": 4.2,
+   "p90": 109,
+   "n": 254
+  },
+  {
+   "action": "jog",
+   "before": 316.6,
+   "after": 52.3,
+   "p50": 44.2,
+   "p90": 99.1,
+   "n": 87
+  },
+  {
+   "action": "sprint",
+   "before": 220.3,
+   "after": 118.7,
+   "p50": 68.6,
+   "p90": 324.7,
+   "n": 52
+  }
+ ],
+ "defender:0": [
+  {
+   "action": "walk",
+   "before": 58.6,
+   "after": 1.6,
+   "p50": 0,
+   "p90": 4.8,
+   "n": 194
+  },
+  {
+   "action": "jog",
+   "before": 316.5,
+   "after": 0.1,
+   "p50": 0,
+   "p90": 0,
+   "n": 88
+  },
+  {
+   "action": "sprint",
+   "before": 220.6,
+   "after": 0,
+   "p50": 0,
+   "p90": 0,
+   "n": 51
+  }
+ ]
+}
