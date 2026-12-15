@@ -3,7 +3,7 @@
 // walk->strafe, strafe->idle. Passes B/C (data only): pistol at walk pace; rifle on keys (full walkSpeed).
 // Per-frame upper-body snapshots at three stages come from probe.js. Nothing in src/ or public/ is changed.
 // usage: node record_audit.mjs [outDir=qa/gameplay-audit-2026-12-14/out]
-//   env: PORT (dev server, default 5241); SURVIVOR (default defender);
+//   env: PORT (dev server, default 5241); SURVIVOR (default defender); STAND=1 (pass D: standing aim turns);
 //        PATCH='<served file>|<exact text>|<replacement>' rewrites a served source in the page only (A/B without disk edits)
 import { createRequire } from 'node:module';
 import { execFileSync } from 'node:child_process';
@@ -51,6 +51,14 @@ const seqWalk = [
   [19, 'strafe → idle'],
   [21, 'end'],
 ];
+// STAND=1 adds pass D: standing with the rifle, the aim turned by the mouse (turning in place; qa/m6-turn-in-place)
+const seqStand = [
+  [0, 'idle (armed, hip)'],
+  [2, 'aim flick 70° right (0.25 s)', { turnDeg: 70, turnOver: 0.25 }],
+  [4.5, 'aim drift 30° left (1.5 s)', { turnDeg: -30, turnOver: 1.5 }],
+  [8, 'aim swing 150° left (0.6 s)', { turnDeg: -150, turnOver: 0.6 }],
+  [11, 'end'],
+];
 const seqKeys = seqWalk.map(([t, n, o]) => [t, n, o && { keys: o.stickY ? ['KeyW'] : o.stickX ? ['KeyD'] : [], turnDeg: o.turnDeg, turnOver: o.turnOver }]);
 const runs = {};
 const reset = () => page.evaluate(() => { const g = window.__game; g.player.position.set(0, 0, 0); g.player.velocity.set(0, 0, 0); g.player.yaw = 0; g.player.pitch = 0; });
@@ -64,9 +72,13 @@ runs.B_pistol_walkpace = await page.evaluate((seq) => window.__audit.run(seq, 'B
 await page.evaluate(async () => { await window.__qa.weapon('rifle'); });
 await reset(); await page.waitForTimeout(1200);
 runs.C_rifle_keys = await page.evaluate((seq) => window.__audit.run(seq, 'C · rifle · keys (full walkSpeed)').then(() => window.__audit.frames), seqKeys);
+if (process.env.STAND === '1') {
+  await reset(); await page.waitForTimeout(1200);
+  runs.D_rifle_stand_turns = await page.evaluate((seq) => window.__audit.run(seq, 'D · rifle · standing, aim turns').then(() => window.__audit.frames), seqStand);
+}
 const vid = page.video(); await ctx.close();
 const raw = await vid.path();
-fs.writeFileSync(`${out}/frames.json`, JSON.stringify({ info, fps, errs, S, seqWalk, seqKeys, runs }));
+fs.writeFileSync(`${out}/frames.json`, JSON.stringify({ info, fps, errs, S, seqWalk, seqKeys, seqStand, runs }));
 // the recorded pass A only, from the moment its clock starts
 const mp4 = `${out}/defender_v2_gameplay_audit${FIX ? '_fix_emulated' : ''}.mp4`;
 execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-ss', String(lead), '-t', '21.3', '-i', raw, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-r', '30', '-crf', '20', mp4]);

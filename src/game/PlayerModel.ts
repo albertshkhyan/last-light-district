@@ -116,6 +116,11 @@ export class PlayerModel {
   /** World yaw the feet point along while standing (they stay planted while the aim turns). */
   private feetYaw = 0;
   private turning = false;
+  /** The feet's turning speed toward the aim while standing (rad/s; see TURN_SPRING). */
+  private turnVel = 0;
+  /** The turn step's share (0..1) and its rate, sprung (see TURN_STEP_EASE). */
+  private turnK = 0;
+  private turnKVel = 0;
   private standT = 0;
   private strideDir = 1;
   private rest!: RestPose;
@@ -336,6 +341,7 @@ export class PlayerModel {
     this.chestSpring.reset();
     for (const a of this.armSprings) a.reset();
     this.turning = false;
+    this.turnVel = this.turnK = this.turnKVel = 0;
     this.actions.get('death')?.stop();
     this.actions.get('transform')?.stop();
     this.transformOnDeath = true;
@@ -414,6 +420,7 @@ export class PlayerModel {
       this.legYaw += THREE.MathUtils.clamp(want - this.legYaw, -LEG_YAW_RATE * dt, LEG_YAW_RATE * dt);
       this.feetYaw = s.yaw - this.legYaw;
       this.turning = false;
+      this.turnVel = 0;
       this.standT = 0;
     } else if (this.mode === 'ground' || this.mode === 'land') {
       // slowing through a stop or a reversal: the directional walk's weights still follow the way the body moves
@@ -425,16 +432,24 @@ export class PlayerModel {
         // step with the foot on the side of the turn first (yaw grows turning left)
         if (!this.stepping) { this.turnP = rel > 0 ? 0 : 0.5; this.stepping = true; }
       }
-      if (this.turning) {
-        this.feetYaw += Math.sign(rel) * Math.min(Math.abs(rel), 3.5 * dt);
-        if (Math.abs(wrapAngle(s.yaw - this.feetYaw)) < 0.03) { this.turning = false; this.standT = 0; }
+      // the feet come round to the aim on a spring, not at a set rate: that started and stopped the hips' turn
+      // within a frame (3.4°/frame on, then off). It keeps running after the turn ends until it has settled.
+      if (this.turning || Math.abs(this.turnVel) > 0.05) {
+        spring(-rel, this.turnVel, 0, TURN_SPRING, dt);
+        this.turnVel = THREE.MathUtils.clamp(_spring[1], -TURN_SPEED_MAX, TURN_SPEED_MAX);
+        this.feetYaw += rel + _spring[0];
+        if (this.turning && Math.abs(wrapAngle(s.yaw - this.feetYaw)) < 0.03) { this.turning = false; this.standT = 0; }
       }
       this.strideDir = 1;
       this.legYaw = wrapAngle(s.yaw - this.feetYaw);
     } else {
       this.legYaw = THREE.MathUtils.damp(this.legYaw, 0, 6, dt);
       this.feetYaw = s.yaw - this.legYaw;
+      this.turnVel = 0;
     }
+    // the turn step's share, sprung in and out (it stepped the stride speed between 0 and 0.6 m/s within a frame)
+    spring(this.turnK, this.turnKVel, this.turning ? 1 : 0, TURN_STEP_EASE, dt);
+    this.turnK = THREE.MathUtils.clamp(_spring[0], 0, 1); this.turnKVel = _spring[1];
 
     // off the ground the stride loops take over; standing (a stop, a reversal) keeps the choice made while moving
     if (this.mode !== 'ground') { this.dirOn = false; this.dirOnT = 0; this.dirK = THREE.MathUtils.damp(this.dirK, 0, 12, dt); if (this.dirK < 0.01) this.dirK = 0; }
@@ -459,7 +474,7 @@ export class PlayerModel {
     for (const k of CLIP_KEYS) target.set(k, 0);
     let rate = 10;
     // stepping around in place: a short, low-weight stride
-    const vStride = this.turning && standing ? 0.6 : v;
+    const vStride = standing ? Math.max(v, 0.6 * this.turnK) : v;
     switch (this.mode) {
       case 'dead': {
         if (this.dying === 'death') { target.set('death', 1); rate = 8; break; }
@@ -611,9 +626,8 @@ export class PlayerModel {
       // in one; the whole upper body went with it and the IK'd arms carried the jolt. The hips take the sprung raise,
       // and the leg IK moves both feet by the difference (sinkSpare: down where the hips are higher than needed, up
       // where lower), so the feet stay where the raise alone would put them: on the floor, never through it.
-      const y = SINK_SPRING, j0 = this.sinkHeld - sink, j1 = this.sinkVel + j0 * y, e = Math.exp(-y * dt);
-      this.sinkHeld = e * (j0 + j1 * dt) + sink;
-      this.sinkVel = e * (this.sinkVel - j1 * y * dt);
+      spring(this.sinkHeld, this.sinkVel, sink, SINK_SPRING, dt);
+      this.sinkHeld = _spring[0]; this.sinkVel = _spring[1];
       this.sinkSpare = this.sinkHeld - sink;
       lift += this.sinkHeld;
     } else this.sinkHeld = this.sinkVel = this.sinkSpare = 0;
@@ -758,6 +772,15 @@ const CHEST_SPRING = 30;
  * 2 / rate (80 ms), with no jump in its speed (qa/m4-rifle-arm-jitter: an eased release; qa/m5-move-off-kick: both ways).
  */
 const SINK_SPRING = 25;
+/**
+ * Natural rate (1/s) of the spring the feet turn to the aim on while standing: from the 1 rad that starts a turn, a
+ * top speed of ~4.4 rad/s and settled in ~0.45 s (it was a set 3.5 rad/s, started and stopped within a frame;
+ * qa/m6-turn-in-place). Capped at TURN_SPEED_MAX for a large swing of the aim.
+ */
+const TURN_SPRING = 12;
+const TURN_SPEED_MAX = 6;
+/** Natural rate (1/s) of the spring the turn step's share follows. */
+const TURN_STEP_EASE = 20;
 
 /**
  * Pulls a few bones toward the mean pose of the locomotion clips that are playing, by their blend weights: the clip's
@@ -902,6 +925,17 @@ const TAKEOFF_AT = 0.35;
 const _target = new Map<ClipKey, number>();
 const _wishW = new Map<string, number>();
 const fract = (x: number) => x - Math.floor(x);
+/** Out of spring(): position, velocity. */
+const _spring: [number, number] = [0, 0];
+/**
+ * One step of a critically damped spring of natural rate `rate` (1/s) from x moving at v toward goal, solved exactly
+ * (stable at any step; no overshoot from rest). Writes the new position and velocity to _spring.
+ */
+function spring(x: number, v: number, goal: number, rate: number, dt: number) {
+  const j0 = x - goal, j1 = v + j0 * rate, e = Math.exp(-rate * dt);
+  _spring[0] = e * (j0 + j1 * dt) + goal;
+  _spring[1] = e * (v - j1 * rate * dt);
+}
 const wrapAngle = (a: number) => Math.atan2(Math.sin(a), Math.cos(a));
 const _up = new THREE.Vector3(0, 1, 0);
 const _right = new THREE.Vector3();
