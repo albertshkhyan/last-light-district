@@ -1,0 +1,4633 @@
+{
+ "A_rifle_walkpace": {
+  "segments": {
+   "0s idle (armed, hip)": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      128.9,
+      130.3
+     ],
+     "wristBend": [
+      21.4,
+      22.3
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      115.9,
+      117.4
+     ],
+     "wristBend": [
+      29.3,
+      29.8
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 4.37,
+     "L": 4.31
+    },
+    "chestSwingDeg": 4.2,
+    "shoulderRBobCm": {
+     "x": 1.66,
+     "y": 1.75,
+     "z": 1.81
+    },
+    "gunBobCm": {
+     "x": 1.8,
+     "y": 1.69,
+     "z": 1.76
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.54,
+     "final.farmR": 0.56,
+     "final.handR": 0,
+     "final.uarmL": 0.56,
+     "final.farmL": 0.53,
+     "final.handL": 0.16,
+     "torso.chest": 0.55,
+     "gun.pos": 0.11
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 198,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      121.5,
+      134.9
+     ],
+     "wristBend": [
+      11.9,
+      33
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      71.6,
+      98.1
+     ],
+     "wristBend": [
+      21.3,
+      26.9
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 9.31,
+     "L": 8.74
+    },
+    "chestSwingDeg": 8.04,
+    "shoulderRBobCm": {
+     "x": 5.67,
+     "y": 6.18,
+     "z": 2.03
+    },
+    "gunBobCm": {
+     "x": 3.47,
+     "y": 2.07,
+     "z": 1.34
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 1.71,
+     "final.farmR": 2.27,
+     "final.handR": 0,
+     "final.uarmL": 2.13,
+     "final.farmL": 1.63,
+     "final.handL": 0.16,
+     "torso.chest": 0.6,
+     "gun.pos": 0.27
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      128.8,
+      130.3
+     ],
+     "wristBend": [
+      21.3,
+      22.3
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      115.8,
+      117.4
+     ],
+     "wristBend": [
+      29.3,
+      29.8
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 3.32,
+     "L": 3.65
+    },
+    "chestSwingDeg": 4,
+    "shoulderRBobCm": {
+     "x": 2.07,
+     "y": 1.75,
+     "z": 1.76
+    },
+    "gunBobCm": {
+     "x": 2.02,
+     "y": 1.69,
+     "z": 1.71
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.53,
+     "final.farmR": 0.55,
+     "final.handR": 0,
+     "final.uarmL": 0.5,
+     "final.farmL": 0.59,
+     "final.handL": 0.16,
+     "torso.chest": 0.6,
+     "gun.pos": 0.11
+    }
+   },
+   "9s idle → walk": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      121.5,
+      133.9
+     ],
+     "wristBend": [
+      11.9,
+      33
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      71.6,
+      97.6
+     ],
+     "wristBend": [
+      21.3,
+      26.9
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 8.14,
+     "L": 8.03
+    },
+    "chestSwingDeg": 7.17,
+    "shoulderRBobCm": {
+     "x": 5.66,
+     "y": 6.14,
+     "z": 2.02
+    },
+    "gunBobCm": {
+     "x": 3.36,
+     "y": 2.07,
+     "z": 1.52
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 1.68,
+     "final.farmR": 2.27,
+     "final.handR": 0,
+     "final.uarmL": 2.17,
+     "final.farmL": 1.63,
+     "final.handL": 0.16,
+     "torso.chest": 0.59,
+     "gun.pos": 0.27
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 78,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      121.5,
+      134
+     ],
+     "wristBend": [
+      12,
+      33
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      71.7,
+      96.9
+     ],
+     "wristBend": [
+      21.3,
+      26.9
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 6.87,
+     "L": 6.68
+    },
+    "chestSwingDeg": 6.17,
+    "shoulderRBobCm": {
+     "x": 6.07,
+     "y": 6.17,
+     "z": 2.02
+    },
+    "gunBobCm": {
+     "x": 4.03,
+     "y": 2.66,
+     "z": 1.26
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 1.63,
+     "final.farmR": 2.21,
+     "final.handR": 0,
+     "final.uarmL": 2.11,
+     "final.farmL": 1.63,
+     "final.handL": 0.16,
+     "torso.chest": 0.61,
+     "gun.pos": 0.29
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 48,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      121.5,
+      133.9
+     ],
+     "wristBend": [
+      12.1,
+      33
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      72.6,
+      96.8
+     ],
+     "wristBend": [
+      21.6,
+      26.9
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 5.82,
+     "L": 5.66
+    },
+    "chestSwingDeg": 5.32,
+    "shoulderRBobCm": {
+     "x": 5.65,
+     "y": 6.17,
+     "z": 1.97
+    },
+    "gunBobCm": {
+     "x": 3.36,
+     "y": 2.06,
+     "z": 1.2
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 1.63,
+     "final.farmR": 2.26,
+     "final.handR": 0,
+     "final.uarmL": 2.06,
+     "final.farmL": 1.62,
+     "final.handL": 0.17,
+     "torso.chest": 0.61,
+     "gun.pos": 0.25
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 198,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      121.1,
+      135.1
+     ],
+     "wristBend": [
+      11.6,
+      29.4
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      47.6,
+      63.9
+     ],
+     "wristBend": [
+      24.2,
+      28.1
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 6.78,
+     "L": 6.91
+    },
+    "chestSwingDeg": 6.28,
+    "shoulderRBobCm": {
+     "x": 5.1,
+     "y": 6.22,
+     "z": 1.06
+    },
+    "gunBobCm": {
+     "x": 2.19,
+     "y": 1.21,
+     "z": 0.44
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 1.65,
+     "final.farmR": 3.57,
+     "final.handR": 0,
+     "final.uarmL": 1.71,
+     "final.farmL": 2.52,
+     "final.handL": 0.17,
+     "torso.chest": 0.67,
+     "gun.pos": 0.22
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 78,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      128.8,
+      130.3
+     ],
+     "wristBend": [
+      21.3,
+      22.3
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      115.8,
+      117.4
+     ],
+     "wristBend": [
+      29.3,
+      29.8
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 3.31,
+     "L": 3.64
+    },
+    "chestSwingDeg": 3.99,
+    "shoulderRBobCm": {
+     "x": 1.61,
+     "y": 1.7,
+     "z": 1.76
+    },
+    "gunBobCm": {
+     "x": 1.54,
+     "y": 1.64,
+     "z": 1.71
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.51,
+     "final.farmR": 0.42,
+     "final.handR": 0,
+     "final.uarmL": 0.55,
+     "final.farmL": 0.5,
+     "final.handL": 0.17,
+     "torso.chest": 0.52,
+     "gun.pos": 0.11
+    }
+   }
+  },
+  "transitions": {
+   "2.5s idle → walk": {
+    "clip.chest": {
+     "peak": 2.2,
+     "at": 2.62,
+     "steadyBefore": 0.48
+    },
+    "torso.chest": {
+     "peak": 1.53,
+     "at": 2.64,
+     "steadyBefore": 0.55
+    },
+    "clip.clavR": {
+     "peak": 2.8,
+     "at": 2.62,
+     "steadyBefore": 0.52
+    },
+    "clip.clavL": {
+     "peak": 3.19,
+     "at": 2.62,
+     "steadyBefore": 0.46
+    },
+    "torso.uarmR": {
+     "peak": 4.48,
+     "at": 2.64,
+     "steadyBefore": 0.5
+    },
+    "final.uarmR": {
+     "peak": 3.12,
+     "at": 2.64,
+     "steadyBefore": 0.54
+    },
+    "final.farmR": {
+     "peak": 2.23,
+     "at": 3.02,
+     "steadyBefore": 0.56
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.96,
+     "at": 2.64,
+     "steadyBefore": 0.56
+    },
+    "final.farmL": {
+     "peak": 1.73,
+     "at": 2.67,
+     "steadyBefore": 0.51
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 2.22,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 0.6,
+     "at": 2.65,
+     "steadyBefore": 0.11
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.81,
+     "at": 2.71,
+     "steadyBefore": 0.52
+    }
+   },
+   "6.5s walk → idle": {
+    "clip.chest": {
+     "peak": 2.04,
+     "at": 6.62,
+     "steadyBefore": 0.98
+    },
+    "torso.chest": {
+     "peak": 1.35,
+     "at": 6.69,
+     "steadyBefore": 0.59
+    },
+    "clip.clavR": {
+     "peak": 2.67,
+     "at": 6.62,
+     "steadyBefore": 1.26
+    },
+    "clip.clavL": {
+     "peak": 3.11,
+     "at": 6.62,
+     "steadyBefore": 1.08
+    },
+    "torso.uarmR": {
+     "peak": 3.96,
+     "at": 6.69,
+     "steadyBefore": 2.42
+    },
+    "final.uarmR": {
+     "peak": 2.92,
+     "at": 6.69,
+     "steadyBefore": 1.65
+    },
+    "final.farmR": {
+     "peak": 2.27,
+     "at": 5.95,
+     "steadyBefore": 2.23
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.41,
+     "at": 6.71,
+     "steadyBefore": 2.13
+    },
+    "final.farmL": {
+     "peak": 1.74,
+     "at": 6.72,
+     "steadyBefore": 1.56
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 5.95,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 0.85,
+     "at": 6.71,
+     "steadyBefore": 0.25
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.88,
+     "at": 6.59,
+     "steadyBefore": 0.63
+    }
+   },
+   "9s idle → walk": {
+    "clip.chest": {
+     "peak": 2.51,
+     "at": 9.04,
+     "steadyBefore": 0.53
+    },
+    "torso.chest": {
+     "peak": 1.49,
+     "at": 9.11,
+     "steadyBefore": 0.71
+    },
+    "clip.clavR": {
+     "peak": 3.21,
+     "at": 9.04,
+     "steadyBefore": 0.48
+    },
+    "clip.clavL": {
+     "peak": 3.72,
+     "at": 9.04,
+     "steadyBefore": 0.58
+    },
+    "torso.uarmR": {
+     "peak": 4.43,
+     "at": 9.11,
+     "steadyBefore": 1.81
+    },
+    "final.uarmR": {
+     "peak": 3.35,
+     "at": 9.09,
+     "steadyBefore": 1.45
+    },
+    "final.farmR": {
+     "peak": 2.09,
+     "at": 9.44,
+     "steadyBefore": 0.51
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.63,
+     "at": 9.11,
+     "steadyBefore": 1.53
+    },
+    "final.farmL": {
+     "peak": 1.71,
+     "at": 9.12,
+     "steadyBefore": 1.02
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 9,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 0.65,
+     "at": 9.14,
+     "steadyBefore": 0.55
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 1.56,
+     "at": 9.04,
+     "steadyBefore": 0.55
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "clip.chest": {
+     "peak": 0.86,
+     "at": 11.27,
+     "steadyBefore": 0.86
+    },
+    "torso.chest": {
+     "peak": 0.58,
+     "at": 11.84,
+     "steadyBefore": 0.54
+    },
+    "clip.clavR": {
+     "peak": 1.18,
+     "at": 11.84,
+     "steadyBefore": 1.26
+    },
+    "clip.clavL": {
+     "peak": 1.06,
+     "at": 11.85,
+     "steadyBefore": 1.06
+    },
+    "torso.uarmR": {
+     "peak": 2.39,
+     "at": 11.22,
+     "steadyBefore": 2.41
+    },
+    "final.uarmR": {
+     "peak": 1.64,
+     "at": 11.37,
+     "steadyBefore": 1.69
+    },
+    "final.farmR": {
+     "peak": 2.27,
+     "at": 11.39,
+     "steadyBefore": 2.29
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.14,
+     "at": 11.84,
+     "steadyBefore": 2.17
+    },
+    "final.farmL": {
+     "peak": 1.52,
+     "at": 11.39,
+     "steadyBefore": 1.63
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 10.92,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 0.27,
+     "at": 11.81,
+     "steadyBefore": 0.27
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.57,
+     "at": 11.49,
+     "steadyBefore": 0.65
+    }
+   },
+   "13.5s walking (new heading)": {
+    "clip.chest": {
+     "peak": 0.95,
+     "at": 13.24,
+     "steadyBefore": 0.88
+    },
+    "torso.chest": {
+     "peak": 0.63,
+     "at": 13.84,
+     "steadyBefore": 0.58
+    },
+    "clip.clavR": {
+     "peak": 1.23,
+     "at": 13.27,
+     "steadyBefore": 1.2
+    },
+    "clip.clavL": {
+     "peak": 1.09,
+     "at": 13.76,
+     "steadyBefore": 1.07
+    },
+    "torso.uarmR": {
+     "peak": 2.4,
+     "at": 13.19,
+     "steadyBefore": 2.37
+    },
+    "final.uarmR": {
+     "peak": 1.62,
+     "at": 13.36,
+     "steadyBefore": 1.64
+    },
+    "final.farmR": {
+     "peak": 2.22,
+     "at": 13.6,
+     "steadyBefore": 2.27
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.13,
+     "at": 13.81,
+     "steadyBefore": 2.14
+    },
+    "final.farmL": {
+     "peak": 1.63,
+     "at": 13.36,
+     "steadyBefore": 1.52
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 13.97,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 0.26,
+     "at": 13.76,
+     "steadyBefore": 0.29
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.59,
+     "at": 13.62,
+     "steadyBefore": 0.62
+    }
+   },
+   "15s walk → strafe right": {
+    "clip.chest": {
+     "peak": 0.96,
+     "at": 15.15,
+     "steadyBefore": 0.95
+    },
+    "torso.chest": {
+     "peak": 0.97,
+     "at": 15.19,
+     "steadyBefore": 0.63
+    },
+    "clip.clavR": {
+     "peak": 1.26,
+     "at": 15.17,
+     "steadyBefore": 1.25
+    },
+    "clip.clavL": {
+     "peak": 1.48,
+     "at": 15.17,
+     "steadyBefore": 1.09
+    },
+    "torso.uarmR": {
+     "peak": 2.66,
+     "at": 15.12,
+     "steadyBefore": 2.4
+    },
+    "final.uarmR": {
+     "peak": 1.46,
+     "at": 14.57,
+     "steadyBefore": 1.62
+    },
+    "final.farmR": {
+     "peak": 2.21,
+     "at": 15.49,
+     "steadyBefore": 2.22
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.06,
+     "at": 14.79,
+     "steadyBefore": 2.13
+    },
+    "final.farmL": {
+     "peak": 1.38,
+     "at": 15.29,
+     "steadyBefore": 1.63
+    },
+    "final.handL": {
+     "peak": 0.17,
+     "at": 15.55,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 0.77,
+     "at": 15.2,
+     "steadyBefore": 0.26
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.88,
+     "at": 15.07,
+     "steadyBefore": 0.59
+    }
+   },
+   "19s strafe → idle": {
+    "clip.chest": {
+     "peak": 2.1,
+     "at": 19.14,
+     "steadyBefore": 0.93
+    },
+    "torso.chest": {
+     "peak": 1.99,
+     "at": 19.19,
+     "steadyBefore": 0.67
+    },
+    "clip.clavR": {
+     "peak": 2.25,
+     "at": 19.16,
+     "steadyBefore": 1.13
+    },
+    "clip.clavL": {
+     "peak": 2.74,
+     "at": 19.14,
+     "steadyBefore": 1.36
+    },
+    "torso.uarmR": {
+     "peak": 2.82,
+     "at": 19.19,
+     "steadyBefore": 0.61
+    },
+    "final.uarmR": {
+     "peak": 2.71,
+     "at": 19.19,
+     "steadyBefore": 1.63
+    },
+    "final.farmR": {
+     "peak": 3.55,
+     "at": 18.42,
+     "steadyBefore": 3.57
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.52,
+     "at": 19.19,
+     "steadyBefore": 1.71
+    },
+    "final.farmL": {
+     "peak": 3.18,
+     "at": 19.24,
+     "steadyBefore": 2.47
+    },
+    "final.handL": {
+     "peak": 0.17,
+     "at": 19.2,
+     "steadyBefore": 0.17
+    },
+    "gun.pos": {
+     "peak": 1.36,
+     "at": 19.22,
+     "steadyBefore": 0.22
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 1.2,
+     "at": 19.17,
+     "steadyBefore": 0.72
+    }
+   }
+  },
+  "clusters": [
+   {
+    "t": 2.5391,
+    "seg": "idle → walk",
+    "dt": 0.0167,
+    "keys": [
+     "clip.uarmR:3.81/0.92",
+     "clip.clavL:2.55/0.57",
+     "clip.uarmL:2.75/0.53",
+     "clip.farmL:2.78/0.64",
+     "clip.clavR:2.58/0.62",
+     "clip.clavL:2.88/0.57",
+     "clip.uarmL:3.02/0.54",
+     "clip.farmL:3.11/0.71",
+     "clip.handL:3.04/0.72",
+     "clip.clavL:3.08/0.57",
+     "clip.handL:3.3/0.75"
+    ]
+   },
+   {
+    "t": 2.6055,
+    "seg": "idle → walk",
+    "dt": 0.0167,
+    "keys": [
+     "clip.clavL:2.97/0.62",
+     "clip.clavL:3.19/0.72"
+    ]
+   },
+   {
+    "t": 9.0212,
+    "seg": "idle → walk",
+    "dt": 0.017,
+    "keys": [
+     "clip.clavR:2.51/0.51",
+     "clip.clavL:2.9/0.35",
+     "clip.uarmR:5.61/0.78",
+     "clip.uarmL:2.8/0.3",
+     "clip.farmL:3.17/0.61",
+     "clip.handR:4.06/0.83",
+     "clip.handL:3.17/0.4",
+     "clip.chest:2.51/0.32",
+     "clip.clavR:3.21/0.51",
+     "clip.clavL:3.72/0.35",
+     "clip.uarmR:7.19/0.99",
+     "clip.uarmL:3.61/0.36",
+     "clip.farmL:4.07/0.69",
+     "clip.handR:5.17/0.99",
+     "clip.handL:4.08/0.54",
+     "clip.clavR:3.11/0.51",
+     "clip.clavL:3.67/0.52",
+     "clip.uarmR:7/1.39",
+     "clip.uarmL:3.54/0.55",
+     "clip.farmL:3.97/0.78",
+     "clip.handR:5.03/1.21",
+     "clip.handL:4.03/0.61",
+     "final.uarmR:2.64/0.56"
+    ]
+   },
+   {
+    "t": 9.0718,
+    "seg": "idle → walk",
+    "dt": 0.0166,
+    "keys": [
+     "clip.clavR:2.76/0.51",
+     "clip.clavL:3.24/0.58",
+     "clip.uarmR:6.14/1.44",
+     "clip.uarmL:3.11/0.55",
+     "clip.handL:3.6/0.77",
+     "torso.uarmR:3.79/0.92",
+     "final.uarmR:3.13/0.56",
+     "clip.clavL:2.8/0.59",
+     "torso.uarmR:4.28/1.05",
+     "final.uarmR:3.35/0.56",
+     "torso.uarmR:4.43/1.05",
+     "final.uarmR:3.29/0.78"
+    ]
+   },
+   {
+    "t": 15.0722,
+    "seg": "walk → strafe right",
+    "dt": 0.0174,
+    "keys": [
+     "clip.hips:2.78/0.47",
+     "clip.spine:2.79/0.44",
+     "clip.hips:3.09/0.47",
+     "clip.spine:3.12/0.44",
+     "clip.uarmR:5.15/0.93",
+     "torso.farmR:5.66/1.38",
+     "clip.hips:2.94/0.47",
+     "clip.spine:2.95/0.44",
+     "clip.uarmR:3.94/0.86",
+     "clip.hips:2.6/0.47",
+     "clip.spine:2.63/0.44"
+    ]
+   }
+  ]
+ },
+ "B_pistol_walkpace": {
+  "segments": {
+   "0s idle (armed, hip)": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      77.9,
+      79.8
+     ],
+     "wristBend": [
+      51.8,
+      52.9
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      98.6,
+      100.6
+     ],
+     "wristBend": [
+      83.3,
+      84.4
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 4.22,
+     "L": 4.34
+    },
+    "chestSwingDeg": 4.33,
+    "shoulderRBobCm": {
+     "x": 1.09,
+     "y": 1.75,
+     "z": 2.4
+    },
+    "gunBobCm": {
+     "x": 1.08,
+     "y": 1.69,
+     "z": 2.33
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.51,
+     "final.farmR": 0.52,
+     "final.handR": 0,
+     "final.uarmL": 0.53,
+     "final.farmL": 0.53,
+     "final.handL": 0,
+     "torso.chest": 0.58,
+     "gun.pos": 0.11
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 198,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      73,
+      85.7
+     ],
+     "wristBend": [
+      48.5,
+      56.2
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      52.4,
+      72.6
+     ],
+     "wristBend": [
+      54,
+      65.7
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 6.63,
+     "L": 6.2
+    },
+    "chestSwingDeg": 5.73,
+    "shoulderRBobCm": {
+     "x": 6.05,
+     "y": 6.19,
+     "z": 2.41
+    },
+    "gunBobCm": {
+     "x": 3.65,
+     "y": 2.08,
+     "z": 1.73
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 2.34,
+     "final.farmR": 1.4,
+     "final.handR": 0,
+     "final.uarmL": 2.38,
+     "final.farmL": 1.33,
+     "final.handL": 0,
+     "torso.chest": 0.62,
+     "gun.pos": 0.25
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      77.9,
+      80
+     ],
+     "wristBend": [
+      51.8,
+      52.9
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      98.6,
+      100.6
+     ],
+     "wristBend": [
+      83.3,
+      84.5
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 3.1,
+     "L": 3.46
+    },
+    "chestSwingDeg": 3.65,
+    "shoulderRBobCm": {
+     "x": 0.82,
+     "y": 1.7,
+     "z": 2.46
+    },
+    "gunBobCm": {
+     "x": 0.89,
+     "y": 1.65,
+     "z": 2.38
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.5,
+     "final.farmR": 0.54,
+     "final.handR": 0,
+     "final.uarmL": 0.51,
+     "final.farmL": 0.52,
+     "final.handL": 0,
+     "torso.chest": 0.53,
+     "gun.pos": 0.11
+    }
+   },
+   "9s idle → walk": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      73,
+      86.2
+     ],
+     "wristBend": [
+      48.5,
+      56.6
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      52.4,
+      72.6
+     ],
+     "wristBend": [
+      54,
+      65.7
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 8.45,
+     "L": 7.74
+    },
+    "chestSwingDeg": 7.28,
+    "shoulderRBobCm": {
+     "x": 6.05,
+     "y": 6.15,
+     "z": 2.41
+    },
+    "gunBobCm": {
+     "x": 3.65,
+     "y": 2.07,
+     "z": 1.41
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 2.33,
+     "final.farmR": 1.36,
+     "final.handR": 0,
+     "final.uarmL": 2.33,
+     "final.farmL": 1.31,
+     "final.handL": 0,
+     "torso.chest": 0.58,
+     "gun.pos": 0.26
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 78,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      72.9,
+      84.6
+     ],
+     "wristBend": [
+      48.7,
+      55.6
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      52.7,
+      72.8
+     ],
+     "wristBend": [
+      54.2,
+      65.8
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 8.75,
+     "L": 8.46
+    },
+    "chestSwingDeg": 7.77,
+    "shoulderRBobCm": {
+     "x": 6.07,
+     "y": 6.17,
+     "z": 2.4
+    },
+    "gunBobCm": {
+     "x": 3.75,
+     "y": 2.45,
+     "z": 1.5
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 2.23,
+     "final.farmR": 1.3,
+     "final.handR": 0,
+     "final.uarmL": 2.37,
+     "final.farmL": 1.23,
+     "final.handL": 0,
+     "torso.chest": 0.56,
+     "gun.pos": 0.32
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 48,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      73,
+      84.8
+     ],
+     "wristBend": [
+      48.5,
+      55.5
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      52.4,
+      72.6
+     ],
+     "wristBend": [
+      54.1,
+      65.3
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 8.94,
+     "L": 8.55
+    },
+    "chestSwingDeg": 7.57,
+    "shoulderRBobCm": {
+     "x": 6.04,
+     "y": 5.82,
+     "z": 2.4
+    },
+    "gunBobCm": {
+     "x": 3.38,
+     "y": 1.97,
+     "z": 1.4
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 2.26,
+     "final.farmR": 1.37,
+     "final.handR": 0,
+     "final.uarmL": 2.35,
+     "final.farmL": 1.16,
+     "final.handL": 0,
+     "torso.chest": 0.56,
+     "gun.pos": 0.25
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 198,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      73.7,
+      81.4
+     ],
+     "wristBend": [
+      48.5,
+      55.6
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      20,
+      27.9
+     ],
+     "wristBend": [
+      34.5,
+      44.3
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 6.19,
+     "L": 6.63
+    },
+    "chestSwingDeg": 5.72,
+    "shoulderRBobCm": {
+     "x": 4.63,
+     "y": 6.25,
+     "z": 0.73
+    },
+    "gunBobCm": {
+     "x": 1.99,
+     "y": 1.21,
+     "z": 0.28
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 1.69,
+     "final.farmR": 2.06,
+     "final.handR": 0,
+     "final.uarmL": 2.13,
+     "final.farmL": 2.34,
+     "final.handL": 0,
+     "torso.chest": 0.68,
+     "gun.pos": 0.21
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 78,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      77.9,
+      80
+     ],
+     "wristBend": [
+      51.8,
+      52.9
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      98.6,
+      100.5
+     ],
+     "wristBend": [
+      83.3,
+      84.5
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 3.06,
+     "L": 3.4
+    },
+    "chestSwingDeg": 3.77,
+    "shoulderRBobCm": {
+     "x": 0.79,
+     "y": 1.65,
+     "z": 2.46
+    },
+    "gunBobCm": {
+     "x": 0.84,
+     "y": 1.6,
+     "z": 2.38
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.46,
+     "final.farmR": 0.52,
+     "final.handR": 0,
+     "final.uarmL": 0.48,
+     "final.farmL": 0.49,
+     "final.handL": 0,
+     "torso.chest": 0.51,
+     "gun.pos": 0.11
+    }
+   }
+  },
+  "transitions": {
+   "2.5s idle → walk": {
+    "clip.chest": {
+     "peak": 1.78,
+     "at": 2.54,
+     "steadyBefore": 0.54
+    },
+    "torso.chest": {
+     "peak": 1.17,
+     "at": 2.59,
+     "steadyBefore": 0.53
+    },
+    "clip.clavR": {
+     "peak": 2.08,
+     "at": 2.54,
+     "steadyBefore": 0.47
+    },
+    "clip.clavL": {
+     "peak": 2.85,
+     "at": 2.54,
+     "steadyBefore": 0.48
+    },
+    "torso.uarmR": {
+     "peak": 1.9,
+     "at": 2.59,
+     "steadyBefore": 0.55
+    },
+    "final.uarmR": {
+     "peak": 2.2,
+     "at": 2.56,
+     "steadyBefore": 0.55
+    },
+    "final.farmR": {
+     "peak": 1.11,
+     "at": 2.54,
+     "steadyBefore": 0.52
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.15,
+     "at": 3.09,
+     "steadyBefore": 0.53
+    },
+    "final.farmL": {
+     "peak": 1.9,
+     "at": 2.56,
+     "steadyBefore": 0.53
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 1.1,
+     "at": 2.63,
+     "steadyBefore": 0.11
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 1.23,
+     "at": 2.54,
+     "steadyBefore": 0.55
+    }
+   },
+   "6.5s walk → idle": {
+    "clip.chest": {
+     "peak": 1.22,
+     "at": 6.63,
+     "steadyBefore": 0.89
+    },
+    "torso.chest": {
+     "peak": 1.15,
+     "at": 6.68,
+     "steadyBefore": 0.62
+    },
+    "clip.clavR": {
+     "peak": 1.44,
+     "at": 6.59,
+     "steadyBefore": 1.21
+    },
+    "clip.clavL": {
+     "peak": 2.08,
+     "at": 6.61,
+     "steadyBefore": 1.08
+    },
+    "torso.uarmR": {
+     "peak": 2.39,
+     "at": 6.46,
+     "steadyBefore": 2.42
+    },
+    "final.uarmR": {
+     "peak": 2.82,
+     "at": 6.58,
+     "steadyBefore": 2.29
+    },
+    "final.farmR": {
+     "peak": 1.39,
+     "at": 6.14,
+     "steadyBefore": 1.4
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.51,
+     "at": 6.56,
+     "steadyBefore": 2.34
+    },
+    "final.farmL": {
+     "peak": 2.39,
+     "at": 6.71,
+     "steadyBefore": 1.29
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 0.94,
+     "at": 6.68,
+     "steadyBefore": 0.25
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.69,
+     "at": 6.59,
+     "steadyBefore": 0.59
+    }
+   },
+   "9s idle → walk": {
+    "clip.chest": {
+     "peak": 1.36,
+     "at": 9.04,
+     "steadyBefore": 0.51
+    },
+    "torso.chest": {
+     "peak": 0.93,
+     "at": 9.09,
+     "steadyBefore": 0.64
+    },
+    "clip.clavR": {
+     "peak": 1.44,
+     "at": 9.04,
+     "steadyBefore": 0.5
+    },
+    "clip.clavL": {
+     "peak": 2.29,
+     "at": 9.04,
+     "steadyBefore": 0.55
+    },
+    "torso.uarmR": {
+     "peak": 1.92,
+     "at": 9.59,
+     "steadyBefore": 0.82
+    },
+    "final.uarmR": {
+     "peak": 2.19,
+     "at": 9.59,
+     "steadyBefore": 0.67
+    },
+    "final.farmR": {
+     "peak": 1.21,
+     "at": 9.58,
+     "steadyBefore": 0.54
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.35,
+     "at": 9.58,
+     "steadyBefore": 0.75
+    },
+    "final.farmL": {
+     "peak": 1.84,
+     "at": 9.04,
+     "steadyBefore": 1.07
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 0.89,
+     "at": 9.11,
+     "steadyBefore": 0.43
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 1.19,
+     "at": 9.04,
+     "steadyBefore": 0.56
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "clip.chest": {
+     "peak": 0.95,
+     "at": 11.53,
+     "steadyBefore": 0.97
+    },
+    "torso.chest": {
+     "peak": 0.61,
+     "at": 12.04,
+     "steadyBefore": 0.61
+    },
+    "clip.clavR": {
+     "peak": 1.29,
+     "at": 11.51,
+     "steadyBefore": 1.22
+    },
+    "clip.clavL": {
+     "peak": 1.11,
+     "at": 11.49,
+     "steadyBefore": 1.11
+    },
+    "torso.uarmR": {
+     "peak": 2.38,
+     "at": 10.94,
+     "steadyBefore": 2.39
+    },
+    "final.uarmR": {
+     "peak": 2.29,
+     "at": 11.58,
+     "steadyBefore": 2.33
+    },
+    "final.farmR": {
+     "peak": 1.37,
+     "at": 11.58,
+     "steadyBefore": 1.36
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.32,
+     "at": 11.04,
+     "steadyBefore": 2.35
+    },
+    "final.farmL": {
+     "peak": 1.3,
+     "at": 11.08,
+     "steadyBefore": 1.31
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 0.29,
+     "at": 11.94,
+     "steadyBefore": 0.26
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.66,
+     "at": 11.38,
+     "steadyBefore": 0.67
+    }
+   },
+   "13.5s walking (new heading)": {
+    "clip.chest": {
+     "peak": 0.97,
+     "at": 13.46,
+     "steadyBefore": 0.95
+    },
+    "torso.chest": {
+     "peak": 0.64,
+     "at": 13.58,
+     "steadyBefore": 0.61
+    },
+    "clip.clavR": {
+     "peak": 1.19,
+     "at": 12.98,
+     "steadyBefore": 1.29
+    },
+    "clip.clavL": {
+     "peak": 1.09,
+     "at": 13.96,
+     "steadyBefore": 1.11
+    },
+    "torso.uarmR": {
+     "peak": 2.36,
+     "at": 13.88,
+     "steadyBefore": 2.35
+    },
+    "final.uarmR": {
+     "peak": 2.29,
+     "at": 13.56,
+     "steadyBefore": 2.29
+    },
+    "final.farmR": {
+     "peak": 1.36,
+     "at": 13.54,
+     "steadyBefore": 1.37
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.33,
+     "at": 13.53,
+     "steadyBefore": 2.37
+    },
+    "final.farmL": {
+     "peak": 1.23,
+     "at": 13.08,
+     "steadyBefore": 1.27
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 0.25,
+     "at": 13.26,
+     "steadyBefore": 0.32
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.59,
+     "at": 13.29,
+     "steadyBefore": 0.66
+    }
+   },
+   "15s walk → strafe right": {
+    "clip.chest": {
+     "peak": 2.54,
+     "at": 15.09,
+     "steadyBefore": 0.97
+    },
+    "torso.chest": {
+     "peak": 1.25,
+     "at": 15.14,
+     "steadyBefore": 0.64
+    },
+    "clip.clavR": {
+     "peak": 3.46,
+     "at": 15.09,
+     "steadyBefore": 1.19
+    },
+    "clip.clavL": {
+     "peak": 3.48,
+     "at": 15.09,
+     "steadyBefore": 1.09
+    },
+    "torso.uarmR": {
+     "peak": 2.38,
+     "at": 14.86,
+     "steadyBefore": 2.37
+    },
+    "final.uarmR": {
+     "peak": 2.89,
+     "at": 15.16,
+     "steadyBefore": 2.29
+    },
+    "final.farmR": {
+     "peak": 2.23,
+     "at": 15.49,
+     "steadyBefore": 1.36
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 3.39,
+     "at": 15.19,
+     "steadyBefore": 2.33
+    },
+    "final.farmL": {
+     "peak": 3.15,
+     "at": 15.08,
+     "steadyBefore": 1.23
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 1.03,
+     "at": 15.13,
+     "steadyBefore": 0.25
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 1.24,
+     "at": 15.08,
+     "steadyBefore": 0.59
+    }
+   },
+   "19s strafe → idle": {
+    "clip.chest": {
+     "peak": 2.66,
+     "at": 19.16,
+     "steadyBefore": 0.96
+    },
+    "torso.chest": {
+     "peak": 2.22,
+     "at": 19.19,
+     "steadyBefore": 0.67
+    },
+    "clip.clavR": {
+     "peak": 3.23,
+     "at": 19.14,
+     "steadyBefore": 1.18
+    },
+    "clip.clavL": {
+     "peak": 3.75,
+     "at": 19.14,
+     "steadyBefore": 1.42
+    },
+    "torso.uarmR": {
+     "peak": 2.81,
+     "at": 19.21,
+     "steadyBefore": 0.68
+    },
+    "final.uarmR": {
+     "peak": 3.21,
+     "at": 19.19,
+     "steadyBefore": 1.64
+    },
+    "final.farmR": {
+     "peak": 2.06,
+     "at": 18.91,
+     "steadyBefore": 2.02
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 5.16,
+     "at": 19.19,
+     "steadyBefore": 2.13
+    },
+    "final.farmL": {
+     "peak": 5.34,
+     "at": 19.19,
+     "steadyBefore": 2.34
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 1.13,
+     "at": 19.23,
+     "steadyBefore": 0.21
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 1.15,
+     "at": 19.23,
+     "steadyBefore": 0.8
+    }
+   }
+  },
+  "clusters": [
+   {
+    "t": 2.5264,
+    "seg": "idle → walk",
+    "dt": 0.0161,
+    "keys": [
+     "clip.uarmR:2.53/0.43",
+     "clip.clavL:2.85/0.33",
+     "clip.uarmR:3.17/0.43",
+     "clip.clavL:2.71/0.45",
+     "clip.uarmR:2.89/0.44"
+    ]
+   },
+   {
+    "t": 15.0772,
+    "seg": "walk → strafe right",
+    "dt": 0.0179,
+    "keys": [
+     "clip.hips:3.58/0.54",
+     "clip.spine:3.57/0.47",
+     "clip.hips:3.76/0.54",
+     "clip.spine:3.78/0.47",
+     "clip.hips:3.37/0.54",
+     "clip.spine:3.36/0.42",
+     "clip.hips:2.92/0.54",
+     "clip.spine:2.87/0.4"
+    ]
+   },
+   {
+    "t": 19.1752,
+    "seg": "strafe → idle",
+    "dt": 0.0166,
+    "keys": [
+     "final.farmL:5.14/1.14",
+     "final.farmL:5.34/1.14",
+     "final.farmL:5.13/1.14"
+    ]
+   },
+   {
+    "t": 19.2252,
+    "seg": "strafe → idle",
+    "dt": 0.0167,
+    "keys": [
+     "final.farmL:4.82/1.14"
+    ]
+   }
+  ]
+ },
+ "C_rifle_keys": {
+  "segments": {
+   "0s idle (armed, hip)": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      128.8,
+      130.2
+     ],
+     "wristBend": [
+      21.3,
+      22.1
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      115.8,
+      117.3
+     ],
+     "wristBend": [
+      29.3,
+      29.8
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 3.03,
+     "L": 3.4
+    },
+    "chestSwingDeg": 3.71,
+    "shoulderRBobCm": {
+     "x": 1.6,
+     "y": 1.7,
+     "z": 1.81
+    },
+    "gunBobCm": {
+     "x": 1.56,
+     "y": 1.64,
+     "z": 1.76
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.57,
+     "final.farmR": 0.51,
+     "final.handR": 0,
+     "final.uarmL": 0.49,
+     "final.farmL": 0.56,
+     "final.handL": 0.16,
+     "torso.chest": 0.54,
+     "gun.pos": 0.11
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 198,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      107.7,
+      140.6
+     ],
+     "wristBend": [
+      9.2,
+      51.8
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      64,
+      97.1
+     ],
+     "wristBend": [
+      18.7,
+      37.1
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 14.39,
+     "L": 14.16
+    },
+    "chestSwingDeg": 13.29,
+    "shoulderRBobCm": {
+     "x": 8.17,
+     "y": 19.6,
+     "z": 1.82
+    },
+    "gunBobCm": {
+     "x": 5.41,
+     "y": 5.86,
+     "z": 0.88
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 5.8,
+     "final.farmR": 9.7,
+     "final.handR": 0,
+     "final.uarmL": 5.49,
+     "final.farmL": 6.26,
+     "final.handL": 0.16,
+     "torso.chest": 1.08,
+     "gun.pos": 0.63
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      128.8,
+      130.3
+     ],
+     "wristBend": [
+      21.3,
+      22.3
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      115.8,
+      117.4
+     ],
+     "wristBend": [
+      29.3,
+      29.8
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 4.84,
+     "L": 4.96
+    },
+    "chestSwingDeg": 5.13,
+    "shoulderRBobCm": {
+     "x": 2.07,
+     "y": 1.75,
+     "z": 1.79
+    },
+    "gunBobCm": {
+     "x": 2.02,
+     "y": 1.69,
+     "z": 1.79
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.48,
+     "final.farmR": 0.54,
+     "final.handR": 0,
+     "final.uarmL": 0.52,
+     "final.farmL": 0.5,
+     "final.handL": 0.16,
+     "torso.chest": 0.53,
+     "gun.pos": 0.12
+    }
+   },
+   "9s idle → walk": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      107.7,
+      141
+     ],
+     "wristBend": [
+      9.1,
+      51.9
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      64,
+      100.1
+     ],
+     "wristBend": [
+      19,
+      38.1
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 14.12,
+     "L": 13.72
+    },
+    "chestSwingDeg": 12.42,
+    "shoulderRBobCm": {
+     "x": 8.16,
+     "y": 19.51,
+     "z": 1.85
+    },
+    "gunBobCm": {
+     "x": 6.21,
+     "y": 5.86,
+     "z": 0.95
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 5.61,
+     "final.farmR": 9.72,
+     "final.handR": 0,
+     "final.uarmL": 5.57,
+     "final.farmL": 6.54,
+     "final.handL": 0.16,
+     "torso.chest": 1.12,
+     "gun.pos": 0.65
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "frames": 78,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      107.6,
+      140.4
+     ],
+     "wristBend": [
+      9.2,
+      51
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      63.9,
+      100.9
+     ],
+     "wristBend": [
+      19,
+      32.5
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 10.07,
+     "L": 9.79
+    },
+    "chestSwingDeg": 9.25,
+    "shoulderRBobCm": {
+     "x": 8.83,
+     "y": 19.53,
+     "z": 1.83
+    },
+    "gunBobCm": {
+     "x": 7.38,
+     "y": 14.14,
+     "z": 1.38
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 5.56,
+     "final.farmR": 9.57,
+     "final.handR": 0,
+     "final.uarmL": 3.59,
+     "final.farmL": 5.79,
+     "final.handL": 0.16,
+     "torso.chest": 1.08,
+     "gun.pos": 1.93
+    }
+   },
+   "13.5s walking (new heading)": {
+    "frames": 48,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      107.7,
+      140.6
+     ],
+     "wristBend": [
+      9.2,
+      51
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      64,
+      96.5
+     ],
+     "wristBend": [
+      19.1,
+      36.9
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 9.86,
+     "L": 9.64
+    },
+    "chestSwingDeg": 9,
+    "shoulderRBobCm": {
+     "x": 8.16,
+     "y": 17.59,
+     "z": 1.81
+    },
+    "gunBobCm": {
+     "x": 4.83,
+     "y": 5.61,
+     "z": 0.69
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 5.07,
+     "final.farmR": 7.31,
+     "final.handR": 0,
+     "final.uarmL": 5.44,
+     "final.farmL": 6.24,
+     "final.handL": 0.15,
+     "torso.chest": 0.92,
+     "gun.pos": 0.59
+    }
+   },
+   "15s walk → strafe right": {
+    "frames": 198,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      110.5,
+      140.5
+     ],
+     "wristBend": [
+      9.7,
+      52.2
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      69.3,
+      95.9
+     ],
+     "wristBend": [
+      18.5,
+      36.1
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 11.54,
+     "L": 11.44
+    },
+    "chestSwingDeg": 11.02,
+    "shoulderRBobCm": {
+     "x": 6.93,
+     "y": 19.6,
+     "z": 3.24
+    },
+    "gunBobCm": {
+     "x": 4.47,
+     "y": 5.86,
+     "z": 1.78
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 6.3,
+     "final.farmR": 10,
+     "final.handR": 0,
+     "final.uarmL": 5.18,
+     "final.farmL": 6.16,
+     "final.handL": 0.16,
+     "torso.chest": 1.09,
+     "gun.pos": 0.61
+    }
+   },
+   "19s strafe → idle": {
+    "frames": 78,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      121.2,
+      138.1
+     ],
+     "wristBend": [
+      16.9,
+      25.6
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      72.8,
+      121
+     ],
+     "wristBend": [
+      23.2,
+      32.2
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 21.11,
+     "L": 25.72
+    },
+    "chestSwingDeg": 17.12,
+    "shoulderRBobCm": {
+     "x": 6.1,
+     "y": 3.52,
+     "z": 9.36
+    },
+    "gunBobCm": {
+     "x": 5.74,
+     "y": 3.39,
+     "z": 8.77
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 3.4,
+     "final.farmR": 3.15,
+     "final.handR": 0,
+     "final.uarmL": 3.75,
+     "final.farmL": 5.32,
+     "final.handL": 0.16,
+     "torso.chest": 2.16,
+     "gun.pos": 1.1
+    }
+   }
+  },
+  "transitions": {
+   "2.5s idle → walk": {
+    "clip.chest": {
+     "peak": 4.15,
+     "at": 2.99,
+     "steadyBefore": 0.49
+    },
+    "torso.chest": {
+     "peak": 2.01,
+     "at": 2.68,
+     "steadyBefore": 0.52
+    },
+    "clip.clavR": {
+     "peak": 4.5,
+     "at": 2.99,
+     "steadyBefore": 0.52
+    },
+    "clip.clavL": {
+     "peak": 4.5,
+     "at": 2.99,
+     "steadyBefore": 0.57
+    },
+    "torso.uarmR": {
+     "peak": 3.29,
+     "at": 2.69,
+     "steadyBefore": 0.48
+    },
+    "final.uarmR": {
+     "peak": 5.28,
+     "at": 3.01,
+     "steadyBefore": 0.57
+    },
+    "final.farmR": {
+     "peak": 9.88,
+     "at": 3.01,
+     "steadyBefore": 0.51
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 3.09,
+     "at": 3.01,
+     "steadyBefore": 0.48
+    },
+    "final.farmL": {
+     "peak": 4.95,
+     "at": 3.01,
+     "steadyBefore": 0.56
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 2.23,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 1.37,
+     "at": 2.69,
+     "steadyBefore": 0.11
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 3.36,
+     "at": 2.94,
+     "steadyBefore": 0.55
+    }
+   },
+   "6.5s walk → idle": {
+    "clip.chest": {
+     "peak": 4.61,
+     "at": 6.34,
+     "steadyBefore": 4.63
+    },
+    "torso.chest": {
+     "peak": 1.45,
+     "at": 6.68,
+     "steadyBefore": 1.01
+    },
+    "clip.clavR": {
+     "peak": 4.76,
+     "at": 6.34,
+     "steadyBefore": 4.76
+    },
+    "clip.clavL": {
+     "peak": 4.74,
+     "at": 6.34,
+     "steadyBefore": 4.74
+    },
+    "torso.uarmR": {
+     "peak": 2.65,
+     "at": 5.99,
+     "steadyBefore": 2.66
+    },
+    "final.uarmR": {
+     "peak": 5.46,
+     "at": 5.93,
+     "steadyBefore": 5.6
+    },
+    "final.farmR": {
+     "peak": 9.7,
+     "at": 5.93,
+     "steadyBefore": 9.63
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 5.45,
+     "at": 6.41,
+     "steadyBefore": 5.36
+    },
+    "final.farmL": {
+     "peak": 6.23,
+     "at": 6.43,
+     "steadyBefore": 6.24
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 6.04,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 1.15,
+     "at": 6.58,
+     "steadyBefore": 0.6
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 4.01,
+     "at": 6.34,
+     "steadyBefore": 4.04
+    }
+   },
+   "9s idle → walk": {
+    "clip.chest": {
+     "peak": 3.59,
+     "at": 9.29,
+     "steadyBefore": 1.02
+    },
+    "torso.chest": {
+     "peak": 2.2,
+     "at": 9.14,
+     "steadyBefore": 1.08
+    },
+    "clip.clavR": {
+     "peak": 3.96,
+     "at": 9.11,
+     "steadyBefore": 1.21
+    },
+    "clip.clavL": {
+     "peak": 4.87,
+     "at": 9.03,
+     "steadyBefore": 1.36
+    },
+    "torso.uarmR": {
+     "peak": 4.34,
+     "at": 9.13,
+     "steadyBefore": 1.93
+    },
+    "final.uarmR": {
+     "peak": 3.87,
+     "at": 9.13,
+     "steadyBefore": 1.81
+    },
+    "final.farmR": {
+     "peak": 6.54,
+     "at": 9.28,
+     "steadyBefore": 0.54
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 3.1,
+     "at": 9.58,
+     "steadyBefore": 1.59
+    },
+    "final.farmL": {
+     "peak": 4.04,
+     "at": 9.28,
+     "steadyBefore": 1.74
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 8.54,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 1.44,
+     "at": 9.21,
+     "steadyBefore": 1.09
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 3.02,
+     "at": 9.26,
+     "steadyBefore": 0.63
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "clip.chest": {
+     "peak": 4.61,
+     "at": 11.63,
+     "steadyBefore": 4.63
+    },
+    "torso.chest": {
+     "peak": 1.05,
+     "at": 11.26,
+     "steadyBefore": 1.12
+    },
+    "clip.clavR": {
+     "peak": 4.73,
+     "at": 11.63,
+     "steadyBefore": 4.77
+    },
+    "clip.clavL": {
+     "peak": 4.73,
+     "at": 11.63,
+     "steadyBefore": 4.74
+    },
+    "torso.uarmR": {
+     "peak": 2.71,
+     "at": 11.28,
+     "steadyBefore": 2.71
+    },
+    "final.uarmR": {
+     "peak": 5.61,
+     "at": 11.21,
+     "steadyBefore": 5.5
+    },
+    "final.farmR": {
+     "peak": 9.7,
+     "at": 11.21,
+     "steadyBefore": 9.72
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 5.24,
+     "at": 11.69,
+     "steadyBefore": 5.57
+    },
+    "final.farmL": {
+     "peak": 7.01,
+     "at": 11.69,
+     "steadyBefore": 6.54
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 12.04,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 1.57,
+     "at": 12.09,
+     "steadyBefore": 1.02
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 4.04,
+     "at": 11.63,
+     "steadyBefore": 4
+    }
+   },
+   "13.5s walking (new heading)": {
+    "clip.chest": {
+     "peak": 4.62,
+     "at": 13.58,
+     "steadyBefore": 4.61
+    },
+    "torso.chest": {
+     "peak": 1.04,
+     "at": 13.19,
+     "steadyBefore": 1.08
+    },
+    "clip.clavR": {
+     "peak": 4.76,
+     "at": 13.58,
+     "steadyBefore": 4.73
+    },
+    "clip.clavL": {
+     "peak": 4.73,
+     "at": 13.58,
+     "steadyBefore": 4.73
+    },
+    "torso.uarmR": {
+     "peak": 2.68,
+     "at": 13.21,
+     "steadyBefore": 2.65
+    },
+    "final.uarmR": {
+     "peak": 5.56,
+     "at": 13.14,
+     "steadyBefore": 5.02
+    },
+    "final.farmR": {
+     "peak": 9.57,
+     "at": 13.16,
+     "steadyBefore": 8.41
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 5.35,
+     "at": 13.64,
+     "steadyBefore": 5.24
+    },
+    "final.farmL": {
+     "peak": 6.23,
+     "at": 13.66,
+     "steadyBefore": 7.01
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 13.04,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 0.61,
+     "at": 14.08,
+     "steadyBefore": 1.93
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 3.97,
+     "at": 13.58,
+     "steadyBefore": 4.04
+    }
+   },
+   "15s walk → strafe right": {
+    "clip.chest": {
+     "peak": 4.59,
+     "at": 14.54,
+     "steadyBefore": 4.62
+    },
+    "torso.chest": {
+     "peak": 0.99,
+     "at": 15.09,
+     "steadyBefore": 1.04
+    },
+    "clip.clavR": {
+     "peak": 4.76,
+     "at": 14.54,
+     "steadyBefore": 4.76
+    },
+    "clip.clavL": {
+     "peak": 4.72,
+     "at": 14.54,
+     "steadyBefore": 4.73
+    },
+    "torso.uarmR": {
+     "peak": 2.48,
+     "at": 15.23,
+     "steadyBefore": 2.69
+    },
+    "final.uarmR": {
+     "peak": 5.51,
+     "at": 15.06,
+     "steadyBefore": 5.56
+    },
+    "final.farmR": {
+     "peak": 8.09,
+     "at": 15.08,
+     "steadyBefore": 9.7
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 5.44,
+     "at": 14.61,
+     "steadyBefore": 5.35
+    },
+    "final.farmL": {
+     "peak": 6.48,
+     "at": 15.59,
+     "steadyBefore": 6.23
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 15.04,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 1.67,
+     "at": 15.19,
+     "steadyBefore": 0.71
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 4,
+     "at": 14.54,
+     "steadyBefore": 3.97
+    }
+   },
+   "19s strafe → idle": {
+    "clip.chest": {
+     "peak": 4.63,
+     "at": 18.43,
+     "steadyBefore": 4.64
+    },
+    "torso.chest": {
+     "peak": 1.39,
+     "at": 19.16,
+     "steadyBefore": 1.07
+    },
+    "clip.clavR": {
+     "peak": 4.78,
+     "at": 18.44,
+     "steadyBefore": 4.77
+    },
+    "clip.clavL": {
+     "peak": 4.75,
+     "at": 18.44,
+     "steadyBefore": 4.75
+    },
+    "torso.uarmR": {
+     "peak": 2.53,
+     "at": 19.01,
+     "steadyBefore": 2.68
+    },
+    "final.uarmR": {
+     "peak": 6.21,
+     "at": 18.98,
+     "steadyBefore": 6.3
+    },
+    "final.farmR": {
+     "peak": 9.89,
+     "at": 18.99,
+     "steadyBefore": 10
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 5.13,
+     "at": 18.49,
+     "steadyBefore": 5.18
+    },
+    "final.farmL": {
+     "peak": 6.14,
+     "at": 18.51,
+     "steadyBefore": 6.16
+    },
+    "final.handL": {
+     "peak": 0.16,
+     "at": 19.04,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 1.4,
+     "at": 19.11,
+     "steadyBefore": 0.6
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 4.08,
+     "at": 18.43,
+     "steadyBefore": 4.01
+    }
+   }
+  },
+  "clusters": [
+   {
+    "t": 2.5258,
+    "seg": "idle → walk",
+    "dt": 0.0169,
+    "keys": [
+     "clip.hips:2.68/0.59",
+     "clip.spine:2.64/0.46",
+     "clip.uarmL:4.73/0.68",
+     "clip.farmR:2.85/0.39",
+     "clip.farmL:7.07/1.7",
+     "clip.handR:3.36/0.67",
+     "clip.handL:8.95/1.85",
+     "torso.hips:2.68/0.59",
+     "torso.farmR:3.72/0.92",
+     "torso.farmL:6.32/0.4",
+     "torso.handR:4.66/0.76",
+     "torso.handL:7.37/0.52",
+     "final.hips:2.68/0.59",
+     "final.farmL:4.24/0.44",
+     "torso.farmL:4.08/0.8",
+     "torso.handL:5.2/0.71"
+    ]
+   },
+   {
+    "t": 9.0263,
+    "seg": "idle → walk",
+    "dt": 0.0174,
+    "keys": [
+     "clip.hips:3.11/0.42",
+     "clip.spine:3.14/0.43",
+     "clip.chest:2.92/0.49",
+     "clip.neck:2.99/0.43",
+     "clip.clavR:3.84/0.46",
+     "clip.clavL:4.87/0.49",
+     "clip.uarmR:7.25/0.83",
+     "clip.uarmL:3.74/0.9",
+     "clip.handL:5.45/1.26",
+     "torso.hips:3.11/0.42",
+     "final.hips:3.11/0.42",
+     "final.uarmL:2.84/0.53",
+     "final.farmR:3.32/0.68",
+     "final.farmL:2.91/0.42"
+    ]
+   },
+   {
+    "t": 12.1424,
+    "seg": "walking: 90° turn right (1.0 s)",
+    "dt": 0.0168,
+    "keys": [
+     "final.farmR:6.21/1.54"
+    ]
+   },
+   {
+    "t": 19.1259,
+    "seg": "strafe → idle",
+    "dt": 0.0169,
+    "keys": [
+     "torso.hips:6.81/1.35",
+     "final.hips:6.81/1.35",
+     "torso.hips:7.28/1.35",
+     "final.hips:7.28/1.35",
+     "torso.hips:6.69/1.35",
+     "final.hips:6.69/1.35",
+     "torso.hips:5.94/1.35",
+     "final.hips:5.94/1.35"
+    ]
+   },
+   {
+    "t": 20.3923,
+    "seg": "strafe → idle",
+    "dt": 0.0166,
+    "keys": [
+     "clip.hips:9.35/0.54",
+     "clip.spine:9.34/0.42",
+     "clip.chest:6.73/0.34",
+     "clip.neck:6.04/0.41",
+     "clip.head:3.15/0.33",
+     "clip.clavR:8.09/0.36",
+     "clip.clavL:9.58/0.51",
+     "clip.uarmR:9.37/0.35",
+     "clip.uarmL:9.17/0.62",
+     "clip.farmR:7.98/0.46",
+     "clip.farmL:9.02/0.54",
+     "clip.handR:8.22/0.5",
+     "clip.handL:9.77/0.73",
+     "torso.head:3.71/0.44",
+     "final.head:3.71/0.44",
+     "final.uarmR:3.4/0.77",
+     "final.farmR:2.7/0.38",
+     "shoulderPosR:2.69/0.11",
+     "clip.hips:5.25/0.54",
+     "clip.spine:5.23/0.44",
+     "clip.chest:3.82/0.4",
+     "clip.neck:3.4/0.33",
+     "clip.clavR:4.6/0.38",
+     "clip.clavL:5.45/0.51",
+     "clip.uarmR:5.33/0.47",
+     "clip.uarmL:5.28/0.62",
+     "clip.farmR:4.52/0.46",
+     "clip.farmL:5.15/0.54",
+     "clip.handR:4.61/0.5",
+     "clip.handL:5.53/0.73",
+     "clip.hips:3.43/0.6",
+     "clip.spine:3.39/0.46",
+     "clip.chest:2.54/0.5",
+     "clip.clavR:3.04/0.51",
+     "clip.clavL:3.59/0.52",
+     "clip.uarmR:3.53/0.48",
+     "clip.uarmL:3.52/0.63",
+     "clip.farmR:2.99/0.53",
+     "clip.farmL:3.43/0.57",
+     "clip.handR:3/0.51",
+     "clip.handL:3.61/0.77",
+     "clip.uarmR:2.57/0.51",
+     "clip.farmL:2.53/0.61"
+    ]
+   },
+   {
+    "t": 20.6257,
+    "seg": "strafe → idle",
+    "dt": 0.0167,
+    "keys": [
+     "clip.hips:6.54/1.03",
+     "clip.spine:6.55/0.94",
+     "clip.chest:4.72/0.81",
+     "clip.neck:4.17/0.73",
+     "clip.clavR:5.86/0.99",
+     "clip.clavL:6.85/1.09",
+     "clip.uarmR:6.5/1.14",
+     "clip.uarmL:7.16/1.17",
+     "clip.farmR:5.82/0.95",
+     "clip.farmL:6.54/1.14",
+     "clip.handR:5.72/0.86",
+     "clip.handL:6.56/1.02",
+     "final.farmR:3.15/0.77",
+     "clip.hips:6.21/0.98",
+     "clip.spine:6.21/0.86",
+     "clip.chest:4.48/0.69",
+     "clip.neck:3.99/0.58",
+     "clip.clavR:5.54/0.79",
+     "clip.clavL:6.5/0.89",
+     "clip.uarmR:6.14/1.05",
+     "clip.uarmL:6.76/1.03",
+     "clip.farmR:5.47/0.87",
+     "clip.farmL:6.2/0.95",
+     "clip.handR:5.43/0.83",
+     "clip.handL:6.22/0.9",
+     "clip.hips:5.12/0.86",
+     "clip.spine:5.12/0.82",
+     "clip.chest:3.71/0.61",
+     "clip.neck:3.3/0.54",
+     "clip.clavR:4.56/0.78",
+     "clip.clavL:5.39/0.86",
+     "clip.uarmR:5.06/0.85",
+     "clip.uarmL:5.56/0.85",
+     "clip.farmR:4.48/0.65",
+     "clip.farmL:5.14/0.73",
+     "clip.handR:4.48/0.72",
+     "clip.handL:5.16/0.82",
+     "clip.hips:3.81/0.78",
+     "clip.spine:3.83/0.64",
+     "clip.chest:2.78/0.56",
+     "clip.clavR:3.4/0.76",
+     "clip.clavL:4.01/0.75",
+     "clip.uarmR:3.78/0.8",
+     "clip.uarmL:4.12/0.75",
+     "clip.farmR:3.3/0.62",
+     "clip.farmL:3.84/0.71",
+     "clip.handR:3.37/0.53",
+     "clip.handL:3.85/0.79"
+    ]
+   },
+   {
+    "t": 20.6924,
+    "seg": "strafe → idle",
+    "dt": 0.0167,
+    "keys": [
+     "clip.hips:2.69/0.62",
+     "clip.spine:2.67/0.48",
+     "clip.clavL:2.8/0.68",
+     "clip.uarmR:2.63/0.63",
+     "clip.uarmL:2.81/0.66",
+     "clip.farmL:2.68/0.61"
+    ]
+   }
+  ]
+ },
+ "D_rifle_stand_turns": {
+  "segments": {
+   "0s idle (armed, hip)": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      119.4,
+      134.3
+     ],
+     "wristBend": [
+      15.8,
+      24.7
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      78.7,
+      118.9
+     ],
+     "wristBend": [
+      22.5,
+      30.5
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 18.05,
+     "L": 22.61
+    },
+    "chestSwingDeg": 14.92,
+    "shoulderRBobCm": {
+     "x": 7.05,
+     "y": 4.93,
+     "z": 7.32
+    },
+    "gunBobCm": {
+     "x": 6.62,
+     "y": 2.41,
+     "z": 6.9
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 2.87,
+     "final.farmR": 3.69,
+     "final.handR": 0,
+     "final.uarmL": 2.14,
+     "final.farmL": 4.58,
+     "final.handL": 0.16,
+     "torso.chest": 1.99,
+     "gun.pos": 1.15
+    }
+   },
+   "2.5s idle → walk": {
+    "frames": 198,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      124.5,
+      135.6
+     ],
+     "wristBend": [
+      19.6,
+      23.8
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      97,
+      120.6
+     ],
+     "wristBend": [
+      23.2,
+      32.3
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 8.9,
+     "L": 12.31
+    },
+    "chestSwingDeg": 7.36,
+    "shoulderRBobCm": {
+     "x": 3.96,
+     "y": 5.06,
+     "z": 5.78
+    },
+    "gunBobCm": {
+     "x": 3.53,
+     "y": 3.85,
+     "z": 4.59
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 2.74,
+     "final.farmR": 3.24,
+     "final.handR": 0,
+     "final.uarmL": 2.24,
+     "final.farmL": 6.62,
+     "final.handL": 0.16,
+     "torso.chest": 1.31,
+     "gun.pos": 0.76
+    }
+   },
+   "6.5s walk → idle": {
+    "frames": 108,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      118.3,
+      135.5
+     ],
+     "wristBend": [
+      15.2,
+      24.7
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      60.7,
+      120.7
+     ],
+     "wristBend": [
+      22.8,
+      32.4
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 24.9,
+     "L": 30.02
+    },
+    "chestSwingDeg": 20.72,
+    "shoulderRBobCm": {
+     "x": 11.31,
+     "y": 4.73,
+     "z": 9.67
+    },
+    "gunBobCm": {
+     "x": 10.97,
+     "y": 4.41,
+     "z": 9.57
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 3.56,
+     "final.farmR": 3.13,
+     "final.handR": 0,
+     "final.uarmL": 4.29,
+     "final.farmL": 6.33,
+     "final.handL": 0.16,
+     "torso.chest": 2.6,
+     "gun.pos": 1.33
+    }
+   },
+   "9s idle → walk": {
+    "frames": 79,
+    "R": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      128.8,
+      130.3
+     ],
+     "wristBend": [
+      21.3,
+      22.3
+     ]
+    },
+    "L": {
+     "ikErrCm": [
+      0,
+      0
+     ],
+     "overreachCm": [
+      0,
+      0
+     ],
+     "elbowFlex": [
+      115.8,
+      117.4
+     ],
+     "wristBend": [
+      29.3,
+      29.8
+     ]
+    },
+    "clavSwingDeg": {
+     "R": 4.18,
+     "L": 3.92
+    },
+    "chestSwingDeg": 3.89,
+    "shoulderRBobCm": {
+     "x": 2.07,
+     "y": 1.74,
+     "z": 1.71
+    },
+    "gunBobCm": {
+     "x": 2.03,
+     "y": 1.65,
+     "z": 1.66
+    },
+    "handLvsGunCm": 0.01,
+    "peakStep": {
+     "final.uarmR": 0.57,
+     "final.farmR": 0.54,
+     "final.handR": 0,
+     "final.uarmL": 0.53,
+     "final.farmL": 0.53,
+     "final.handL": 0.15,
+     "torso.chest": 0.48,
+     "gun.pos": 0.11
+    }
+   }
+  },
+  "transitions": {
+   "2.5s idle → walk": {
+    "clip.chest": {
+     "peak": 5.41,
+     "at": 2.09,
+     "steadyBefore": 0.55
+    },
+    "torso.chest": {
+     "peak": 1.99,
+     "at": 2.47,
+     "steadyBefore": 0.45
+    },
+    "clip.clavR": {
+     "peak": 6.42,
+     "at": 2.09,
+     "steadyBefore": 0.52
+    },
+    "clip.clavL": {
+     "peak": 7.67,
+     "at": 2.09,
+     "steadyBefore": 0.55
+    },
+    "torso.uarmR": {
+     "peak": 2.99,
+     "at": 2.49,
+     "steadyBefore": 0.54
+    },
+    "final.uarmR": {
+     "peak": 2.87,
+     "at": 2.47,
+     "steadyBefore": 0.47
+    },
+    "final.farmR": {
+     "peak": 3.69,
+     "at": 2.42,
+     "steadyBefore": 0.53
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 2.14,
+     "at": 2.16,
+     "steadyBefore": 0.51
+    },
+    "final.farmL": {
+     "peak": 4.58,
+     "at": 2.42,
+     "steadyBefore": 0.54
+    },
+    "final.handL": {
+     "peak": 0.15,
+     "at": 2.39,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 1.15,
+     "at": 2.49,
+     "steadyBefore": 0.11
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 3.31,
+     "at": 2.09,
+     "steadyBefore": 0.46
+    }
+   },
+   "6.5s walk → idle": {
+    "clip.chest": {
+     "peak": 0.55,
+     "at": 6.54,
+     "steadyBefore": 4.92
+    },
+    "torso.chest": {
+     "peak": 0.58,
+     "at": 6.74,
+     "steadyBefore": 1.31
+    },
+    "clip.clavR": {
+     "peak": 0.54,
+     "at": 6.64,
+     "steadyBefore": 5.48
+    },
+    "clip.clavL": {
+     "peak": 0.5,
+     "at": 6.69,
+     "steadyBefore": 6.4
+    },
+    "torso.uarmR": {
+     "peak": 0.53,
+     "at": 6.32,
+     "steadyBefore": 2.16
+    },
+    "final.uarmR": {
+     "peak": 0.5,
+     "at": 7.06,
+     "steadyBefore": 2.74
+    },
+    "final.farmR": {
+     "peak": 0.52,
+     "at": 7.06,
+     "steadyBefore": 3.24
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 0.58,
+     "at": 6.44,
+     "steadyBefore": 2.24
+    },
+    "final.farmL": {
+     "peak": 0.49,
+     "at": 6.24,
+     "steadyBefore": 6.62
+    },
+    "final.handL": {
+     "peak": 0.15,
+     "at": 5.99,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 0.11,
+     "at": 6.26,
+     "steadyBefore": 0.76
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.5,
+     "at": 7.01,
+     "steadyBefore": 3.72
+    }
+   },
+   "9s idle → walk": {
+    "clip.chest": {
+     "peak": 5.05,
+     "at": 8.84,
+     "steadyBefore": 4.97
+    },
+    "torso.chest": {
+     "peak": 2.6,
+     "at": 8.91,
+     "steadyBefore": 1.42
+    },
+    "clip.clavR": {
+     "peak": 6.21,
+     "at": 8.84,
+     "steadyBefore": 5.47
+    },
+    "clip.clavL": {
+     "peak": 7.52,
+     "at": 8.84,
+     "steadyBefore": 6.36
+    },
+    "torso.uarmR": {
+     "peak": 3.66,
+     "at": 8.91,
+     "steadyBefore": 2.19
+    },
+    "final.uarmR": {
+     "peak": 3.56,
+     "at": 8.89,
+     "steadyBefore": 2.69
+    },
+    "final.farmR": {
+     "peak": 3.13,
+     "at": 8.84,
+     "steadyBefore": 3.09
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 4.29,
+     "at": 8.91,
+     "steadyBefore": 2.39
+    },
+    "final.farmL": {
+     "peak": 4.01,
+     "at": 8.92,
+     "steadyBefore": 6.33
+    },
+    "final.handL": {
+     "peak": 0.15,
+     "at": 8.79,
+     "steadyBefore": 0.16
+    },
+    "gun.pos": {
+     "peak": 1.33,
+     "at": 8.91,
+     "steadyBefore": 0.71
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 2.55,
+     "at": 8.84,
+     "steadyBefore": 3.74
+    }
+   },
+   "11.5s walking: 90° turn right (1.0 s)": {
+    "clip.chest": {
+     "peak": 0.24,
+     "at": 10.94,
+     "steadyBefore": 0.5
+    },
+    "torso.chest": {
+     "peak": 0.33,
+     "at": 10.96,
+     "steadyBefore": 0.48
+    },
+    "clip.clavR": {
+     "peak": 0.33,
+     "at": 10.97,
+     "steadyBefore": 0.52
+    },
+    "clip.clavL": {
+     "peak": 0.39,
+     "at": 10.92,
+     "steadyBefore": 0.54
+    },
+    "torso.uarmR": {
+     "peak": 0.46,
+     "at": 10.92,
+     "steadyBefore": 0.54
+    },
+    "final.uarmR": {
+     "peak": 0.45,
+     "at": 10.96,
+     "steadyBefore": 0.57
+    },
+    "final.farmR": {
+     "peak": 0.45,
+     "at": 10.97,
+     "steadyBefore": 0.54
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 0.53,
+     "at": 11.01,
+     "steadyBefore": 0.49
+    },
+    "final.farmL": {
+     "peak": 0.31,
+     "at": 11.01,
+     "steadyBefore": 0.53
+    },
+    "final.handL": {
+     "peak": 0.15,
+     "at": 11.01,
+     "steadyBefore": 0.15
+    },
+    "gun.pos": {
+     "peak": 0.08,
+     "at": 11.01,
+     "steadyBefore": 0.11
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0.48,
+     "at": 11.01,
+     "steadyBefore": 0.46
+    }
+   },
+   "13.5s walking (new heading)": {
+    "clip.chest": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "torso.chest": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "clip.clavR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "clip.clavL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "torso.uarmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.farmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.farmL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    }
+   },
+   "15s walk → strafe right": {
+    "clip.chest": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "torso.chest": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "clip.clavR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "clip.clavL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "torso.uarmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.farmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.farmL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    }
+   },
+   "19s strafe → idle": {
+    "clip.chest": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "torso.chest": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "clip.clavR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "clip.clavL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "torso.uarmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.farmR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.handR": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.uarmL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.farmL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.handL": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.pos": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "gun.rot": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    },
+    "final.head": {
+     "peak": 0,
+     "at": 0,
+     "steadyBefore": 0
+    }
+   }
+  },
+  "clusters": [
+   {
+    "t": 2.0906,
+    "seg": "idle (armed, hip)",
+    "dt": 0.0166,
+    "keys": [
+     "clip.hips:8.83/0.32",
+     "clip.spine:8.83/0.48",
+     "clip.chest:5.41/0.26",
+     "clip.neck:5.11/0.22",
+     "clip.head:2.64/0.29",
+     "clip.clavR:6.42/0.35",
+     "clip.clavL:7.67/0.31",
+     "clip.uarmR:7.59/0.3",
+     "clip.uarmL:5.53/0.34",
+     "clip.farmR:6.62/0.37",
+     "clip.farmL:8.16/0.57",
+     "clip.handR:7.37/0.26",
+     "clip.handL:9.05/0.5",
+     "torso.hips:10.17/2.2",
+     "torso.spine:7.86/1.46",
+     "torso.head:3.31/0.39",
+     "torso.farmR:2.8/0.64",
+     "torso.farmL:3.91/0.7",
+     "torso.handR:4.7/0.59",
+     "torso.handL:5.7/0.46",
+     "final.hips:10.17/2.2",
+     "final.spine:7.86/1.46",
+     "final.head:3.31/0.39",
+     "final.farmR:2.61/0.4",
+     "final.farmL:4.41/0.33",
+     "clip.hips:4.87/0.32",
+     "clip.spine:4.86/0.48",
+     "clip.chest:2.91/0.29",
+     "clip.neck:2.79/0.22",
+     "clip.clavR:3.43/0.35",
+     "clip.clavL:4.11/0.31",
+     "clip.uarmR:4.11/0.36",
+     "clip.uarmL:2.78/0.42",
+     "clip.farmR:3.6/0.37",
+     "clip.farmL:4.41/0.57",
+     "clip.handR:4.17/0.31",
+     "clip.handL:5.06/0.5",
+     "torso.farmL:3.07/0.7",
+     "torso.handR:2.67/0.59",
+     "torso.handL:3.95/0.47",
+     "clip.hips:3.15/0.32",
+     "clip.spine:3.1/0.48",
+     "clip.clavL:2.55/0.33",
+     "clip.uarmR:2.58/0.4",
+     "clip.farmL:2.8/0.61",
+     "clip.handR:2.73/0.32",
+     "clip.handL:3.32/0.5",
+     "torso.farmL:2.91/0.7",
+     "torso.handL:3.4/0.47"
+    ]
+   },
+   {
+    "t": 2.1407,
+    "seg": "idle (armed, hip)",
+    "dt": 0.0168,
+    "keys": [
+     "torso.handL:3.04/0.47",
+     "torso.handL:2.72/0.47"
+    ]
+   },
+   {
+    "t": 2.424,
+    "seg": "idle (armed, hip)",
+    "dt": 0.0167,
+    "keys": [
+     "clip.hips:6.24/0.45",
+     "clip.spine:6.23/0.48",
+     "clip.chest:3.62/0.38",
+     "clip.neck:3.46/0.03",
+     "clip.clavR:3.92/0.44",
+     "clip.clavL:4.77/0.41",
+     "clip.uarmR:5.23/0.47",
+     "clip.farmR:4.36/0.4",
+     "clip.farmL:5.33/0.57",
+     "clip.handR:4.6/0.55",
+     "clip.handL:6.08/0.43",
+     "torso.head:2.6/0.53",
+     "torso.farmL:3.91/0.92",
+     "torso.handL:4.61/0.87",
+     "final.head:2.6/0.53",
+     "final.farmR:3.69/0.64",
+     "clip.hips:5.96/0.38",
+     "clip.spine:5.94/0.4",
+     "clip.chest:3.47/0.38",
+     "clip.neck:3.31/0",
+     "clip.clavR:3.76/0.42",
+     "clip.clavL:4.56/0.41",
+     "clip.uarmR:4.99/0.4",
+     "clip.farmR:4.14/0.39",
+     "clip.farmL:5.17/0.57",
+     "clip.handR:4.39/0.55",
+     "clip.handL:5.84/0.39",
+     "torso.farmL:4.09/0.7",
+     "torso.handL:4.75/0.61",
+     "final.farmR:3.31/0.64",
+     "clip.hips:4.92/0.35",
+     "clip.spine:4.92/0.37",
+     "clip.chest:2.87/0.37",
+     "clip.neck:2.74/0",
+     "clip.clavR:3.1/0.41",
+     "clip.clavL:3.78/0.41",
+     "clip.uarmR:4.11/0.38",
+     "clip.farmR:3.42/0.39",
+     "clip.farmL:4.31/0.53",
+     "clip.handR:3.64/0.55",
+     "clip.handL:4.83/0.38",
+     "torso.farmL:3.79/0.63",
+     "torso.handL:4.28/0.55"
+    ]
+   },
+   {
+    "t": 2.4741,
+    "seg": "idle (armed, hip)",
+    "dt": 0.0166,
+    "keys": [
+     "clip.hips:3.65/0.29",
+     "clip.spine:3.65/0.35",
+     "clip.clavL:2.84/0.41",
+     "clip.uarmR:3.05/0.47",
+     "clip.farmR:2.6/0.39",
+     "clip.farmL:3.17/0.51",
+     "clip.handR:2.75/0.55",
+     "clip.handL:3.58/0.37",
+     "torso.clavL:2.78/0.57",
+     "torso.uarmR:2.89/0.65",
+     "torso.farmL:3.21/0.56",
+     "torso.handL:3.54/0.47",
+     "final.clavL:2.78/0.57",
+     "final.uarmR:2.87/0.71",
+     "clip.hips:2.53/0.27",
+     "clip.spine:2.52/0.31",
+     "torso.clavL:2.93/0.49",
+     "torso.uarmR:2.99/0.58",
+     "torso.farmR:2.58/0.64",
+     "torso.farmL:2.59/0.5",
+     "torso.handR:2.64/0.61",
+     "torso.handL:2.84/0.47",
+     "final.clavL:2.93/0.49",
+     "final.uarmR:2.86/0.7",
+     "torso.clavL:2.81/0.46",
+     "torso.uarmR:2.82/0.54",
+     "torso.handR:2.5/0.61",
+     "final.clavL:2.81/0.46",
+     "final.uarmR:2.64/0.65",
+     "final.farmL:3.43/0.83"
+    ]
+   },
+   {
+    "t": 5.524,
+    "seg": "idle → walk",
+    "dt": 0.016,
+    "keys": [
+     "clip.hips:8.56/0.81",
+     "clip.spine:8.55/0.87",
+     "clip.chest:4.92/0.45",
+     "clip.neck:4.7/0.54",
+     "clip.head:2.58/0.5",
+     "clip.clavR:5.48/0.49",
+     "clip.clavL:6.4/0.65",
+     "clip.uarmR:6.65/0.67",
+     "clip.uarmL:4.08/0.47",
+     "clip.farmR:6.15/0.46",
+     "clip.farmL:7.46/0.83",
+     "clip.handR:6.51/0.39",
+     "clip.handL:8.32/0.92",
+     "torso.hips:11.51/1.21",
+     "torso.spine:8.63/1.34",
+     "torso.head:3.72/0.46",
+     "torso.handL:5.85/1.44",
+     "final.hips:11.51/1.21",
+     "final.spine:8.63/1.34",
+     "final.head:3.72/0.46",
+     "final.farmR:3.24/0.64",
+     "final.farmL:6.62/1.11",
+     "shoulderPosR:2.51/0.35",
+     "clip.hips:4.77/0.81",
+     "clip.spine:4.78/0.87",
+     "clip.chest:2.8/0.45",
+     "clip.neck:2.6/0.54",
+     "clip.clavR:3.06/0.5",
+     "clip.clavL:3.57/0.65",
+     "clip.uarmR:3.73/0.67",
+     "clip.farmR:3.41/0.46",
+     "clip.farmL:4.05/0.83",
+     "clip.handR:3.54/0.39",
+     "clip.handL:4.42/0.92",
+     "torso.hips:7.8/1.21",
+     "torso.spine:5.5/1.34",
+     "final.hips:7.8/1.21",
+     "final.spine:5.5/1.34",
+     "torso.hips:6.08/1.21",
+     "final.hips:6.08/1.21"
+    ]
+   },
+   {
+    "t": 5.5741,
+    "seg": "idle → walk",
+    "dt": 0.0168,
+    "keys": [
+     "torso.hips:5.18/1.21",
+     "final.hips:5.18/1.21"
+    ]
+   },
+   {
+    "t": 5.6241,
+    "seg": "idle → walk",
+    "dt": 0.0168,
+    "keys": [
+     "clip.hips:4.91/0.81",
+     "clip.spine:4.9/0.87",
+     "clip.chest:2.88/0.45",
+     "clip.neck:2.73/0.54",
+     "clip.clavR:3.09/0.5",
+     "clip.clavL:3.7/0.65",
+     "clip.uarmR:3.86/0.67",
+     "clip.uarmL:2.51/0.47",
+     "clip.farmR:3.43/0.46",
+     "clip.farmL:4.15/0.83",
+     "clip.handR:3.48/0.39",
+     "clip.handL:4.43/0.92",
+     "torso.head:3.11/0.57",
+     "final.head:3.11/0.57",
+     "clip.hips:4.45/0.81",
+     "clip.spine:4.43/0.87",
+     "clip.chest:2.61/0.45",
+     "clip.clavR:2.76/0.5",
+     "clip.clavL:3.34/0.65",
+     "clip.uarmR:3.45/0.67",
+     "clip.farmR:3.02/0.46",
+     "clip.farmL:3.81/0.83",
+     "clip.handR:3.08/0.39",
+     "clip.handL:4.07/0.92",
+     "clip.hips:3.59/0.81",
+     "clip.spine:3.59/0.87",
+     "clip.clavL:2.74/0.65",
+     "clip.uarmR:2.78/0.67"
+    ]
+   },
+   {
+    "t": 8.0407,
+    "seg": "walk → idle",
+    "dt": 0.0167,
+    "keys": [
+     "torso.hips:4.15/0.3",
+     "final.hips:4.15/0.3",
+     "torso.hips:4.17/0.3",
+     "final.hips:4.17/0.3",
+     "clip.hips:8.47/0.57",
+     "clip.spine:8.45/0.63",
+     "clip.chest:4.97/0.54",
+     "clip.neck:4.69/0.42",
+     "clip.head:2.56/0.33",
+     "clip.clavR:5.47/0.54",
+     "clip.clavL:6.36/0.75",
+     "clip.uarmR:6.62/0.7",
+     "clip.uarmL:4.56/1.03",
+     "clip.farmR:6/0.65",
+     "clip.farmL:7.07/0.78",
+     "clip.handR:5.99/0.73",
+     "clip.handL:7.36/1.2",
+     "torso.hips:7.65/0.3",
+     "torso.spine:6.7/0.6",
+     "torso.head:3.74/0.42",
+     "torso.farmL:4.03/0.98",
+     "final.hips:7.65/0.3",
+     "final.spine:6.7/0.6",
+     "final.head:3.74/0.42",
+     "final.farmR:3.09/0.36",
+     "final.farmL:6.33/0.68",
+     "clip.hips:4.73/0.57",
+     "clip.spine:4.74/0.63",
+     "clip.chest:2.83/0.54",
+     "clip.neck:2.65/0.44",
+     "clip.clavR:3.1/0.68",
+     "clip.clavL:3.63/0.75",
+     "clip.uarmR:3.74/0.7",
+     "clip.farmR:3.42/0.66",
+     "clip.farmL:3.83/0.81",
+     "clip.handR:3.33/0.73",
+     "torso.hips:3.86/0.34",
+     "torso.spine:3.53/0.6",
+     "final.hips:3.86/0.34",
+     "final.spine:3.53/0.6"
+    ]
+   },
+   {
+    "t": 8.1073,
+    "seg": "walk → idle",
+    "dt": 0.0166,
+    "keys": [
+     "clip.hips:3.06/0.57",
+     "clip.spine:3.08/0.63",
+     "final.farmL:3.17/0.68",
+     "final.farmL:2.95/0.68"
+    ]
+   },
+   {
+    "t": 8.8407,
+    "seg": "walk → idle",
+    "dt": 0.0166,
+    "keys": [
+     "clip.hips:7.06/0.25",
+     "clip.spine:7.08/0.31",
+     "clip.chest:5.05/0.34",
+     "clip.neck:4.5/0.36",
+     "clip.clavR:6.21/0.49",
+     "clip.clavL:7.52/0.37",
+     "clip.uarmR:7.28/0.44",
+     "clip.uarmL:7.17/0.32",
+     "clip.farmR:6.26/0.42",
+     "clip.farmL:7.15/0.37",
+     "clip.handR:6.13/0.31",
+     "clip.handL:7.1/0.73",
+     "torso.head:2.55/0.37",
+     "final.head:2.55/0.37",
+     "final.farmR:3.13/0.71",
+     "final.farmL:3.51/0.86",
+     "clip.hips:6.8/0.26",
+     "clip.spine:6.8/0.29",
+     "clip.chest:4.87/0.27",
+     "clip.neck:4.35/0.36",
+     "clip.clavR:6.01/0.49",
+     "clip.clavL:7.23/0.33",
+     "clip.uarmR:7.04/0.44",
+     "clip.uarmL:6.99/0.32",
+     "clip.farmR:5.99/0.42",
+     "clip.farmL:6.87/0.37",
+     "clip.handR:5.88/0.31",
+     "clip.handL:6.83/0.73",
+     "clip.hips:5.63/0.25",
+     "clip.spine:5.61/0.27",
+     "clip.chest:4.01/0.27",
+     "clip.neck:3.59/0.36",
+     "clip.clavR:4.98/0.49",
+     "clip.clavL:5.96/0.27",
+     "clip.uarmR:5.83/0.44",
+     "clip.uarmL:5.88/0.26",
+     "clip.farmR:4.92/0.42",
+     "clip.farmL:5.67/0.37",
+     "clip.handR:4.85/0.31",
+     "clip.handL:5.65/0.73",
+     "torso.clavL:2.79/0.56",
+     "torso.uarmR:2.87/0.55",
+     "torso.uarmL:2.72/0.67",
+     "final.clavL:2.79/0.56",
+     "final.uarmR:3.16/0.56"
+    ]
+   },
+   {
+    "t": 8.8907,
+    "seg": "walk → idle",
+    "dt": 0.0165,
+    "keys": [
+     "clip.hips:4.16/0.25",
+     "clip.spine:4.16/0.27",
+     "clip.chest:2.99/0.27",
+     "clip.neck:2.64/0.35",
+     "clip.clavR:3.71/0.49",
+     "clip.clavL:4.44/0.27",
+     "clip.uarmR:4.34/0.42",
+     "clip.uarmL:4.45/0.23",
+     "clip.farmR:3.62/0.42",
+     "clip.farmL:4.2/0.37",
+     "clip.handR:3.6/0.29",
+     "clip.handL:4.16/0.73",
+     "torso.chest:2.57/0.58",
+     "torso.clavR:2.98/0.5",
+     "torso.clavL:3.46/0.56",
+     "torso.uarmR:3.48/0.55",
+     "torso.uarmL:3.38/0.67",
+     "torso.farmL:3.16/0.71",
+     "torso.handR:2.81/0.67",
+     "torso.handL:3.09/0.77",
+     "final.chest:2.57/0.58",
+     "final.clavR:2.98/0.5",
+     "final.clavL:3.46/0.56",
+     "final.uarmR:3.56/0.56",
+     "clip.hips:2.88/0.25",
+     "clip.spine:2.87/0.27",
+     "clip.clavR:2.59/0.48",
+     "clip.clavL:3.04/0.25",
+     "clip.uarmR:2.97/0.42",
+     "clip.uarmL:3.15/0.23",
+     "clip.farmL:2.89/0.33",
+     "clip.handR:2.52/0.29",
+     "torso.chest:2.6/0.58",
+     "torso.clavR:3.12/0.5",
+     "torso.clavL:3.69/0.56",
+     "torso.uarmR:3.66/0.55",
+     "torso.uarmL:3.63/0.67",
+     "torso.farmR:3.23/0.77",
+     "torso.farmL:3.34/0.71",
+     "torso.handR:3.2/0.67",
+     "torso.handL:3.31/0.77",
+     "final.chest:2.6/0.58",
+     "final.clavR:3.12/0.5",
+     "final.clavL:3.69/0.56",
+     "final.uarmR:3.54/0.56",
+     "final.farmL:3.77/0.86",
+     "torso.clavR:2.98/0.5",
+     "torso.clavL:3.52/0.56",
+     "torso.uarmR:3.49/0.55",
+     "torso.uarmL:3.52/0.67",
+     "torso.farmR:3.2/0.77",
+     "torso.farmL:3.23/0.71",
+     "torso.handR:3.15/0.67",
+     "torso.handL:3.21/0.77",
+     "final.clavR:2.98/0.5",
+     "final.clavL:3.52/0.56",
+     "final.uarmR:3.26/0.56",
+     "final.farmL:4.01/0.86",
+     "torso.clavR:2.66/0.5",
+     "torso.clavL:3.15/0.56",
+     "torso.uarmR:3.06/0.55",
+     "torso.uarmL:3.18/0.67",
+     "torso.farmL:2.91/0.71",
+     "torso.handR:2.88/0.67",
+     "final.clavR:2.66/0.5",
+     "final.clavL:3.15/0.56",
+     "final.uarmR:2.84/0.56",
+     "final.farmL:3.81/0.86"
+    ]
+   },
+   {
+    "t": 8.9573,
+    "seg": "walk → idle",
+    "dt": 0.0166,
+    "keys": [
+     "torso.clavL:2.71/0.56",
+     "torso.uarmR:2.52/0.55",
+     "torso.uarmL:2.74/0.67",
+     "final.clavL:2.71/0.56"
+    ]
+   }
+  ]
+ }
+}

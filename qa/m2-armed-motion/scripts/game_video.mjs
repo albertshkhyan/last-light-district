@@ -20,12 +20,15 @@ const PATCHES = {
   // step 4: no clavicle reach for the support hand
   clavicle: [/\/src\/game\/survivors\.ts/, [['clavicleReach: 20', 'clavicleReach: 0']]],
   // M4: the ground-contact raise of the hips following the feet exactly (as before qa/m4-rifle-arm-jitter)
-  sink: [/\/src\/game\/PlayerModel\.ts/, [['this.sinkHeld = e * (j0 + j1 * dt) + sink;', 'this.sinkHeld = sink;']]],
+  sink: [/\/src\/game\/PlayerModel\.ts/, [['this.sinkHeld = _spring[0];', 'this.sinkHeld = sink;']]],
   // M5: as M4 left it (qa/m5-move-off-kick): no chest or arm springs, the raise rising at once and easing down at
   // 12/s, the gun anchor's rate switching at once
   m5: [/\/src\/game\/PlayerModel\.ts/, [['const CHEST_SPRING = 30;', 'const CHEST_SPRING = 1e6;'],
     ['const GUN_ANCHOR_EASE = 15;', 'const GUN_ANCHOR_EASE = 1e6;'],
-    ['this.sinkHeld = e * (j0 + j1 * dt) + sink;', 'this.sinkHeld = sink >= this.sinkHeld ? sink : THREE.MathUtils.damp(this.sinkHeld, sink, 12, dt);']]],
+    ['this.sinkHeld = _spring[0];', 'this.sinkHeld = sink >= this.sinkHeld ? sink : THREE.MathUtils.damp(this.sinkHeld, sink, 12, dt);']]],
+  // M6: turning in place as M5 left it (qa/m6-turn-in-place): the feet at a set 3.5 rad/s, the turn step on and off
+  m6: [/\/src\/game\/PlayerModel\.ts/, [['this.feetYaw += rel + _spring[0];', 'this.feetYaw += Math.sign(rel) * Math.min(Math.abs(rel), 3.5 * dt); this.turnVel = 0;'],
+    ['const vStride = standing ? Math.max(v, .6 * this.turnK) : v;', 'const vStride = this.turning && standing ? .6 : v;']]],
 };
 const [name, outFile, surv = 'defender', weapon = 'rifle'] = process.argv.slice(2);
 // M3: the shared pistol hold as it was before the refitted arms (reach 1)
@@ -43,6 +46,9 @@ const SEQS = {
     [11.5, 'walking: 90° turn right (1.0 s)', { stickY: S, turnDeg: 90, turnOver: 1 }], [13.5, 'walking (new heading)', { stickY: S }],
     [15, 'walk → strafe right', { stickX: S }], [19, 'strafe → idle'], [21, 'end']],
 };
+// standing with the rifle, the aim turned by the mouse (record_audit.mjs pass D; qa/m6-turn-in-place)
+SEQS.stand = [[0, 'idle (armed, hip)'], [2, 'aim flick 70° right (0.25 s)', { turnDeg: 70, turnOver: 0.25 }],
+  [4.5, 'aim drift 30° left (1.5 s)', { turnDeg: -30, turnOver: 1.5 }], [8, 'aim swing 150° left (0.6 s)', { turnDeg: -150, turnOver: 0.6 }], [11, 'end']];
 SEQS.keys = SEQS.audit.map(([t, n, o]) => [t, n, o && { keys: o.stickY ? ['KeyW'] : o.stickX ? ['KeyD'] : [], turnDeg: o.turnDeg, turnOver: o.turnOver }]);
 const seq = SEQS[process.env.SEQ ?? 'strafe'];
 const size = { width: 960, height: 540 };

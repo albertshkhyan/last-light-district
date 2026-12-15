@@ -55,3 +55,8 @@ qa/m5-move-off-kick/**/*.mp4
 qa/m5-move-off-kick/**/*.png
 qa/m5-move-off-kick/**/frames.json
 qa/m5-move-off-kick/logs/
+qa/m6-turn-in-place/**/raw/
+qa/m6-turn-in-place/**/*.mp4
+qa/m6-turn-in-place/**/*.png
+qa/m6-turn-in-place/**/frames.json
+qa/m6-turn-in-place/logs/
